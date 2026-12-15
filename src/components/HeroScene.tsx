@@ -1,22 +1,25 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 
-// Floating 3D tiles behind the hero. three.js is loaded only on wide screens
-// with motion allowed, so phones get a light static background instead.
+// Floating 3D tiles behind the hero. three.js is loaded only on wide screens,
+// so phones get a light static background instead. With "reduce motion" on
+// (e.g. Windows animation effects off) the tiles still drift, just slower.
 export function HeroScene() {
   const ref = useRef<HTMLCanvasElement>(null);
   const [enabled, setEnabled] = useState(false);
+  const calmRef = useRef(false);
 
   useEffect(() => {
     const wide = matchMedia("(min-width: 760px)").matches;
-    const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    calmRef.current = matchMedia("(prefers-reduced-motion: reduce)").matches;
     // eslint-disable-next-line react-hooks/set-state-in-effect -- decided once on the client
-    setEnabled(wide && !calm);
+    setEnabled(wide);
   }, []);
 
   useEffect(() => {
     if (!enabled || !ref.current) return;
     const cv = ref.current;
+    const speed = calmRef.current ? 0.3 : 1; // slower, no bobbing, with reduced motion
     let disposed = false;
     let cleanup = () => {};
 
@@ -188,10 +191,10 @@ export function HeroScene() {
         const dt = Math.min(0.05, (t - last) / 1000 || 0);
         last = t;
         for (const o of objs) {
-          o.mesh.rotation.x += o.spin[0] * dt;
-          o.mesh.rotation.y += o.spin[1] * dt;
-          o.mesh.rotation.z += o.spin[2] * dt;
-          o.mesh.position.y = o.baseY + Math.sin(t * 0.0006 + o.ph) * 0.25;
+          o.mesh.rotation.x += o.spin[0] * dt * speed;
+          o.mesh.rotation.y += o.spin[1] * dt * speed;
+          o.mesh.rotation.z += o.spin[2] * dt * speed;
+          if (speed === 1) o.mesh.position.y = o.baseY + Math.sin(t * 0.0006 + o.ph) * 0.25;
         }
         cam.position.x += (mx * 1.6 - cam.position.x) * 0.04;
         cam.position.y += (-my * 1.0 - cam.position.y) * 0.04;
