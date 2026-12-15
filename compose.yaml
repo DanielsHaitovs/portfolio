@@ -13,14 +13,16 @@ services:
       - node_modules:/app/node_modules
       - next_cache:/app/.next
     environment:
-      # file watching through Docker Desktop on Windows/macOS needs polling
-      WATCHPACK_POLLING: "true"
-      CHOKIDAR_USEPOLLING: "true"
+      # file watching through Docker Desktop on Windows/macOS needs polling (see next.config.ts)
+      WATCH_POLL_MS: "1000"
 
   prod:
     build:
       context: .
       target: prod
+      args:
+        # baked into the page at build time: canonical URL, sitemap, social cards
+        NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-}
     ports:
       - "${PROD_PORT:-4000}:3000"
     restart: unless-stopped
