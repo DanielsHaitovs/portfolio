@@ -4,9 +4,10 @@ import { seo, site } from "@/content/site";
 import { StructuredData } from "@/components/StructuredData";
 import "./globals.css";
 
+// `subsets` only picks what is preloaded. Other alphabets still load on demand if the copy uses them.
 const anton = Anton({ weight: "400", subsets: ["latin"], variable: "--font-anton", display: "swap" });
-const plex = IBM_Plex_Mono({ weight: ["400", "500", "600"], subsets: ["latin", "latin-ext", "cyrillic"], variable: "--font-plex", display: "swap" });
-const inter = Inter({ subsets: ["latin", "latin-ext", "cyrillic"], variable: "--font-inter", display: "swap" });
+const plex = IBM_Plex_Mono({ weight: ["400", "500", "600"], subsets: ["latin"], variable: "--font-plex", display: "swap" });
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),

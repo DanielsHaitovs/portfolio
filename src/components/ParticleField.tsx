@@ -43,24 +43,23 @@ export function ParticleField() {
       }
       if (on && !calm) raf = requestAnimationFrame(draw);
     };
-    let sized = false;
-    const io = new IntersectionObserver((e) => {
-      const v = e[0].isIntersecting;
-      if (v && !sized) {
-        sized = true;
-        size();
-        ro.observe(pf);
-        if (calm) draw(0);
-      }
-      if (v && !on) {
-        on = true;
-        raf = requestAnimationFrame(draw);
-      } else if (!v) on = false;
-    });
+    // Nothing is measured or drawn until the section gets close to the screen.
+    let started = false;
     const ro = new ResizeObserver(() => {
       size();
       if (calm) draw(0);
     });
+    const io = new IntersectionObserver(([e]) => {
+      on = e.isIntersecting;
+      cancelAnimationFrame(raf);
+      if (!on) return;
+      if (!started) {
+        started = true;
+        size();
+        ro.observe(pf);
+      }
+      raf = requestAnimationFrame(draw);
+    }, { rootMargin: "200px 0px" });
     io.observe(pf);
     return () => {
       cancelAnimationFrame(raf);

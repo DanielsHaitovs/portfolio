@@ -7,8 +7,8 @@ const nextConfig: NextConfig = {
   output: "standalone",
   // fonts read at runtime by the social share image
   outputFileTracingIncludes: { "/opengraph-image": ["./src/assets/**/*"] },
-  // CSS is small (one page), so inline it to remove the render-blocking request.
-  experimental: { inlineCss: true },
+  // File events from a Windows/macOS host don't reach a Docker bind mount, so the dev container polls.
+  ...(process.env.WATCH_POLL_MS ? { watchOptions: { pollIntervalMs: Number(process.env.WATCH_POLL_MS) } } : {}),
 };
 
 export default nextConfig;
