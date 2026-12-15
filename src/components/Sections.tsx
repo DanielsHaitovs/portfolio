@@ -1,0 +1,105 @@
+import { cases, faq, footer, intro, numbers, outro, services, site, steps } from "@/content/site";
+import { Stage } from "./Stage";
+import { CopyEmail } from "./CopyEmail";
+import { ParticleField } from "./ParticleField";
+
+export function Intro() {
+  return (
+    <section className="cream pad">
+      <p className="stars" aria-hidden="true">******</p>
+      <p className="intro">{intro}</p>
+      <Stage />
+      <p className="outro">{outro}</p>
+      <p className="stars" aria-hidden="true" style={{ paddingTop: 20 }}>******</p>
+    </section>
+  );
+}
+
+export function Work() {
+  return (
+    <section className="work pad" id="work">
+      <div className="hd">
+        <h2>Selected work</h2>
+        <p>Systems I designed, built and kept running, with real orders and real money going through them.</p>
+      </div>
+      {cases.map((c) => (
+        <article className="cs" key={c.title}>
+          <div><small>{c.meta}</small><h3>{c.title}</h3></div>
+          <div><p>{c.body}</p><div className="res">{c.result}</div></div>
+          <ul>{c.tags.map((t) => <li key={t}>{t}</li>)}</ul>
+        </article>
+      ))}
+    </section>
+  );
+}
+
+export function Numbers() {
+  return (
+    <section className="nums pad">
+      <div className="ng">
+        {numbers.map(([n, label]) => (
+          <div className="nc" key={label}><b>{n}</b><span>{label}</span></div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+export function Services() {
+  return (
+    <section className="svc pad" id="services">
+      <div className="hd">
+        <h2>Services</h2>
+        <p>Small, scoped jobs at a fixed price, or senior hands by the hour when your team is stretched.</p>
+      </div>
+      <div className="sg">
+        {services.map((s) => (
+          <div className={`sv${s.hot ? " hot" : ""}`} key={s.title}>
+            <h3>{s.title}</h3>
+            <p>{s.body}</p>
+            <ul>{s.points.map((p) => <li key={p}>{p}</li>)}</ul>
+            <div className="pr"><b>{s.price}</b><a href="#contact">Start →</a></div>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+export function Contact() {
+  return (
+    <section className="dark pad" id="contact">
+      <ParticleField />
+      <div className="dg">
+        <div>
+          <h2>How a job runs</h2>
+          <div className="steps">
+            {steps.map(([t, d], i) => (
+              <div className="stp" key={t}><b>{i + 1}</b><div><strong>{t}</strong><span>{d}</span></div></div>
+            ))}
+          </div>
+          <h2 style={{ marginBottom: 16 }}>Send me the problem</h2>
+          <CopyEmail email={site.email} />
+        </div>
+        <div id="faq">
+          <h2>FAQ</h2>
+          {faq.map(([q, a]) => (
+            <details key={q}><summary>{q}</summary><p>{a}</p></details>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function Footer() {
+  return (
+    <footer className="pad">
+      <div><h4>Work</h4><a href="#work">Case studies</a><a href="#services">Services</a><a href="#contact">Process</a></div>
+      <div><h4>Stack</h4>{footer.stack.map((s) => <span key={s}>{s}</span>)}</div>
+      <div><h4>Languages</h4>{footer.languages.map((s) => <span key={s}>{s}</span>)}</div>
+      <div><h4>Social</h4><a href={site.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href={`mailto:${site.email}`}>Email</a></div>
+      <div className="fc"><span>{site.name}</span><span style={{ color: "#888" }}>{site.role}<br />{site.location} · © 2026</span></div>
+    </footer>
+  );
+}
