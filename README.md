@@ -16,7 +16,7 @@ Needs Docker Desktop.
 
 ```bash
 docker compose up dev          # dev server with hot reload -> http://localhost:3000
-docker compose up --build prod # production build           -> http://localhost:8080
+docker compose up --build prod # production build           -> http://localhost:4000
 ```
 
 - `dev` mounts your source folder, so edits show up live. After changing
