@@ -9,23 +9,24 @@ export function HireBar() {
   useEffect(() => {
     const hero = document.getElementById("top");
     const foot = document.querySelector("footer");
-    let ticking = false;
-    const update = () => {
-      ticking = false;
-      if (!hero || !foot) return;
-      const past = scrollY > hero.offsetHeight * 0.7;
-      const nearEnd = foot.getBoundingClientRect().top < innerHeight - 40;
-      setShow(past && !nearEnd);
+    if (!hero || !foot) return;
+    let past = false, nearEnd = false;
+    const update = () => setShow(past && !nearEnd);
+    // past the hero: less than 30% of it is still on screen
+    const heroIo = new IntersectionObserver(([e]) => {
+      past = e.intersectionRatio < 0.3;
+      update();
+    }, { threshold: 0.3 });
+    const footIo = new IntersectionObserver(([e]) => {
+      nearEnd = e.isIntersecting;
+      update();
+    }, { rootMargin: "0px 0px -40px 0px" });
+    heroIo.observe(hero);
+    footIo.observe(foot);
+    return () => {
+      heroIo.disconnect();
+      footIo.disconnect();
     };
-    const onScroll = () => {
-      if (!ticking) {
-        ticking = true;
-        requestAnimationFrame(update);
-      }
-    };
-    update();
-    addEventListener("scroll", onScroll, { passive: true });
-    return () => removeEventListener("scroll", onScroll);
   }, []);
   return (
     <div className={`bar${show ? " on" : ""}`} aria-hidden={!show}>

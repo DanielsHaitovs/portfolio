@@ -35,7 +35,8 @@ export function Stage() {
   const tileRefs = useRef<(HTMLDivElement | null)[]>([]);
 
   useEffect(() => {
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const el = stage.current;
+    if (!el || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let ticking = false;
     const move = () => {
       ticking = false;
@@ -57,9 +58,18 @@ export function Stage() {
         requestAnimationFrame(move);
       }
     };
-    move();
-    addEventListener("scroll", onScroll, { passive: true });
-    return () => removeEventListener("scroll", onScroll);
+    // Only follow the scroll while the stage is on screen or about to be.
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) {
+        move();
+        addEventListener("scroll", onScroll, { passive: true });
+      } else removeEventListener("scroll", onScroll);
+    }, { rootMargin: "50% 0px" });
+    io.observe(el);
+    return () => {
+      io.disconnect();
+      removeEventListener("scroll", onScroll);
+    };
   }, []);
 
   return (

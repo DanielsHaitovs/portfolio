@@ -1,3 +1,5 @@
+import { dotsPath } from "./dots";
+
 // Dotted orb glyph, rendered on the server as plain SVG.
 export function Orb({ color, className, id }: { color: string; className?: string; id?: string }) {
   const dots: { cx: number; cy: number; r: number }[] = [];
@@ -8,9 +10,7 @@ export function Orb({ color, className, id }: { color: string; className?: strin
     }
   return (
     <svg className={className} id={id} viewBox="0 0 100 100" aria-hidden="true">
-      {dots.map((d, i) => (
-        <circle key={i} {...d} fill={color} />
-      ))}
+      <path d={dotsPath(dots)} fill={color} />
     </svg>
   );
 }
