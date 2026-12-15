@@ -8,10 +8,40 @@ export const site = {
   email: "dnaforsolutions@gmail.com",
   linkedin: "https://www.linkedin.com/in/daniels-haitovs-b3607616b/",
   rate: "€45/h",
-  url: "https://danielshaitovs.dev", // change once the domain is live
+  // Set NEXT_PUBLIC_SITE_URL to the live domain (used for canonical URLs, sitemap, social cards).
+  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://danielshaitovs.dev").replace(/\/$/, ""),
+  city: "Riga",
+  country: "LV",
+  photo: "", // add a public URL to a headshot here to show it in Google results
 };
 
+// Search and social copy. Title ~60 chars, description ~155 chars.
+export const seo = {
+  title: "Daniels Haitovs · Freelance Full-Stack Developer for E-commerce (EU)",
+  description:
+    "Senior freelance full-stack developer in Riga for EU e-commerce: Magento 2, Next.js, NestJS, Stripe, iDEAL and BLIK payments. Fixed-price fixes or €45/h.",
+  keywords: [
+    "freelance full-stack developer", "Magento 2 developer", "Next.js developer", "NestJS developer",
+    "Stripe integration", "iDEAL integration", "BLIK payments", "headless commerce", "e-commerce developer EU",
+    "freelance developer Latvia", "freelance developer Riga", "BigCommerce developer", "checkout fix",
+  ],
+};
+
+// Countries the services are offered to (ISO names for structured data).
+export const areaServed = [
+  "European Union", "Netherlands", "Germany", "Belgium", "Poland", "Latvia", "Lithuania", "Estonia",
+  "Austria", "France", "Denmark", "Sweden", "Finland", "Ireland", "United Kingdom",
+];
+
+export const knowsAbout = [
+  "Magento 2", "Adobe Commerce", "BigCommerce", "Next.js", "React", "NestJS", "Node.js", "TypeScript",
+  "PostgreSQL", "Redis", "WordPress", "Laravel", "Stripe", "iDEAL", "BLIK", "Bancontact", "Przelewy24", "Klarna",
+  "Headless commerce", "ERP integration", "Payment integration", "Checkout optimisation",
+];
+
 export const hero = {
+  eyebrow: "Freelance · Riga, Latvia · EU-wide",
+  h1Extra: "freelance developer for e-commerce, Magento 2, Next.js and payments",
   left: "Senior full-stack",
   right: "Built for production",
   sub: "Checkouts, payments and integrations that keep working when real money goes through them.",

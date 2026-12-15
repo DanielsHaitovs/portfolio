@@ -116,7 +116,7 @@ details[open] summary:after{transform:rotate(45deg);color:var(--or)}
 details p{color:#bdbdb8;padding:0 46px 20px 0;max-width:62ch}
 @media(max-width:900px){.dg{grid-template-columns:minmax(0,1fr)}}
 footer{background:#000;padding-top:60px;padding-bottom:110px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.2fr);gap:28px}
-footer h4{margin:0 0 18px;font-family:var(--m);font-weight:400;text-transform:uppercase;color:#777;font-size:15px}
+footer h3{margin:0 0 18px;font-family:var(--m);font-weight:400;text-transform:uppercase;color:#777;font-size:15px}
 footer a,footer span{display:block;font-family:var(--m);text-transform:uppercase;font-size:15px;margin-bottom:12px;color:#eee}
 footer a:hover{color:var(--or)}
 .fc{background:#141414;border-radius:12px;padding:22px;align-self:start}
@@ -132,3 +132,7 @@ footer a:hover{color:var(--or)}
 /* Next.js additions */
 .hero-fallback{position:absolute;inset:0;background:radial-gradient(60% 50% at 30% 40%,rgba(255,90,31,.18),transparent 70%),radial-gradient(50% 45% at 75% 60%,rgba(107,68,48,.35),transparent 70%),#000}
 .svg-defs{position:absolute;width:0;height:0}
+#gl{opacity:0;transition:opacity .9s ease}
+@media(max-width:759px){.hero h1{filter:none}}
+.eyebrow{font-family:var(--m);text-transform:uppercase;font-size:clamp(12px,1vw,14px);letter-spacing:.08em;color:#bdbdb8;margin-bottom:22px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}

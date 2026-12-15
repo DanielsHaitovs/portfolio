@@ -1,21 +1,34 @@
 import type { Metadata, Viewport } from "next";
 import { Anton, IBM_Plex_Mono, Inter } from "next/font/google";
-import { site } from "@/content/site";
+import { seo, site } from "@/content/site";
+import { StructuredData } from "@/components/StructuredData";
 import "./globals.css";
 
 const anton = Anton({ weight: "400", subsets: ["latin"], variable: "--font-anton", display: "swap" });
 const plex = IBM_Plex_Mono({ weight: ["400", "500", "600"], subsets: ["latin", "latin-ext", "cyrillic"], variable: "--font-plex", display: "swap" });
 const inter = Inter({ subsets: ["latin", "latin-ext", "cyrillic"], variable: "--font-inter", display: "swap" });
 
-const description =
-  "Senior full-stack engineer for payments, checkout and e-commerce. Stripe, local payment methods, headless Magento and BigCommerce, NestJS. Fixed-price fixes and overflow dev from €45/h.";
-
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: `${site.name} · ${site.role}`,
-  description,
-  openGraph: { title: `${site.name} · ${site.role}`, description, type: "website", url: site.url },
-  twitter: { card: "summary_large_image" },
+  title: seo.title,
+  description: seo.description,
+  keywords: seo.keywords,
+  authors: [{ name: site.name, url: site.linkedin }],
+  creator: site.name,
+  alternates: { canonical: "/", languages: { en: "/", "x-default": "/" } },
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
+  openGraph: {
+    type: "profile",
+    url: "/",
+    siteName: site.name,
+    title: seo.title,
+    description: seo.description,
+    locale: "en_GB",
+    firstName: "Daniels",
+    lastName: "Haitovs",
+  },
+  twitter: { card: "summary_large_image", title: seo.title, description: seo.description },
+  other: { "geo.region": "LV-RIX", "geo.placename": "Riga" },
 };
 
 export const viewport: Viewport = { themeColor: "#000000", colorScheme: "dark" };
@@ -33,6 +46,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           </filter>
         </svg>
         {children}
+        <StructuredData />
       </body>
     </html>
   );

@@ -95,10 +95,10 @@ export function Contact() {
 export function Footer() {
   return (
     <footer className="pad">
-      <div><h4>Work</h4><a href="#work">Case studies</a><a href="#services">Services</a><a href="#contact">Process</a></div>
-      <div><h4>Stack</h4>{footer.stack.map((s) => <span key={s}>{s}</span>)}</div>
-      <div><h4>Languages</h4>{footer.languages.map((s) => <span key={s}>{s}</span>)}</div>
-      <div><h4>Social</h4><a href={site.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href={`mailto:${site.email}`}>Email</a></div>
+      <div><h3>Work</h3><a href="#work">Case studies</a><a href="#services">Services</a><a href="#contact">Process</a></div>
+      <div><h3>Stack</h3>{footer.stack.map((s) => <span key={s}>{s}</span>)}</div>
+      <div><h3>Languages</h3>{footer.languages.map((s) => <span key={s}>{s}</span>)}</div>
+      <div><h3>Social</h3><a href={site.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href={`mailto:${site.email}`}>Email</a></div>
       <div className="fc"><span>{site.name}</span><span style={{ color: "#888" }}>{site.role}<br />{site.location} · © 2026</span></div>
     </footer>
   );

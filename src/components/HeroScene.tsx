@@ -13,8 +13,22 @@ export function HeroScene() {
   useEffect(() => {
     const wide = matchMedia("(min-width: 760px)").matches;
     calmRef.current = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- decided once on the client
-    setEnabled(wide);
+    if (!wide) return;
+    // Start the 3D scene on the first interaction (or after a few seconds), so
+    // loading three.js never competes with the first paint and hydration.
+    const events = ["pointermove", "pointerdown", "scroll", "keydown", "touchstart"] as const;
+    let timer = 0;
+    const start = () => {
+      events.forEach((e) => removeEventListener(e, start));
+      clearTimeout(timer);
+      setEnabled(true);
+    };
+    events.forEach((e) => addEventListener(e, start, { passive: true, once: true }));
+    timer = window.setTimeout(start, 6000);
+    return () => {
+      events.forEach((e) => removeEventListener(e, start));
+      clearTimeout(timer);
+    };
   }, []);
 
   useEffect(() => {
@@ -24,7 +38,12 @@ export function HeroScene() {
     let disposed = false;
     let cleanup = () => {};
 
-    import("three").then((T) => {
+    // Yield to the browser between heavy steps so no single task blocks input.
+    const breathe = () => new Promise<void>((r) => setTimeout(r, 0));
+
+    (async () => {
+      const T = await import("three");
+      await breathe();
       if (disposed) return;
       let ren: InstanceType<typeof T.WebGLRenderer>;
       try {
@@ -149,7 +168,12 @@ export function HeroScene() {
         g.fillText(t.label.toUpperCase(), 256, 440);
       };
       const faces = tiles.map(face);
-      const texs = faces.map(mkTex);
+      const texs: InstanceType<typeof T.CanvasTexture>[] = [];
+      for (const f of faces) {
+        texs.push(mkTex(f));
+        await breathe();
+        if (disposed) return;
+      }
 
       const shape = (w: number, h: number, r: number) => {
         const s = new T.Shape();
@@ -179,7 +203,9 @@ export function HeroScene() {
       type Obj = { mesh: InstanceType<typeof T.Mesh>; baseY: number; rot: [number, number, number]; amp: [number, number, number]; f: number; ph: number };
       const objs: Obj[] = [];
       const disposables: { dispose(): void }[] = [...texs];
-      tiles.forEach((t, i) => {
+      for (const [i, t] of tiles.entries()) {
+        await breathe();
+        if (disposed) return;
         const { size: w, d, p } = layout[i];
         const geo = new T.ExtrudeGeometry(shape(w, w, w * 0.22), {
           depth: d, bevelEnabled: true, bevelThickness: 0.12, bevelSize: 0.12, bevelSegments: 5, curveSegments: 14,
@@ -198,7 +224,7 @@ export function HeroScene() {
         m.rotation.set(...rot);
         scene.add(m);
         objs.push({ mesh: m, baseY: p[1], rot, amp: [rnd(0.2, 0.35), rnd(0.35, 0.6), rnd(0.05, 0.15)], f: rnd(0.7, 1.3), ph: rnd(0, 6.28) });
-      });
+      }
 
       let mx = 0, my = 0, on = true, raf = 0;
       const onMove = (e: PointerEvent) => {
@@ -248,6 +274,7 @@ export function HeroScene() {
         });
       });
       raf = requestAnimationFrame(loop);
+      cv.style.opacity = "1"; // fade in over the gradient
 
       cleanup = () => {
         cancelAnimationFrame(raf);
@@ -257,7 +284,7 @@ export function HeroScene() {
         disposables.forEach((d) => d.dispose());
         ren.dispose();
       };
-    });
+    })();
 
     return () => {
       disposed = true;

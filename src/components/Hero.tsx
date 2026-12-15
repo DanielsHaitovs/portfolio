@@ -9,10 +9,12 @@ export function Hero() {
       <HeroScene />
       <div className="spacer"></div>
       <div className="hc pad">
+        <p className="eyebrow">{hero.eyebrow}</p>
         <h1>
           <span>{hero.left}</span>
           <Orb className="orb" color="#fff" />
           <span>{hero.right}</span>
+          <span className="sr-only"> {hero.h1Extra}</span>
         </h1>
         <p className="sub">{hero.sub}</p>
         <div className="cta">

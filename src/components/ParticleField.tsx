@@ -43,8 +43,15 @@ export function ParticleField() {
       }
       if (on && !calm) raf = requestAnimationFrame(draw);
     };
+    let sized = false;
     const io = new IntersectionObserver((e) => {
       const v = e[0].isIntersecting;
+      if (v && !sized) {
+        sized = true;
+        size();
+        ro.observe(pf);
+        if (calm) draw(0);
+      }
       if (v && !on) {
         on = true;
         raf = requestAnimationFrame(draw);
@@ -54,10 +61,7 @@ export function ParticleField() {
       size();
       if (calm) draw(0);
     });
-    size();
     io.observe(pf);
-    ro.observe(pf);
-    if (calm) draw(0);
     return () => {
       cancelAnimationFrame(raf);
       io.disconnect();

@@ -22,7 +22,7 @@ export function Nav() {
         requestAnimationFrame(update);
       }
     };
-    update();
+    if (scrollY > 0) onScroll(); // reload mid-page; nothing to do at the top
     addEventListener("scroll", onScroll, { passive: true });
     return () => removeEventListener("scroll", onScroll);
   }, []);

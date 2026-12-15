@@ -57,7 +57,7 @@ export function Stage() {
         requestAnimationFrame(move);
       }
     };
-    move();
+    onScroll();
     addEventListener("scroll", onScroll, { passive: true });
     return () => removeEventListener("scroll", onScroll);
   }, []);

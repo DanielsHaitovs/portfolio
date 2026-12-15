@@ -28,6 +28,13 @@ docker compose up --build prod # production build           -> http://localhost:
 All text, prices, case studies, numbers and FAQ are in `src/content/site.ts`.
 Change `site.url` once your domain is live (used for SEO/OpenGraph).
 
+## SEO
+- Set `NEXT_PUBLIC_SITE_URL` (e.g. `https://danielshaitovs.dev`) in Vercel/Docker env. It drives canonical URLs, sitemap, robots and social cards.
+- Generated: `/sitemap.xml`, `/robots.txt`, `/manifest.webmanifest`, `/opengraph-image` (share card), `/icon.svg`, `/apple-icon`.
+- JSON-LD (schema.org): WebSite, Person, ProfessionalService (EU countries served, services with EUR prices), FAQPage. Source: `src/components/StructuredData.tsx`.
+- After deploying: add the domain in Google Search Console and Bing Webmaster Tools and submit the sitemap.
+- Add a headshot URL to `site.photo` to show it in search results.
+
 ## Structure
 - `src/app/layout.tsx` – fonts (self-hosted via next/font), SEO metadata
 - `src/app/page.tsx` – page composition
