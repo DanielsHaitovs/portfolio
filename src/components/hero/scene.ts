@@ -96,7 +96,11 @@ function mkTex(draw: Draw) {
 }
 
 /** Throws when WebGL is unavailable. */
-export function createScene(canvas: HTMLCanvasElement | OffscreenCanvas, opts: SceneOptions): Scene & { dispose(): void } {
+export function createScene(
+  canvas: HTMLCanvasElement | OffscreenCanvas,
+  opts: SceneOptions,
+  onFirstFrame?: () => void,
+): Scene & { dispose(): void } {
   const { text, calm } = opts;
   const speed = calm ? 0.3 : 1; // slower, no bobbing, with reduced motion
   const ren = new T.WebGLRenderer({ canvas, antialias: true, alpha: true });
@@ -185,6 +189,8 @@ export function createScene(canvas: HTMLCanvasElement | OffscreenCanvas, opts: S
     cam.position.y += (-my * 1.0 - cam.position.y) * 0.04;
     cam.lookAt(0, 0, 0);
     ren.render(scene, cam);
+    onFirstFrame?.();
+    onFirstFrame = undefined;
     raf = requestAnimationFrame(loop);
   };
   raf = requestAnimationFrame(loop);
