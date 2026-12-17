@@ -64,7 +64,7 @@ export const features: { icon: FeatureIcon; lines: [string, string] }[] = [
 export const intro =
   "Seven years of stores, payment flows and platforms, in the Netherlands, Latvia and the UK. Headless commerce, Stripe, ERP and marketplace syncs, NestJS services under load.";
 export const outro =
-  "The engineer you bring in when the checkout can't break. Fixed prices for small jobs, senior hands for backlogs.";
+  "When real money runs through it, it has to work. I make sure it does.";
 export const bigWord = "It has to work";
 
 export const about = {
