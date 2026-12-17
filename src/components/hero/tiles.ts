@@ -11,7 +11,7 @@ export const tiles: { label: string; logo?: keyof typeof logoPaths; mark?: strin
   { label: "React", logo: "react", color: "#61DAFB", bg: "dark" },
   { label: "Redis", logo: "redis", color: "#FF4438", bg: "cream" },
   { label: "PHP", logo: "php", color: "#777BB4", bg: "marble" },
-  { label: "Laravel", logo: "laravel", color: "#FF2D20", bg: "dark" },
+  { label: "Claude", logo: "claude", color: "#D97757", bg: "dark" },
   { label: "RabbitMQ", logo: "rabbitmq", color: "#FF6600", bg: "cream" },
   { label: "BullMQ", mark: "MQ", color: "#E0234E", bg: "dark" },
 ];
