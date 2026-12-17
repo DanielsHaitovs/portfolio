@@ -62,7 +62,7 @@ export const features: { icon: FeatureIcon; lines: [string, string] }[] = [
 ];
 
 export const intro =
-  "Seven years of stores, payment flows and platforms, in the Netherlands and Latvia. Headless commerce, Stripe, ERP and marketplace syncs, NestJS services under load.";
+  "Seven years of stores, payment flows and platforms, in the Netherlands, Latvia and the UK. Headless commerce, Stripe, ERP and marketplace syncs, NestJS services under load.";
 export const outro =
   "The engineer you bring in when the checkout can't break. Fixed prices for small jobs, senior hands for backlogs.";
 export const bigWord = "It has to work";
