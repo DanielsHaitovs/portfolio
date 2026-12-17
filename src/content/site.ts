@@ -72,7 +72,7 @@ export const about = {
   paragraphs: [
     "I'm a senior full-stack engineer in Riga. I started in 2019 testing large Magento stores at Scandiweb, then built Magento 2 stores for brands like B&B Italia and Aspesi at 77Agency, part of the Jakala group.",
     "In 2022 I moved to the Netherlands within a month to join Goedgemerkt, where I worked on the headless commerce platform, NestJS services and integrations for a manufacturer selling across the EU and UK. Today I lead the architecture of PlazaFashionStore's headless Magento store and take on client work through my own company.",
-    "AI makes me faster; experience keeps it right. I use Claude and other LLMs every day to write, review and test code, and everything still passes my own review and security checks before it ships. I also build LLM features into products when a client needs them.",
+    "I ship at AI speed with senior judgment: Claude and other LLMs write, review and test with me every day, and nothing ships without my own review and security checks. I also build LLM features into products when a client needs them.",
     "I don't know everything. When I hit a problem I don't understand, I keep going until I've figured it out.",
   ],
 };
