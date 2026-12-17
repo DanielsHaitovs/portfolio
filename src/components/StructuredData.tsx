@@ -23,7 +23,7 @@ export function StructuredData() {
         jobTitle: site.role,
         url: `${site.url}/`,
         email: `mailto:${site.email}`,
-        ...(site.photo ? { image: site.photo } : {}),
+        ...(site.photo ? { image: new URL(site.photo, `${site.url}/`).href } : {}),
         address: { "@type": "PostalAddress", addressLocality: site.city, addressCountry: site.country },
         knowsAbout,
         knowsLanguage: ["en", "lv", "ru", "de"],
@@ -41,7 +41,7 @@ export function StructuredData() {
         address: { "@type": "PostalAddress", addressLocality: site.city, addressCountry: site.country },
         areaServed: areaServed.map((name) => ({ "@type": "Place", name })),
         currenciesAccepted: "EUR",
-        priceRange: "€150–€250 fixed, €45/h",
+        priceRange: `from €250 fixed, ${site.rate}`,
         knowsAbout,
         hasOfferCatalog: {
           "@type": "OfferCatalog",

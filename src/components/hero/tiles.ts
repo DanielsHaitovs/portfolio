@@ -10,8 +10,10 @@ export const tiles: { label: string; logo?: keyof typeof logoPaths; mark?: strin
   { label: "PostgreSQL", logo: "postgres", color: "#ffffff", bg: "marble" },
   { label: "React", logo: "react", color: "#61DAFB", bg: "dark" },
   { label: "Redis", logo: "redis", color: "#FF4438", bg: "cream" },
-  { label: "WordPress", logo: "wordpress", color: "#f3e6da", bg: "marble" },
+  { label: "PHP", logo: "php", color: "#777BB4", bg: "marble" },
   { label: "Laravel", logo: "laravel", color: "#FF2D20", bg: "dark" },
+  { label: "RabbitMQ", logo: "rabbitmq", color: "#FF6600", bg: "cream" },
+  { label: "BullMQ", mark: "MQ", color: "#E0234E", bg: "dark" },
 ];
 
 // Text is drawn once on the page, where the web fonts live, and handed to the scene as one image:

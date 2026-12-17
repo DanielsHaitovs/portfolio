@@ -32,7 +32,7 @@ export function HireBar() {
     <div className={`bar${show ? " on" : ""}`} aria-hidden={!show}>
       <Orb color="#111" />
       <div><b>{site.name}</b>{site.role}</div>
-      <a href="#contact" tabIndex={show ? 0 : -1}>Hire — {site.rate}</a>
+      <a href="#contact" tabIndex={show ? 0 : -1}>Get a free look</a>
     </div>
   );
 }

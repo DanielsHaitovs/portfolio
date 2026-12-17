@@ -1,4 +1,5 @@
-import { cases, faq, footer, intro, numbers, outro, services, site, steps } from "@/content/site";
+import Image from "next/image";
+import { about, cases, faq, footer, intro, numbers, outro, services, site, steps } from "@/content/site";
 import { Stage } from "./Stage";
 import { CopyEmail } from "./CopyEmail";
 import { ParticleField } from "./ParticleField";
@@ -45,12 +46,24 @@ export function Numbers() {
   );
 }
 
+export function About() {
+  return (
+    <section className="about pad" id="about">
+      <Image src={site.photo} alt={`Portrait of ${site.name}`} width={360} height={360} sizes="(max-width: 700px) 60vw, 360px" />
+      <div>
+        <h2>{about.heading}</h2>
+        {about.paragraphs.map((p) => <p key={p}>{p}</p>)}
+      </div>
+    </section>
+  );
+}
+
 export function Services() {
   return (
     <section className="svc pad" id="services">
       <div className="hd">
         <h2>Services</h2>
-        <p>Small, scoped jobs at a fixed price, or senior hands by the hour when your team is stretched.</p>
+        <p>Fixed prices for small jobs, a fixed quote for bigger projects, or senior hands by the hour.</p>
       </div>
       <div className="sg">
         {services.map((s) => (
@@ -80,6 +93,9 @@ export function Contact() {
           </div>
           <h2 style={{ marginBottom: 16 }}>Send me the problem</h2>
           <CopyEmail email={site.email} />
+          {site.booking && (
+            <a className="book" href={site.booking} target="_blank" rel="noopener noreferrer">Book a 15-minute call ↗</a>
+          )}
         </div>
         <div id="faq">
           <h2>FAQ</h2>

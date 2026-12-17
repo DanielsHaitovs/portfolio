@@ -143,6 +143,8 @@ export function createScene(
     { size: 1.5, d: 0.45, p: [2.4, -3.3, -4] },
     { size: 1.7, d: 0.45, p: [-8.3, 0.1, -5] },
     { size: 1.7, d: 0.45, p: [8.3, 0.2, -5] },
+    { size: 1.4, d: 0.4, p: [2.9, 3.8, -6] },
+    { size: 1.4, d: 0.4, p: [-3.6, -4.1, -6] },
   ];
   type Obj = { mesh: InstanceType<typeof T.Mesh>; baseY: number; rot: [number, number, number]; amp: [number, number, number]; f: number; ph: number };
   const objs: Obj[] = [];

@@ -1,4 +1,4 @@
-import { features, hero, site } from "@/content/site";
+import { features, hero } from "@/content/site";
 import { FeatureIcon } from "./FeatureIcon";
 import { HeroScene } from "./HeroScene";
 import { Orb } from "./Orb";
@@ -18,7 +18,7 @@ export function Hero() {
         </h1>
         <p className="sub">{hero.sub}</p>
         <div className="cta">
-          <a className="btn o" href="#contact">Hire — from {site.rate}</a>
+          <a className="btn o" href="#contact">Get a free look</a>
           <a className="btn d" href="#work"><span className="arr">→</span>See the work</a>
         </div>
       </div>

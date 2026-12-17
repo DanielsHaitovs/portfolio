@@ -1,6 +1,6 @@
 import { Nav } from "@/components/Nav";
 import { Hero } from "@/components/Hero";
-import { Contact, Footer, Intro, Numbers, Services, Work } from "@/components/Sections";
+import { About, Contact, Footer, Intro, Numbers, Services, Work } from "@/components/Sections";
 import { HireBar } from "@/components/HireBar";
 
 export default function Home() {
@@ -12,6 +12,7 @@ export default function Home() {
         <Intro />
         <Work />
         <Numbers />
+        <About />
         <Services />
         <Contact />
       </main>
