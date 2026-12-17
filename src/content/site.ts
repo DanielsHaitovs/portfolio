@@ -38,6 +38,8 @@ export const areaServed = [
 export const knowsAbout = [
   "Magento 2", "Adobe Commerce", "BigCommerce", "Next.js", "React", "NestJS", "Node.js", "TypeScript",
   "PostgreSQL", "Redis", "PHP", "Laravel", "BullMQ", "RabbitMQ", "Stripe", "iDEAL", "BLIK", "Bancontact", "Przelewy24", "Klarna",
+  "MongoDB", "MySQL", "GraphQL", "Prisma", "Elasticsearch", "Varnish", "Python", "Docker", "Kubernetes", "GCP",
+  "Grafana", "Playwright", "k6", "Paysera", "ScandiPWA", "Strapi",
   "Headless commerce", "ERP integration", "Payment integration", "Checkout optimisation",
 ];
 
@@ -78,42 +80,42 @@ export const cases = [
     title: "A payment gateway, stable under load",
     body: "Took a payment gateway handling 10 transactions a second, and growing, from crash-prone to stable. Indexed and cached a 4-million-row table, moved slow work onto BullMQ and Redis with pub/sub and a dead-letter queue, built a callback inbox, and added stress and penetration tests, logging and more than 10 integrations.",
     result: "Key query from 20 s to 0.4 s; 10 callbacks handled in under 3 ms",
-    tags: ["Node.js", "TypeScript", "BullMQ", "Redis", "k6"],
+    tags: ["Node.js", "TypeScript", "NestJS", "Next.js", "PostgreSQL", "MongoDB", "Prisma", "Redis", "BullMQ", "Pub/Sub", "Dead-letter queue", "Microservices", "Python", "TanStack Query", "nuqs", "SSR", "Docker", "Kubernetes", "Argo", "GCP", "Cloudflare", "Grafana", "Prometheus", "Loki", "k6", "Playwright", "Cucumber", "Jest", "Penetration testing", "CI/CD", "Git/GitLab"],
   },
   {
     meta: "Dutch manufacturer · 7 countries · 2022–2025",
     title: "Magento to headless BigCommerce",
     body: "Moved a manufacturer selling in the Netherlands, Germany, France, Spain, Italy, Poland and the UK, plus Amazon in each country, to headless BigCommerce. Built most of its back end as NestJS services: orders, customers, discounts, marketing, Amazon channels, Stripe, DHL and B2B partner integrations.",
     result: "Thousands of orders a day from 14 storefronts to production, with no manual steps",
-    tags: ["NestJS", "Next.js", "Stripe", "BigCommerce", "DHL API"],
+    tags: ["NestJS", "Next.js", "TypeScript", "BigCommerce", "Magento 2", "Adobe", "Strapi", "Stripe", "DHL API", "Amazon", "Facebook (Meta)", "Elasticsearch", "REST APIs", "Microservices", "Python", "PHP", "Docker", "Rancher", "CI/CD", "Git/GitLab"],
   },
   {
     meta: "Fashion retailer · Riga · 2023–now",
     title: "Headless Magento wired to an ERP",
     body: "Lead the architecture of a headless Magento 2 store on ScandiPWA. Integrated an ERP and replaced hand-updated stock with one automated sync across warehouses and Farfetch, Miinto, Koongo and Moneo, along with seasonal products, campaigns, attributes, SEO, reports and B2B feeds.",
     result: "Hundreds of thousands of SKUs in sync, no manual stock updates",
-    tags: ["Magento 2", "React", "ERP", "B2B"],
+    tags: ["Magento 2", "PHP", "ScandiPWA", "React", "GraphQL", "MySQL", "Elasticsearch", "Varnish", "Kibana", "ReadyMage", "ERP", "Farfetch", "Miinto", "Koongo", "Moneo", "B2B", "SEO", "Google Search Console", "Docker", "CI/CD", "Git/GitLab"],
   },
   {
     meta: "Magento agency · Riga · 2021",
     title: "Three Magento 2 brand stores in a year",
     body: "Full-stack work on the B&B Italia, Scarpe&Scarpe and Aspesi stores: front end, back end and integrations on multi-store setups with several themes. Built custom modules, extended the admin and adapted third-party plugins to each brand.",
     result: "Three international brand stores launched in one year",
-    tags: ["Magento 2", "PHP", "Multi-store", "Custom modules"],
+    tags: ["Magento 2.3/2.4", "PHP", "MySQL", "Elasticsearch", "JavaScript", "jQuery", "Knockout.js", "LESS/CSS", "Multi-store", "Multi-theme", "Custom modules", "Admin customisation", "Amasty", "Mageplaza", "Third-party extensions", "Klarna", "Google Search Console", "Docker", "CI/CD", "Git/GitLab"],
   },
   {
     meta: "Travel booking startup · Riga · 2025",
     title: "Travel booking platform",
     body: "Built a Next.js platform end to end for searching, filtering and booking travel packages, connected to the Waavo travel inventory API and Paysera payments for real-time bookings.",
     result: "Search to paid booking in one flow, built for SEO",
-    tags: ["Next.js", "React", "Paysera", "SEO"],
+    tags: ["Next.js", "React", "TypeScript", "Waavo API", "Paysera", "REST APIs", "SSR", "Core Web Vitals", "SEO", "TanStack Query", "nuqs", "Docker", "CI/CD", "Git/GitLab"],
   },
   {
     meta: "Water-well drilling company · Riga · 2026",
     title: "Lead site with online booking",
     body: "Researched, designed and built the company's Next.js site end to end, with a REST API for booking appointments, automated email confirmations, and Google Analytics and Search Console tracking.",
     result: "100/100 SEO score at launch",
-    tags: ["Next.js", "UI/UX", "REST API", "SEO"],
+    tags: ["Next.js", "React", "TypeScript", "REST API", "SMTP", "SSR", "Core Web Vitals", "SEO", "Google Analytics", "Google Search Console", "UI/UX design", "Docker", "CI/CD", "Git/GitLab"],
   },
 ];
 
