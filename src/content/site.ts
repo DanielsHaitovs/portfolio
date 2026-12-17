@@ -74,47 +74,54 @@ export const about = {
 
 export const cases = [
   {
-    meta: "Goedgemerkt B.V. · Netherlands · 2022–2025",
+    meta: "Fintech payment gateway · Riga · 2025–now",
+    title: "A payment gateway, stable under load",
+    body: "Took a payment gateway handling 10 transactions a second, and growing, from crash-prone to stable. Indexed and cached a 4-million-row table, moved slow work onto BullMQ and Redis with pub/sub and a dead-letter queue, built a callback inbox, and added stress and penetration tests, logging and more than 10 integrations.",
+    result: "Key query from 20 s to 0.4 s; 10 callbacks handled in under 3 ms",
+    tags: ["Node.js", "TypeScript", "BullMQ", "Redis", "k6"],
+  },
+  {
+    meta: "Dutch manufacturer · 7 countries · 2022–2025",
     title: "Magento to headless BigCommerce",
-    body: "Moved a manufacturing business to headless BigCommerce and built most of its infrastructure as NestJS microservices: Stripe payments, DHL shipping APIs, Strapi content and B2B partner integrations.",
-    result: "Stable automation across production sites in the EU and UK",
+    body: "Moved a manufacturer selling in the Netherlands, Germany, France, Spain, Italy, Poland and the UK, plus Amazon in each country, to headless BigCommerce. Built most of its back end as NestJS services: orders, customers, discounts, marketing, Amazon channels, Stripe, DHL and B2B partner integrations.",
+    result: "Thousands of orders a day from 14 storefronts to production, with no manual steps",
     tags: ["NestJS", "Next.js", "Stripe", "BigCommerce", "DHL API"],
   },
   {
-    meta: "High-load platform · Riga · 2025–now",
-    title: "High-load Node.js, made faster",
-    body: "Optimised Node.js services and database architecture, built an inbox pattern for reliable callback processing, and ran stress tests to find bottlenecks under heavy concurrent load.",
-    result: "Reliable callback handling, checked with stress tests",
-    tags: ["Node.js", "TypeScript", "k6", "Queues"],
-  },
-  {
-    meta: "PlazaFashionStore · Riga · 2023–now",
+    meta: "Fashion retailer · Riga · 2023–now",
     title: "Headless Magento wired to an ERP",
-    body: "Lead the architecture of a headless Magento 2 store on ScandiPWA, integrated an ERP, and centralised stock across warehouses and external sources like Farfetch, Koongo and Moneo.",
-    result: "One inventory across warehouses and marketplaces",
+    body: "Lead the architecture of a headless Magento 2 store on ScandiPWA. Integrated an ERP and replaced hand-updated stock with one automated sync across warehouses and Farfetch, Miinto, Koongo and Moneo, along with seasonal products, campaigns, attributes, SEO, reports and B2B feeds.",
+    result: "Hundreds of thousands of SKUs in sync, no manual stock updates",
     tags: ["Magento 2", "React", "ERP", "B2B"],
   },
   {
-    meta: "77Agency (Jakala group) · Riga · 2021",
+    meta: "Magento agency · Riga · 2021",
     title: "Three Magento 2 brand stores in a year",
-    body: "Delivered the B&B Italia, Scarpe&Scarpe and Aspesi stores with a five-developer team. Built custom Magento 2 modules, extended the admin for orders, products and content, and adapted third-party plugins to each brand.",
-    result: "Three international brand stores launched within one year",
-    tags: ["Magento 2", "PHP", "Custom modules", "Front end"],
+    body: "Full-stack work on the B&B Italia, Scarpe&Scarpe and Aspesi stores: front end, back end and integrations on multi-store setups with several themes. Built custom modules, extended the admin and adapted third-party plugins to each brand.",
+    result: "Three international brand stores launched in one year",
+    tags: ["Magento 2", "PHP", "Multi-store", "Custom modules"],
   },
   {
     meta: "Travel booking startup · Riga · 2025",
     title: "Travel booking platform",
-    body: "Built a Next.js platform end to end for searching, filtering and booking travel packages, integrated with flight and hotel inventory providers and payment gateways for real-time transactions.",
-    result: "Live bookings and payments with top-tier SEO",
-    tags: ["Next.js", "React", "Payments", "SEO"],
+    body: "Built a Next.js platform end to end for searching, filtering and booking travel packages, connected to the Waavo travel inventory API and Paysera payments for real-time bookings.",
+    result: "Search to paid booking in one flow, built for SEO",
+    tags: ["Next.js", "React", "Paysera", "SEO"],
+  },
+  {
+    meta: "Water-well drilling company · Riga · 2026",
+    title: "Lead site with online booking",
+    body: "Researched, designed and built the company's Next.js site end to end, with a REST API for booking appointments, automated email confirmations, and Google Analytics and Search Console tracking.",
+    result: "100/100 SEO score at launch",
+    tags: ["Next.js", "UI/UX", "REST API", "SEO"],
   },
 ];
 
 export const numbers: [string, string][] = [
   ["7", "years in e-commerce and fintech"],
-  ["100", "/100 SEO score on a Next.js platform launched in 2026"],
+  ["50x", "faster key query on a 4-million-row table in a payment gateway"],
+  ["14", "storefronts in 7 countries, orders flowing to production with no manual steps"],
   ["3", "Magento brand stores launched in one year: B&B Italia, Aspesi, Scarpe&Scarpe"],
-  ["EU+UK", "production sites kept running on my integrations"],
 ];
 
 export const services = [
