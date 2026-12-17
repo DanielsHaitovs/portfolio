@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { about, cases, faq, footer, intro, numbers, outro, services, site, steps } from "@/content/site";
+import { about, cases, faq, products, footer, intro, numbers, outro, services, site, steps } from "@/content/site";
 import { Stage } from "./Stage";
 import { CopyEmail } from "./CopyEmail";
 import { ParticleField } from "./ParticleField";
@@ -16,6 +16,18 @@ export function Intro() {
   );
 }
 
+type Case = (typeof cases)[number];
+
+function CaseList({ items }: { items: readonly Case[] }) {
+  return items.map((c) => (
+    <article className="cs" key={c.title}>
+      <div><small>{c.meta}</small><h3>{c.title}</h3></div>
+      <div><p>{c.body}</p><div className="res">{c.result}</div></div>
+      <ul>{c.tags.map((t) => <li key={t}>{t}</li>)}</ul>
+    </article>
+  ));
+}
+
 export function Work() {
   return (
     <section className="work pad" id="work">
@@ -23,13 +35,12 @@ export function Work() {
         <h2>Selected work</h2>
         <p>Systems I designed, built and kept running, with real orders and real money going through them.</p>
       </div>
-      {cases.map((c) => (
-        <article className="cs" key={c.title}>
-          <div><small>{c.meta}</small><h3>{c.title}</h3></div>
-          <div><p>{c.body}</p><div className="res">{c.result}</div></div>
-          <ul>{c.tags.map((t) => <li key={t}>{t}</li>)}</ul>
-        </article>
-      ))}
+      <CaseList items={cases} />
+      <div className="hd own" id="products">
+        <h2>Own products</h2>
+        <p>Products I design and build on my own, with AI built in where it helps.</p>
+      </div>
+      <CaseList items={products} />
     </section>
   );
 }

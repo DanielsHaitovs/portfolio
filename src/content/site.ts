@@ -40,6 +40,8 @@ export const knowsAbout = [
   "PostgreSQL", "Redis", "PHP", "Laravel", "BullMQ", "RabbitMQ", "Stripe", "iDEAL", "BLIK", "Bancontact", "Przelewy24", "Klarna",
   "MongoDB", "MySQL", "GraphQL", "Prisma", "Elasticsearch", "Varnish", "Python", "Docker", "Kubernetes", "GCP",
   "Grafana", "Playwright", "k6", "Paysera", "ScandiPWA", "Strapi",
+  "LLM integration", "Claude API", "Model Context Protocol (MCP)", "AI agents", "Spec-driven development",
+  "RabbitMQ", "Kubernetes", "OpenTelemetry", "Multi-tenancy",
   "Headless commerce", "ERP integration", "Payment integration", "Checkout optimisation",
 ];
 
@@ -70,6 +72,7 @@ export const about = {
   paragraphs: [
     "I'm a senior full-stack engineer in Riga. I started in 2019 testing large Magento stores at Scandiweb, then built Magento 2 stores for brands like B&B Italia and Aspesi at 77Agency, part of the Jakala group.",
     "In 2022 I moved to the Netherlands within a month to join Goedgemerkt, where I built most of the technical infrastructure for a manufacturer selling across the EU and UK. Today I lead the architecture of PlazaFashionStore's headless Magento store and take on client work through my own company.",
+    "I work with AI every day: Claude and other LLMs inside products, agent skills, MCP servers, plugins and connectors, and a spec-driven, AI-assisted way of delivering software that I use on all my own products.",
     "I don't know everything. When I hit a problem I don't understand, I keep going until I've figured it out.",
   ],
 };
@@ -116,6 +119,31 @@ export const cases = [
     body: "Researched, designed and built the company's Next.js site end to end, with a REST API for booking appointments, automated email confirmations, and Google Analytics and Search Console tracking.",
     result: "100/100 SEO score at launch",
     tags: ["Next.js", "React", "TypeScript", "REST API", "SMTP", "SSR", "Core Web Vitals", "SEO", "Google Analytics", "Google Search Console", "UI/UX design", "Docker", "CI/CD", "Git/GitLab", "Google APIs", "Figma", "InDesign", "BrowserStack"],
+  },
+];
+
+// Products built on my own time. Shown under "Own products", same layout as the case studies.
+export const products = [
+  {
+    meta: "Own product · in development · 2023–now",
+    title: "Commerce and ERP platform",
+    body: "A platform designed so a business can set up a B2B and B2C store in a few clicks, with ERP, warehouse, sales and accounting built in. Designed and built alone: NestJS services for the gateway, users and roles, audit and catalog, a Next.js workspace, multi-tenancy, MFA, mTLS between services, idempotent requests and durable messaging over RabbitMQ.",
+    result: "Architecture, back end, UI, infrastructure and monitoring, all built solo",
+    tags: ["Nx", "pnpm", "NestJS", "Fastify", "Next.js", "React", "TypeScript", "PostgreSQL", "MongoDB", "Redis", "RabbitMQ", "BullMQ", "TypeORM", "Microservices", "DDD", "Multi-tenancy", "MFA", "mTLS", "Swagger", "OpenTelemetry", "Prometheus", "Grafana", "Loki", "Tempo", "Traefik", "Nginx", "Docker", "Kubernetes", "Jest", "Playwright", "Mailpit", "CI/CD", "Git", "Spec Kit", "Claude Code", "MCP"],
+  },
+  {
+    meta: "Own product · AI · 2026",
+    title: "AI accounting assistant",
+    body: "An accounting service with built-in AI that suggests and advises on personal and company income and on financial rules under Latvian law. Imports bank statements from PDF, Excel and Word files, keeps the data on the owner's machine, and signs in with an authenticator app.",
+    result: "Working prototype, 196 commits in six weeks",
+    tags: ["Next.js", "React", "NestJS", "TypeScript", "PostgreSQL", "LLM", "Zod", "Tailwind", "shadcn/ui", "PDF and Excel parsing", "TOTP", "Vitest", "Playwright", "Docker", "Spec Kit", "Claude Code", "Agent skills"],
+  },
+  {
+    meta: "Own product · AI · 2026",
+    title: "AI trading workstation",
+    body: "Reads financial news as it is published, scores it with Claude (with a keyword fallback), and combines it with technical indicators into buy, sell or hold suggestions. Compares strategies on any symbol and sends orders to Interactive Brokers over REST, behind risk limits, order previews, a kill switch and an audit log. A person approves every order.",
+    result: "Simulator, paper and live modes; 246 commits in two weeks",
+    tags: ["NestJS", "Next.js", "React", "TypeScript", "PostgreSQL", "TypeORM", "Claude API", "Anthropic SDK", "WebSockets", "RSS", "Recharts", "SWR", "Zod", "Interactive Brokers API", "Vitest", "Playwright", "Docker", "Agent skills", "Claude Code"],
   },
 ];
 
