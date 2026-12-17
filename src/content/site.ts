@@ -71,7 +71,7 @@ export const about = {
   heading: "Hi, I'm Daniels",
   paragraphs: [
     "I'm a senior full-stack engineer in Riga. I started in 2019 testing large Magento stores at Scandiweb, then built Magento 2 stores for brands like B&B Italia and Aspesi at 77Agency, part of the Jakala group.",
-    "In 2022 I moved to the Netherlands within a month to join Goedgemerkt, where I built most of the technical infrastructure for a manufacturer selling across the EU and UK. Today I lead the architecture of PlazaFashionStore's headless Magento store and take on client work through my own company.",
+    "In 2022 I moved to the Netherlands within a month to join Goedgemerkt, where I worked on the headless commerce platform, NestJS services and integrations for a manufacturer selling across the EU and UK. Today I lead the architecture of PlazaFashionStore's headless Magento store and take on client work through my own company.",
     "I work with AI every day: Claude and other LLMs inside products, agent skills, MCP servers, plugins and connectors, and a spec-driven, AI-assisted way of delivering software that I use on all my own products.",
     "I don't know everything. When I hit a problem I don't understand, I keep going until I've figured it out.",
   ],
@@ -88,7 +88,7 @@ export const cases = [
   {
     meta: "Dutch manufacturer · 7 countries · 2022–2025",
     title: "Magento to headless BigCommerce",
-    body: "Moved a manufacturer selling in the Netherlands, Germany, France, Spain, Italy, Poland and the UK, plus Amazon in each country, to headless BigCommerce. Built most of its back end as NestJS services: orders, customers, discounts, marketing, Amazon channels, Stripe, DHL and B2B partner integrations.",
+    body: "Worked on moving a manufacturer selling in the Netherlands, Germany, France, Spain, Italy, Poland and the UK, plus Amazon in each country, to headless BigCommerce. Built and maintained NestJS services and integrations for orders, customers, discounts, marketing, Amazon channels, Stripe, DHL and B2B partners.",
     result: "Thousands of orders a day from 14 storefronts to production, with no manual steps",
     tags: ["NestJS", "Next.js", "TypeScript", "BigCommerce", "Magento 2", "Adobe", "Strapi", "Stripe", "DHL API", "Amazon", "Facebook (Meta)", "Elasticsearch", "REST APIs", "Microservices", "Python", "PHP", "Docker", "Rancher", "CI/CD", "Git/GitLab", "Figma", "InDesign", "BrowserStack", "Unit tests", "Integration tests", "E2E tests", "Stress testing", "Penetration testing"],
   },
