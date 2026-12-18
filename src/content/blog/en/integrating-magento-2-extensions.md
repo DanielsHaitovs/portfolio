@@ -1,14 +1,14 @@
 ---
-title: "Mageplaza, Amasty and Google extensions in Magento 2: how to add them without regrets"
-description: What I learned integrating third-party Magento 2 extensions into brand stores: checking them before install, adapting them without touching vendor code, and keeping upgrades safe.
+title: "Mageplaza, Amasty and Google extensions in Magento 2: integrating and customising them"
+description: What I learned integrating and customising third-party Magento 2 extensions for brand stores: checking them before install, changing vendor code safely, and keeping upgrades possible.
 date: 2026-12-19
 period: Early 2021
 tags: Magento 2, Extensions, Mageplaza, Amasty, PHP
 ---
 
-When I moved from testing Magento stores into building them, at a Magento agency in Riga, a big part of the work was third-party extensions. Brand stores need layered navigation, promotions, SEO tools, Google integrations, payment methods and admin tools, and nobody writes all of that from scratch. I integrated extensions from Mageplaza, Amasty, Google and other vendors, and adapted them to each brand.
+When I moved from testing Magento stores into building them, at a Magento agency in Riga, a big part of the work was third-party extensions. Brand stores need layered navigation, promotions, SEO tools, Google integrations, payment methods and admin tools, and nobody writes all of that from scratch. I integrated extensions from Mageplaza, Amasty, Google and other vendors, and customised them and existing Magento modules to fit each client's needs.
 
-An extension saves weeks when it fits. When it doesn't, it becomes the part of the store nobody dares to touch. This is how I learned to tell the difference, and how to change an extension without owning its problems.
+An extension saves weeks when it fits. When it doesn't, it becomes the part of the store nobody dares to touch. This is how I learned to tell the difference, and how to customise an extension so it does what the client needs.
 
 ## Check it before you install it
 
@@ -16,23 +16,24 @@ Before an extension goes anywhere near the store, answer a few questions:
 
 - **Does it support your Magento version?** Vendors list the versions they test on. An extension made for 2.3 may install on 2.4 and break at checkout.
 - **Does it install through Composer?** Then it lives in `vendor/`, can be updated with one command, and its version is pinned in `composer.lock`. A ZIP copied into `app/code` is harder to update and easy to edit by accident.
-- **What does it override?** Look at its `di.xml`. Plugins (interceptors) are fine. A `preference` that replaces a core class is a warning sign, because only one module can win, and two extensions replacing the same class will clash.
+- **What does it override?** Look at its `di.xml`. Plugins (interceptors) are fine. A `preference` that replaces a core class needs a closer look, because only one module can win, and two extensions replacing the same class will clash.
 - **What does it add to checkout and the product page?** Those pages carry the money. Every extra script or block there needs a reason.
 
 Install it on a copy of the store first, with the store's real theme and other extensions, and click through checkout. Extensions often work alone and fail next to each other.
 
-## Change it without editing it
+## Customising it for the client
 
-The brand always wants something slightly different from what the extension does. The rule I follow: **never edit files in `vendor/`**. The next `composer update` throws the change away, and nobody will remember it was there.
+The client always wants something the extension doesn't do. Sometimes a setting or a small change on top is enough. More often, client needs meant customising the extension itself, and existing Magento modules too: changing their logic, their admin pages and their templates until they did what the brand needed.
 
-Magento gives you better tools:
+That means changing vendor code, and there's no way around it. What matters is doing it so the change survives the next update. Here are the ways to do it, from lightest to heaviest:
 
-- **A plugin** (`before`, `after` or `around`) on the extension's public method changes its input or output from your own module.
-- **A layout XML file** in your theme moves, removes or adds blocks without touching the extension's templates.
-- **A template override** in your theme replaces one `.phtml` file when the markup has to change. Copy only the file you need, and check it again when the extension updates.
-- **Configuration** often already does what you need. Read the extension's settings and docs before writing code.
+- **A plugin** (`before`, `after` or `around`) on a public method, from your own module, when you only need to change what goes in or comes out.
+- **A preference** that replaces the extension's class with your own subclass, when the logic itself has to change. Only one module can win a preference, so check nothing else replaces the same class.
+- **Layout XML and template overrides** in your theme, when the markup or the blocks on a page have to change.
+- **A patch file** applied by Composer (for example with `cweagans/composer-patches`), when you have to change the extension's own files. The change lives in the repository, is re-applied on every install, and fails loudly if an update changes the same lines.
+- **Taking the extension over**: moving it into `app/code` and owning it, when the customisation is so deep that the vendor's updates no longer apply. Then it's your code, with your tests.
 
-All of that goes in a small module of your own, such as `Brand_AmastyCustomisation`, so anyone can see what was changed and why.
+What to avoid is editing files in `vendor/` by hand and leaving it at that. The next `composer install` on another machine throws the change away, and nobody remembers it was there. Whichever way you pick, keep a short note in the repository of what you changed in which extension and why.
 
 ## Multi-store makes it harder
 

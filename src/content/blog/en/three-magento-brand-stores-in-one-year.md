@@ -14,7 +14,7 @@ I worked full stack on all three: front end, back end and integrations. The stor
 
 - **Custom modules** for what the brands needed and Magento didn't do.
 - **Admin extensions**, so the brands' teams could manage the store themselves without asking a developer.
-- **Third-party extensions** from Mageplaza, Amasty and others, adapted to each brand without editing vendor code.
+- **Customising existing modules and extensions** from Mageplaza, Amasty, Google and others, so they supported each client's needs.
 - **Themes** built with Magento's own front-end stack: LESS for styles, Knockout.js and jQuery for the interactive parts.
 
 ## Why three brands at once is a different job
