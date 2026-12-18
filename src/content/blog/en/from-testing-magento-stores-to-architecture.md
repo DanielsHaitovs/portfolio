@@ -1,7 +1,7 @@
 ---
 title: "From testing Magento stores to leading the architecture"
 description: How I started in 2019 as a QA engineer on large Magento projects, learned Magento 2 in my spare time, and what testing still teaches me as a senior engineer.
-date: 2026-12-18
+date: 2026-12-19
 tags: Career, QA, Magento 2, E-commerce
 ---
 
