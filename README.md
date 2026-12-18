@@ -32,6 +32,13 @@ The site is served in English at `/` and in German, Dutch, Latvian and Russian a
 - Facts that are the same in every language (email, links, prices, tech tags, footer stack): `src/content/site.ts`.
 - Languages, their names and URL prefixes: `src/i18n.ts`.
 
+## Blog
+- Posts are Markdown files: `src/content/blog/<language>/<slug>.md`, e.g. `src/content/blog/en/ideal-blik-stripe.md` is served at `/blog/ideal-blik-stripe`. The file name is the URL, lowercase words joined by dashes.
+- A translation uses the same file name in another language folder (`src/content/blog/de/ideal-blik-stripe.md` → `/de/blog/ideal-blik-stripe`). The pages link to each other with `hreflang`.
+- Each file starts with front matter: `title`, `description` (~155 characters, used by Google and social cards), `date` (YYYY-MM-DD), and optionally `updated`, `tags` (comma-separated) and `draft: true` (hides the post).
+- Blog pages in a language without its own posts list the English posts and are kept out of search results until they have one.
+- Generated per language: blog index, post pages with Article structured data, RSS feed at `/blog/feed.xml`, sitemap entries.
+
 ## SEO
 - Set `NEXT_PUBLIC_SITE_URL` (e.g. `https://danielshaitovs.dev`) in the Vercel env, or in your shell or `.env` before `docker compose build prod`. It is baked in at build time and drives canonical URLs, sitemap, robots and social cards.
 - Generated: `/sitemap.xml`, `/robots.txt`, `/manifest.webmanifest`, `/opengraph-image` (share card; one per language at `/<lang>/opengraph-image`), `/icon.svg`, `/apple-icon`.
@@ -43,6 +50,7 @@ The site is served in English at `/` and in German, Dutch, Latvian and Russian a
 ## Structure
 - `src/app/[lang]/layout.tsx` – fonts (self-hosted via next/font), SEO metadata
 - `src/app/[lang]/page.tsx` – page composition; `[lang]/not-found.tsx` – 404 page in each language
+- `src/app/[lang]/blog/` – blog index, post page and RSS feed; `src/content/blog/index.ts` reads the Markdown files
 - `src/components/LanguageSwitch.tsx` – language menu in the nav (plain links, no JavaScript)
 - `src/app/globals.css` – all styles
 - `src/components/HeroScene.tsx` – starts the 3D hero (only on screens ≥760px, slower with reduced motion)

@@ -1,3 +1,4 @@
+import { JsonLd } from "./JsonLd";
 import { areaServed, knowsAbout, servicePrices, site } from "@/content/site";
 import { getCopy, getLocale } from "@/content/copy";
 import { localePath, locales } from "@/i18n";
@@ -75,11 +76,5 @@ export async function StructuredData() {
       },
     ],
   };
-  return (
-    <script
-      type="application/ld+json"
-      // JSON.stringify output; escape "<" so content can never close the script tag
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }}
-    />
-  );
+  return <JsonLd data={data} />;
 }

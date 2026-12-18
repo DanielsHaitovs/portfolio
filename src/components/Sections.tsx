@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { caseTags, footerStack, productTags, servicePrices, site } from "@/content/site";
-import { getCopy } from "@/content/copy";
+import { getCopy, getLocale } from "@/content/copy";
+import { localePath } from "@/i18n";
 import type { CaseText, Copy } from "@/content/copy/types";
 import { Stage } from "./Stage";
 import { CopyEmail } from "./CopyEmail";
@@ -133,11 +134,18 @@ export async function Contact() {
   );
 }
 
-export async function Footer() {
-  const { footer, role } = await getCopy();
+export async function Footer({ onHome = false }: { onHome?: boolean }) {
+  const [locale, { footer, role }] = await Promise.all([getLocale(), getCopy()]);
+  const home = onHome ? "" : localePath(locale);
   return (
     <footer className="pad">
-      <div><h3>{footer.work}</h3><a href="#work">{footer.caseStudies}</a><a href="#services">{footer.services}</a><a href="#contact">{footer.process}</a></div>
+      <div>
+        <h3>{footer.work}</h3>
+        <a href={`${home}#work`}>{footer.caseStudies}</a>
+        <a href={`${home}#services`}>{footer.services}</a>
+        <a href={localePath(locale, "/blog")}>{footer.blog}</a>
+        <a href={`${home}#contact`}>{footer.process}</a>
+      </div>
       <div><h3>{footer.stack}</h3>{footerStack.map((s) => <span key={s}>{s}</span>)}</div>
       <div><h3>{footer.languages}</h3>{footer.languageList.map((s) => <span key={s}>{s}</span>)}</div>
       <div><h3>{footer.social}</h3><a href={site.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href={`mailto:${site.email}`}>{footer.email}</a></div>

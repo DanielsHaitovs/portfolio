@@ -4,7 +4,6 @@ import { Anton, IBM_Plex_Mono, Inter, Oswald } from "next/font/google";
 import { site } from "@/content/site";
 import { getCopy, getLocale } from "@/content/copy";
 import { languageAlternates, localePath, locales, ogLocales } from "@/i18n";
-import { StructuredData } from "@/components/StructuredData";
 import "../globals.css";
 
 // `subsets` only picks what is preloaded. Other alphabets still load on demand if the copy uses them.
@@ -72,7 +71,6 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
           </filter>
         </svg>
         {children}
-        <StructuredData />
       </body>
     </html>
   );
