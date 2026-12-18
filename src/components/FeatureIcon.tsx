@@ -1,4 +1,4 @@
-import type { FeatureIcon as Kind } from "@/content/site";
+import type { FeatureIcon as Kind } from "@/content/copy/types";
 import { dotsPath } from "./dots";
 
 const shapes: Record<Kind, (x: number, y: number) => boolean> = {

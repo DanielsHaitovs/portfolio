@@ -1,10 +1,9 @@
 "use client";
 import { useEffect, useState } from "react";
-import { site } from "@/content/site";
 import { Orb } from "./Orb";
 
 // Sticky "hire" bar: shows after the hero, hides near the footer.
-export function HireBar() {
+export function HireBar({ name, role, cta }: { name: string; role: string; cta: string }) {
   const [show, setShow] = useState(false);
   useEffect(() => {
     const hero = document.getElementById("top");
@@ -31,8 +30,8 @@ export function HireBar() {
   return (
     <div className={`bar${show ? " on" : ""}`} aria-hidden={!show}>
       <Orb color="#111" />
-      <div><b>{site.name}</b>{site.role}</div>
-      <a href="#contact" tabIndex={show ? 0 : -1}>Get a free look</a>
+      <div><b>{name}</b>{role}</div>
+      <a href="#contact" tabIndex={show ? 0 : -1}>{cta}</a>
     </div>
   );
 }

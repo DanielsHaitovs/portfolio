@@ -1,26 +1,27 @@
 "use client";
-import { useEffect, useRef } from "react";
-import { bigWord } from "@/content/site";
+import { useEffect, useRef, type CSSProperties } from "react";
+import type { Copy } from "@/content/copy/types";
 
+type Labels = Copy["stage"];
+
+// Floating tiles around the phone: position, scroll strength and float delay.
 const tiles = [
-  { cls: "k", x: 7, y: 20, s: -0.25, delay: -1, body: (
-    <><b>Checkout.ts</b><div className="code"><em>await</em> stripe{"\n"}  .paymentIntents{"\n"}  .confirm(id){"\n"}<em>await</em> queue{"\n"}  .add(&apos;order.paid&apos;)</div></>
-  ) },
-  { cls: "o2 hm", x: 15, y: 47, s: 0.2, delay: -3, body: (
-    <><b>Local methods</b>iDEAL ✓<br />BLIK ✓<br />Bancontact ✓<br />Przelewy24 ✓</>
-  ) },
-  { cls: "l", x: 3, y: 58, s: 0.35, delay: -5, body: (
-    <><b>ERP sync</b>Stock · 3 warehouses<br />Farfetch · Koongo<Bars h={[40, 70, 55, 90, 65]} /></>
-  ) },
-  { cls: "s", x: 76, y: 18, s: 0.3, delay: -2, body: (
-    <><b>k6 stress test</b>p95 under load<Bars h={[85, 62, 48, 36, 30, 27]} /></>
-  ) },
-  { cls: "k hm", x: 86, y: 44, s: -0.2, delay: -4, body: (
-    <><b>Inbox pattern</b>callback ← received<br />dedupe ✓<br />process ✓<br />ack ✓</>
-  ) },
-  { cls: "l", x: 80, y: 62, s: -0.35, delay: -6, body: (
-    <><b>DHL label</b>EU → UK<br />Order 4812<div className="bc"></div></>
-  ) },
+  { cls: "k", x: 7, y: 20, s: -0.25, delay: -1 },
+  { cls: "o2 hm", x: 15, y: 47, s: 0.2, delay: -3 },
+  { cls: "l", x: 3, y: 58, s: 0.35, delay: -5 },
+  { cls: "s", x: 76, y: 18, s: 0.3, delay: -2 },
+  { cls: "k hm", x: 86, y: 44, s: -0.2, delay: -4 },
+  { cls: "l", x: 80, y: 62, s: -0.35, delay: -6 },
+];
+
+// Tile contents, in the same order. Tech names stay in English; short labels come from the copy.
+const tileBodies = (t: Labels) => [
+  <><b>Checkout.ts</b><div className="code"><em>await</em> stripe{"\n"}  .paymentIntents{"\n"}  .confirm(id){"\n"}<em>await</em> queue{"\n"}  .add(&apos;order.paid&apos;)</div></>,
+  <><b>{t.localMethods}</b>iDEAL ✓<br />BLIK ✓<br />Bancontact ✓<br />Przelewy24 ✓</>,
+  <><b>ERP sync</b>{t.stock}<br />Farfetch · Koongo<Bars h={[40, 70, 55, 90, 65]} /></>,
+  <><b>k6 stress test</b>{t.underLoad}<Bars h={[85, 62, 48, 36, 30, 27]} /></>,
+  <><b>Inbox pattern</b>callback ← received<br />dedupe ✓<br />process ✓<br />ack ✓</>,
+  <><b>DHL label</b>EU → UK<br />{t.order} 4812<div className="bc"></div></>,
 ];
 
 function Bars({ h }: { h: number[] }) {
@@ -28,7 +29,8 @@ function Bars({ h }: { h: number[] }) {
 }
 
 // Phone, headline and tiles move with scroll position.
-export function Stage() {
+export function Stage({ bigWord, scale = 1, labels }: { bigWord: string; scale?: number; labels: Labels }) {
+  const bodies = tileBodies(labels);
   const stage = useRef<HTMLDivElement>(null);
   const phone = useRef<HTMLDivElement>(null);
   const big = useRef<HTMLDivElement>(null);
@@ -74,17 +76,17 @@ export function Stage() {
 
   return (
     <div className="stage" ref={stage}>
-      <div className="big" ref={big}>{bigWord}</div>
-      <div className="phone" ref={phone} role="img" aria-label="Illustration of a mobile checkout">
+      <div className="big" ref={big} style={{ "--fit": scale } as CSSProperties}>{bigWord}</div>
+      <div className="phone" ref={phone} role="img" aria-label={labels.label}>
         <div className="scr">
-          <div className="tt"><span>Checkout</span><span>2 items</span></div>
+          <div className="tt"><span>{labels.checkout}</span><span>{labels.items}</span></div>
           <div className="amt">€84.90</div>
           <div className="pm on"><span>iDEAL</span><i></i></div>
           <div className="pm"><span>BLIK</span><i></i></div>
           <div className="pm"><span>Bancontact</span><i></i></div>
-          <div className="pm"><span>Card</span><i></i></div>
-          <div className="ok">● Webhook received · order synced</div>
-          <div className="pay">Pay €84.90</div>
+          <div className="pm"><span>{labels.card}</span><i></i></div>
+          <div className="ok">● {labels.synced}</div>
+          <div className="pay">{labels.pay} €84.90</div>
         </div>
       </div>
       {tiles.map((t, i) => (
@@ -94,7 +96,7 @@ export function Stage() {
           className={`tile ${t.cls}`}
           style={{ left: `${t.x}%`, top: `${t.y}%`, animationDelay: `${t.delay}s` }}
         >
-          <div className="in">{t.body}</div>
+          <div className="in">{bodies[i]}</div>
         </div>
       ))}
     </div>
