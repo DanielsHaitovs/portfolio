@@ -38,7 +38,7 @@ function parse(file: string, locale: Locale, slug: string): Post | null {
   const meta: Record<string, string> = {};
   for (const line of m[1].split("\n")) {
     const i = line.indexOf(":");
-    if (i > 0) meta[line.slice(0, i).trim()] = line.slice(i + 1).trim();
+    if (i > 0) meta[line.slice(0, i).trim()] = line.slice(i + 1).trim().replace(/^"(.*)"$/, "$1");
   }
   if (meta.draft === "true") return null;
   for (const key of ["title", "description", "date"]) {
