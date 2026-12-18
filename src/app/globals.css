@@ -67,8 +67,11 @@ nav{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;align-items:center;j
 .hd p{font-family:var(--m);text-transform:uppercase;max-width:36ch;color:#444}
 .hd.own{margin-top:90px}
 .cs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,.9fr);gap:28px;padding:30px 0;border-top:1.5px solid #121212;position:relative;isolation:isolate}
-.cs:before{content:"";position:absolute;inset:0 -14px;z-index:-1;background:var(--cr2);opacity:0;transition:opacity .3s}
-@media(hover:hover){.cs:hover:before{opacity:1}}
+.cs:before{content:"";position:absolute;inset:0 -14px;z-index:-1;background:var(--cr2);opacity:0;transform:scaleX(.96);transition:opacity .3s,transform .3s}
+.cs>*{transition:transform .3s}
+@media(hover:hover){.cs:hover:before{opacity:1;transform:none}}
+@media(min-width:881px){.cs>:nth-child(2){padding-right:28px}}
+@media(hover:hover) and (min-width:881px){.cs:hover>:first-child{transform:translateX(18px)}.cs:hover>ul{transform:translateX(-18px)}}
 .cs small{font-family:var(--m);text-transform:uppercase;color:#555;display:block;margin-bottom:10px;font-size:13px}
 .cs h3{font:400 clamp(26px,2.6vw,38px)/1 var(--font-anton),sans-serif;text-transform:uppercase}
 .cs p{color:#333;font-size:16.5px}
