@@ -1,9 +1,10 @@
 import type { MetadataRoute } from "next";
 import { site } from "@/content/site";
+import { en } from "@/content/copy/en";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: `${site.name} · ${site.role}`,
+    name: `${site.name} · ${en.role}`,
     short_name: site.name,
     start_url: "/",
     display: "browser",

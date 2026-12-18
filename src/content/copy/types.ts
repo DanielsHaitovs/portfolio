@@ -1,0 +1,74 @@
+// Shape of the translated copy. Every language file in this folder must fill all of it.
+
+export type FeatureIcon = "card" | "stack" | "node" | "bolt";
+
+export type CaseText = {
+  meta: string;
+  title: string;
+  body: string;
+  result: string;
+};
+
+export type Copy = {
+  role: string;
+  seo: { title: string; description: string; keywords: string[] };
+  nav: { home: string; work: string; services: string; faq: string; hire: string; linkedin: string; language: string };
+  hero: {
+    eyebrow: string;
+    h1Extra: string; // read by screen readers and search engines only
+    left: string;
+    right: string;
+    sub: string;
+    cta: string;
+    seeWork: string;
+  };
+  features: { icon: FeatureIcon; lines: [string, string] }[];
+  intro: string;
+  outro: string;
+  bigWord: string;
+  bigWordScale?: number; // shrinks the big headline when the translation is wider than the English one
+  // Labels on the checkout illustration
+  stage: {
+    label: string;
+    checkout: string;
+    items: string;
+    card: string;
+    synced: string;
+    pay: string;
+    localMethods: string;
+    stock: string;
+    underLoad: string;
+    order: string;
+  };
+  work: { heading: string; sub: string; ownHeading: string; ownSub: string };
+  cases: CaseText[]; // same order as caseTags in site.ts
+  products: CaseText[]; // same order as productTags in site.ts
+  numbers: [string, string][];
+  about: { heading: string; photoAlt: string; paragraphs: string[] };
+  servicesSection: { heading: string; sub: string; start: string };
+  services: { title: string; body: string; points: string[]; hot?: boolean }[]; // same order as servicePrices
+  price: { from: (eur: number) => string; hourly: (eur: number) => string };
+  contact: {
+    stepsHeading: string;
+    sendHeading: string;
+    note?: string; // shown under the email, e.g. which language calls are in
+    copyEmail: string;
+    copied: string;
+    book: string;
+    faqHeading: string;
+  };
+  steps: [string, string][];
+  faq: [string, string][];
+  notFound: { title: string; home: string };
+  footer: {
+    work: string;
+    caseStudies: string;
+    services: string;
+    process: string;
+    stack: string;
+    languages: string;
+    languageList: string[];
+    social: string;
+    email: string;
+  };
+};

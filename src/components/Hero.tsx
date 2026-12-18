@@ -1,9 +1,10 @@
-import { features, hero } from "@/content/site";
+import { getCopy } from "@/content/copy";
 import { FeatureIcon } from "./FeatureIcon";
 import { HeroScene } from "./HeroScene";
 import { Orb } from "./Orb";
 
-export function Hero() {
+export async function Hero() {
+  const { hero, features } = await getCopy();
   return (
     <header className="hero" id="top">
       <HeroScene />
@@ -18,8 +19,8 @@ export function Hero() {
         </h1>
         <p className="sub">{hero.sub}</p>
         <div className="cta">
-          <a className="btn o" href="#contact">Get a free look</a>
-          <a className="btn d" href="#work"><span className="arr">→</span>See the work</a>
+          <a className="btn o" href="#contact">{hero.cta}</a>
+          <a className="btn d" href="#work"><span className="arr">→</span>{hero.seeWork}</a>
         </div>
       </div>
       <div className="spacer"></div>

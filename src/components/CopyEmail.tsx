@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 
-export function CopyEmail({ email }: { email: string }) {
+export function CopyEmail({ email, copyLabel, copiedLabel }: { email: string; copyLabel: string; copiedLabel: string }) {
   const [copied, setCopied] = useState(false);
   const copy = async () => {
     try {
@@ -17,7 +17,7 @@ export function CopyEmail({ email }: { email: string }) {
       <a href={`mailto:${email}`}><span>{email}</span></a>
       <button type="button" onClick={copy}>
         <span className="arr">→</span>
-        <span aria-live="polite">{copied ? "Copied" : "Copy email"}</span>
+        <span aria-live="polite">{copied ? copiedLabel : copyLabel}</span>
       </button>
     </div>
   );

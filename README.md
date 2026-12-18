@@ -27,18 +27,23 @@ docker compose up --build prod # production build           -> http://localhost:
 - Stop with `Ctrl+C`, or `docker compose down`.
 
 ## Edit content
-All text, prices, case studies, numbers and FAQ are in `src/content/site.ts`.
+The site is served in English at `/` and in German, Dutch, Latvian and Russian at `/de`, `/nl`, `/lv` and `/ru`.
+- Text in each language: `src/content/copy/<language>.ts` (`en.ts`, `de.ts`, `nl.ts`, `lv.ts`, `ru.ts`). Change English first, then the same line in the other files. TypeScript fails the build if a language misses a field.
+- Facts that are the same in every language (email, links, prices, tech tags, footer stack): `src/content/site.ts`.
+- Languages, their names and URL prefixes: `src/i18n.ts`.
 
 ## SEO
 - Set `NEXT_PUBLIC_SITE_URL` (e.g. `https://danielshaitovs.dev`) in the Vercel env, or in your shell or `.env` before `docker compose build prod`. It is baked in at build time and drives canonical URLs, sitemap, robots and social cards.
-- Generated: `/sitemap.xml`, `/robots.txt`, `/manifest.webmanifest`, `/opengraph-image` (share card), `/icon.svg`, `/apple-icon`.
-- JSON-LD (schema.org): WebSite, Person, ProfessionalService (EU countries served, services with EUR prices), FAQPage. Source: `src/components/StructuredData.tsx`.
+- Generated: `/sitemap.xml`, `/robots.txt`, `/manifest.webmanifest`, `/opengraph-image` (share card; one per language at `/<lang>/opengraph-image`), `/icon.svg`, `/apple-icon`.
+- Every language has its own canonical URL, `hreflang` links to the others (plus `x-default` = English) and a sitemap entry.
+- JSON-LD (schema.org): WebSite, Person, ProfessionalService (EU countries served, services with EUR prices), FAQPage, in the page's language. Source: `src/components/StructuredData.tsx`.
 - After deploying: add the domain in Google Search Console and Bing Webmaster Tools and submit the sitemap.
 - Add a headshot URL to `site.photo` to show it in search results.
 
 ## Structure
-- `src/app/layout.tsx` – fonts (self-hosted via next/font), SEO metadata
-- `src/app/page.tsx` – page composition
+- `src/app/[lang]/layout.tsx` – fonts (self-hosted via next/font), SEO metadata
+- `src/app/[lang]/page.tsx` – page composition; `[lang]/not-found.tsx` – 404 page in each language
+- `src/components/LanguageSwitch.tsx` – language menu in the nav (plain links, no JavaScript)
 - `src/app/globals.css` – all styles
 - `src/components/HeroScene.tsx` – starts the 3D hero (only on screens ≥760px, slower with reduced motion)
 - `src/components/hero/` – the three.js scene, its tiles, and the web worker it runs in

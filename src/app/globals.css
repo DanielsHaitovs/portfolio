@@ -38,7 +38,7 @@ nav{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;align-items:center;j
 .stars{font-family:var(--m);text-align:center;letter-spacing:.3em;padding-top:96px;color:#333}
 .intro{font-family:var(--m);text-transform:uppercase;font-size:clamp(16px,1.55vw,21px);line-height:1.75;text-align:center;max-width:46ch;margin:44px auto 0}
 .stage{position:relative;height:clamp(560px,64vw,860px);margin-top:20px;overflow:hidden}
-.big{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;font-family:var(--font-anton),Impact,sans-serif;color:var(--or);font-size:clamp(84px,17vw,300px);line-height:.85;white-space:nowrap;text-transform:uppercase;z-index:1}
+.big{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;font-family:var(--font-anton),Impact,sans-serif;color:var(--or);font-size:calc(clamp(84px,17vw,300px) * var(--fit,1));line-height:.85;white-space:nowrap;text-transform:uppercase;z-index:1}
 .phone{position:absolute;left:50%;top:50%;width:clamp(190px,20vw,300px);aspect-ratio:9/19;margin:calc(clamp(190px,20vw,300px)*-1.05) 0 0 calc(clamp(190px,20vw,300px)/-2);z-index:2;border-radius:42px;background:linear-gradient(150deg,#262626,#050505 60%);box-shadow:0 40px 80px -20px rgba(0,0,0,.55),inset 0 0 0 2px #333;padding:12px;transform:rotate(14deg);will-change:transform}
 .scr{height:100%;border-radius:32px;background:#0b0b0b;padding:34px 16px 16px;display:flex;flex-direction:column;gap:10px;color:#fff;font-family:var(--m);font-size:11px;overflow:hidden}
 .scr .tt{display:flex;justify-content:space-between;color:#aaa}
@@ -149,3 +149,20 @@ footer{contain-intrinsic-size:auto 400px}
 @media(max-width:759px){.hero h1{filter:none}}
 .eyebrow{font-family:var(--m);text-transform:uppercase;font-size:clamp(12px,1vw,14px);letter-spacing:.08em;color:#bdbdb8;margin-bottom:22px}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+/* language menu in the nav */
+/* the menu opens under the nav's right edge, so it stays on screen on phones too */
+.rt .lang{position:static;border:0}
+.rt .lang summary{font-family:var(--m);text-transform:uppercase;font-size:15px;min-height:46px;padding:0 16px;display:flex;align-items:center;gap:8px;border-radius:8px;background:rgba(60,60,58,.72);backdrop-filter:blur(10px);color:#fff}
+.rt .lang summary:after{content:"▾";width:auto;height:auto;background:none;color:#aaa;font-size:12px;border-radius:0}
+.rt .lang[open] summary:after{transform:rotate(180deg);color:#aaa}
+.rt .lang ul{position:absolute;right:max(2.2vw,16px);top:calc(100% - 14px);margin:0;padding:6px;list-style:none;min-width:200px;background:#161616;border:1px solid #333;border-radius:10px;box-shadow:0 12px 30px rgba(0,0,0,.45)}
+.rt .lang a{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 12px;border-radius:6px;background:none;color:#fff;font:15px var(--font-inter),sans-serif;text-transform:none}
+.rt .lang a:hover{background:#2a2a2a}
+.rt .lang a b{font:500 13px var(--m);text-transform:uppercase;color:var(--g);width:22px}
+.rt .lang a[aria-current]{color:var(--or)}
+.rt .lang a[aria-current] b{color:var(--or)}
+/* line under the email, e.g. which language the work is in */
+.note{margin-top:12px;color:#aaa;font-size:15px}
+/* 404 page */
+.nf{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:24px}
+.nf h1{font-family:var(--m);font-weight:500;text-transform:uppercase;font-size:clamp(32px,6vw,80px);line-height:1}
