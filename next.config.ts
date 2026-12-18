@@ -5,8 +5,8 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   // Small self-contained server bundle for the production Docker image.
   output: "standalone",
-  // fonts read at runtime by the social share image
-  outputFileTracingIncludes: { "/[lang]/opengraph-image": ["./src/assets/**/*"] },
+  // files read at runtime: fonts for the share image, Markdown for blog pages rendered on demand
+  outputFileTracingIncludes: { "/[lang]/opengraph-image": ["./src/assets/**/*"], "/*": ["./src/content/blog/**/*.md"] },
   // The dev server only trusts "localhost". Opening http://127.0.0.1:3000 otherwise blocks its scripts,
   // so the page never starts and the hero tiles never appear. Dev only; production ignores this.
   allowedDevOrigins: ["127.0.0.1"],

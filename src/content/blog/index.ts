@@ -1,0 +1,94 @@
+import { readdirSync, readFileSync, existsSync } from "node:fs";
+import { join } from "node:path";
+import { marked } from "marked";
+import { locales, type Locale } from "@/i18n";
+
+// Blog posts are Markdown files in src/content/blog/<language>/<slug>.md.
+// A translation of a post uses the same file name in another language folder.
+// Each file starts with a front matter block:
+//
+// ---
+// title: Adding iDEAL and BLIK to a store through Stripe
+// description: One or two sentences for search results and social cards (~155 characters).
+// date: 2026-12-20
+// updated: 2026-12-28        (optional)
+// tags: Stripe, iDEAL, BLIK  (optional)
+// draft: true                (optional: hides the post everywhere)
+// ---
+
+export type Post = {
+  slug: string;
+  locale: Locale;
+  title: string;
+  description: string;
+  date: string; // YYYY-MM-DD
+  updated?: string;
+  tags: string[];
+  html: string;
+  minutes: number; // reading time
+};
+
+const root = join(process.cwd(), "src/content/blog");
+const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
+function parse(file: string, locale: Locale, slug: string): Post | null {
+  const raw = readFileSync(file, "utf8").replace(/\r\n/g, "\n");
+  const m = raw.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
+  if (!m) throw new Error(`${file}: missing front matter`);
+  const meta: Record<string, string> = {};
+  for (const line of m[1].split("\n")) {
+    const i = line.indexOf(":");
+    if (i > 0) meta[line.slice(0, i).trim()] = line.slice(i + 1).trim();
+  }
+  if (meta.draft === "true") return null;
+  for (const key of ["title", "description", "date"]) {
+    if (!meta[key]) throw new Error(`${file}: front matter needs "${key}"`);
+  }
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(meta.date)) throw new Error(`${file}: date must be YYYY-MM-DD`);
+  const body = m[2];
+  const words = body.split(/\s+/).filter(Boolean).length;
+  return {
+    slug,
+    locale,
+    title: meta.title,
+    description: meta.description,
+    date: meta.date,
+    updated: meta.updated || undefined,
+    tags: meta.tags ? meta.tags.split(",").map((t) => t.trim()).filter(Boolean) : [],
+    html: marked.parse(body, { async: false, gfm: true }),
+    minutes: Math.max(1, Math.round(words / 220)),
+  };
+}
+
+// All published posts, newest first. Read once per build.
+let cache: Post[] | undefined;
+export function allPosts(): Post[] {
+  if (cache) return cache;
+  const posts: Post[] = [];
+  for (const locale of locales) {
+    const dir = join(root, locale);
+    if (!existsSync(dir)) continue;
+    for (const name of readdirSync(dir)) {
+      if (!name.endsWith(".md")) continue;
+      const slug = name.slice(0, -3);
+      if (!SLUG.test(slug)) throw new Error(`${dir}/${name}: file names must be lowercase words joined by dashes`);
+      const post = parse(join(dir, name), locale, slug);
+      if (post) posts.push(post);
+    }
+  }
+  cache = posts.sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug));
+  return cache;
+}
+
+export function postsIn(locale: Locale): Post[] {
+  return allPosts().filter((p) => p.locale === locale);
+}
+
+export function getPost(locale: Locale, slug: string): Post | undefined {
+  return allPosts().find((p) => p.locale === locale && p.slug === slug);
+}
+
+// Languages a post is written in.
+export function translationsOf(slug: string): Locale[] {
+  return allPosts().filter((p) => p.slug === slug).map((p) => p.locale);
+}

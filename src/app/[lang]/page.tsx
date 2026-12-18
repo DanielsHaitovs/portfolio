@@ -4,12 +4,13 @@ import { About, Contact, Footer, Intro, Numbers, Services, Work } from "@/compon
 import { HireBar } from "@/components/HireBar";
 import { site } from "@/content/site";
 import { getCopy } from "@/content/copy";
+import { StructuredData } from "@/components/StructuredData";
 
 export default async function Home() {
   const t = await getCopy();
   return (
     <>
-      <Nav />
+      <Nav onHome />
       <main>
         <Hero />
         <Intro />
@@ -19,8 +20,9 @@ export default async function Home() {
         <Services />
         <Contact />
       </main>
-      <Footer />
+      <Footer onHome />
       <HireBar name={site.name} role={t.role} cta={t.hero.cta} />
+      <StructuredData />
     </>
   );
 }

@@ -12,7 +12,7 @@ export type CaseText = {
 export type Copy = {
   role: string;
   seo: { title: string; description: string; keywords: string[] };
-  nav: { home: string; work: string; services: string; faq: string; hire: string; linkedin: string; language: string };
+  nav: { home: string; work: string; services: string; faq: string; blog: string; hire: string; linkedin: string; language: string };
   hero: {
     eyebrow: string;
     h1Extra: string; // read by screen readers and search engines only
@@ -59,10 +59,24 @@ export type Copy = {
   };
   steps: [string, string][];
   faq: [string, string][];
+  blog: {
+    title: string; // <title> of the blog index
+    heading: string;
+    sub: string;
+    minutes: (n: number) => string; // reading time
+    published: string;
+    updated: string;
+    allPosts: string;
+    inEnglish: string; // label on posts not translated into this language
+    empty: string;
+    ctaTitle: string;
+    ctaBody: string;
+  };
   notFound: { title: string; home: string };
   footer: {
     work: string;
     caseStudies: string;
+    blog: string;
     services: string;
     process: string;
     stack: string;
