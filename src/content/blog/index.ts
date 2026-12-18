@@ -13,6 +13,7 @@ import { locales, type Locale } from "@/i18n";
 // date: 2026-12-20
 // updated: 2026-12-28        (optional)
 // tags: Stripe, iDEAL, BLIK  (optional)
+// period: 2019–2021         (optional: the years the post is about; shown instead of the date)
 // draft: true                (optional: hides the post everywhere)
 // ---
 
@@ -23,6 +24,7 @@ export type Post = {
   description: string;
   date: string; // YYYY-MM-DD
   updated?: string;
+  period?: string; // shown in place of the date, e.g. 2019–2021
   tags: string[];
   html: string;
   minutes: number; // reading time
@@ -54,6 +56,7 @@ function parse(file: string, locale: Locale, slug: string): Post | null {
     description: meta.description,
     date: meta.date,
     updated: meta.updated || undefined,
+    period: meta.period || undefined,
     tags: meta.tags ? meta.tags.split(",").map((t) => t.trim()).filter(Boolean) : [],
     html: marked.parse(body, { async: false, gfm: true }),
     minutes: Math.max(1, Math.round(words / 220)),

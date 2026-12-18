@@ -69,8 +69,8 @@ export default async function BlogPost({ params }: PageProps<"/[lang]/blog/[slug
             <h1>{post.title}</h1>
             <p className="lead">{post.description}</p>
             <small>
-              {site.name} · {t.blog.published} <time dateTime={post.date}>{formatDate(post.date, locale)}</time>
-              {post.updated && <> · {t.blog.updated} <time dateTime={post.updated}>{formatDate(post.updated, locale)}</time></>}
+              {site.name} · {post.period ?? <>{t.blog.published} <time dateTime={post.date}>{formatDate(post.date, locale)}</time></>}
+              {!post.period && post.updated && <> · {t.blog.updated} <time dateTime={post.updated}>{formatDate(post.updated, locale)}</time></>}
               {" · "}{t.blog.minutes(post.minutes)}
             </small>
           </header>
