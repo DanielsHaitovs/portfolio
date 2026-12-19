@@ -8,6 +8,8 @@ tags: NestJS, Next.js, Amazon, SP-API, Integrations, Order processing
 
 A Dutch manufacturer I worked for sells in seven countries, through its own stores and through an Amazon channel in each country. At one point I took over the Amazon technical side. The main piece was an app, built with NestJS and Next.js, that brings the orders from all seven Amazon channels into the company's own system and on to production, with no manual steps.
 
+The app read the orders in two ways: through Amazon's API and from the order report files of Seller Central. In the other direction it sent the shipment confirmation and the tracking number back to Amazon. Stock was never part of it, because the products had no stock to keep in sync.
+
 Marketplace orders look simple: fetch them and save them. The work is in everything around that. Seven channels mean seven languages, several currencies and tax rules, and a customer who expects the parcel just as fast as from any other seller. This post is what an order pipeline like that has to get right, whatever you build it with.
 
 ## 1. One order format inside
@@ -21,12 +23,13 @@ So the first job is a translation layer:
 - **Addresses.** Formats differ per country. Normalise them once, on the way in.
 - **The original.** Store the order exactly as it arrived next to your own version. When someone asks "what did Amazon actually send us?", you can answer in a minute.
 
-## 2. Listen for changes, and still go and check
+## 2. More than one way to hear about an order
 
-Amazon's Selling Partner API has two ways to learn about orders, and a reliable pipeline uses both:
+A reliable pipeline never depends on one way of hearing about orders. Amazon offers three, and they cover for each other:
 
-- **Notifications.** You subscribe to order changes and Amazon puts a message on a queue when an order is created or changes status. It's fast, and you don't have to keep asking.
+- **Notifications.** Through the Selling Partner API you subscribe to order changes, and Amazon puts a message on a queue when an order is created or changes status. It's fast, and you don't have to keep asking.
 - **Polling.** On a schedule, ask the Orders API for everything that changed since the last run (`searchOrders` in the current version of the API). It's slower, but it finds whatever a lost notification missed.
+- **Order reports.** Seller Central produces report files that list the orders of a period. Read them on a schedule and compare them with what your system already has. An order that is in the report and not in your database is a gap you want to hear about the same day.
 
 For Europe there's one API endpoint, and the Netherlands, Germany, France, Spain, Italy, Poland and the UK are separate marketplaces behind it. Each order says which marketplace it belongs to.
 
@@ -54,7 +57,7 @@ For a company that makes the product after the order comes in, one question matt
 
 ## 5. Tell Amazon what happened
 
-The loop isn't closed when the parcel leaves. Amazon expects a shipment confirmation with the carrier and tracking number, and a confirmation that comes late counts against the seller's late shipment rate. The same app that brings orders in should send the confirmation back as soon as production and shipping report it, and retry until Amazon accepts it.
+The loop isn't closed when the parcel leaves. Amazon expects a shipment confirmation with the carrier and tracking number, and a confirmation that comes late counts against the seller's late shipment rate. The same app that brings orders in should send the confirmation back as soon as production and shipping report it, and retry until Amazon accepts it. The app I built did that for all seven channels.
 
 ## 6. Take only the personal data you need
 
@@ -71,7 +74,7 @@ Fully automatic doesn't mean nobody looks. It means people only look at the orde
 ## The checklist
 
 - One internal order format, with the original order stored next to it.
-- Notifications for speed, polling for whatever they miss.
+- Notifications for speed, polling and order reports for whatever they miss.
 - Amazon's order ID as a unique key, and steps that are safe to repeat.
 - Only paid orders go to production, with a clear point of no return.
 - Shipment confirmations sent back, with retries.

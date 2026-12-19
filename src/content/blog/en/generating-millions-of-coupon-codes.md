@@ -8,6 +8,16 @@ tags: NestJS, Next.js, Marketing, Coupons, Performance
 
 At a Dutch manufacturer I worked for, the marketing team needed coupon codes in very large numbers, each batch with its own rules. I built them an app with NestJS and Next.js that generates millions of codes and applies the team's custom rules to them.
 
+The rules the team could set on a batch:
+
+- the discount, as an amount or a percentage,
+- the dates the codes are valid,
+- how often a code can be used,
+- the products or categories it counts for,
+- the country or store it works in.
+
+The same service also checked the codes when customers used them. The store asked the service, and the service gave the answer.
+
 One coupon code is a string. A million of them is a small engineering problem: every code has to be unique, hard to guess, easy to type, and created without making the team wait or taking the server down. This post is how I'd approach that today. The code and SQL below are examples to show the idea, not the company's own.
 
 ## 1. Decide what a code looks like
@@ -53,7 +63,7 @@ This way duplicates can't exist, whatever the application does.
 
 ## 4. Keep the rules next to the codes, not inside them
 
-"Custom rules" are what make a batch useful for marketing: how much discount, on which products, in which country, from when until when, once per code or once per customer.
+Rules are what make a batch useful for marketing: how much discount, from when until when, how often, on which products and in which country.
 
 Store those rules once, on the batch, and let every code point to its batch. Don't encode the rules into the code itself. Then a mistake in a campaign is one update to the batch, and not a million codes to replace.
 
@@ -69,7 +79,11 @@ For the team, this turns into a simple screen:
 
 ## 6. Make redeeming safe
 
-Generating is half the job. At checkout, two requests with the same code can arrive in the same moment. If the application first reads "not used yet" and then writes "used", both can pass.
+Generating is half the job. The other half is checking a code when a customer uses it.
+
+When your own service does that check, the store platform never has to hold millions of codes. The checkout sends the code and the cart, and the service answers with the discount or with the reason it said no: not valid yet, expired, wrong country, nothing in the cart that the code counts for.
+
+The dangerous moment is the use itself. At checkout, two requests with the same code can arrive in the same moment. If the application first reads "not used yet" and then writes "used", both can pass.
 
 Do it in one statement, and let the database decide who was first:
 
@@ -80,7 +94,9 @@ WHERE code = :code
   AND redeemed_at IS NULL;
 ```
 
-If one row changed, the code was valid and is now used. If no row changed, it was wrong or already taken. Add a limit on attempts per customer and per IP address, so nobody can try codes by the thousand.
+If one row changed, the code was valid and is now used. If no row changed, it was wrong or already taken. A code that can be used several times works the same way: add one to its count of uses, but only while the count is below the limit.
+
+Add a limit on attempts per customer and per IP address, so nobody can try codes by the thousand.
 
 ## The checklist
 
@@ -89,6 +105,7 @@ If one row changed, the code was valid and is now used. If no row changed, it wa
 - A unique index, batch inserts that skip duplicates, and a top-up for the shortfall.
 - Rules stored on the batch, not in the code.
 - Generation as a background job with progress and a streamed download.
+- One service that checks the rules and gives a clear reason when it says no.
 - Redeeming in one atomic statement, with a limit on attempts.
 
 If your marketing team is waiting on codes, exports or campaign tools that someone has to make by hand, send me what they need and I'll tell you how I'd build it.
