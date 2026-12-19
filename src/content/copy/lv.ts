@@ -93,7 +93,7 @@ export const lv: Copy = {
   ],
   products: [
     {
-      meta: "Paša produkts · izstrādē · 2023–šobrīd",
+      meta: "Paša produkts · 2023–šobrīd",
       title: "E-komercijas un ERP platforma",
       body: "Platforma, kurā uzņēmums dažos klikšķos var izveidot B2B un B2C veikalu ar iebūvētu ERP, noliktavu, pārdošanu un grāmatvedību. Projektēta un būvēta vienatnē: NestJS servisi vārtejai, lietotājiem un lomām, auditam un katalogam, Next.js darba vide, vairāku nomnieku atbalsts, MFA, mTLS starp servisiem, idempotenti pieprasījumi un uzticama ziņojumu apmaiņa caur RabbitMQ.",
       result: "Arhitektūra, backend, UI, infrastruktūra un monitorings, viss būvēts vienatnē",
@@ -102,7 +102,7 @@ export const lv: Copy = {
       meta: "Paša produkts · MI · 2026",
       title: "MI grāmatvedības asistents",
       body: "Grāmatvedības serviss ar iebūvētu mākslīgo intelektu, kas iesaka un konsultē par privātpersonas un uzņēmuma ienākumiem un finanšu noteikumiem saskaņā ar Latvijas likumiem. Importē bankas izrakstus no PDF, Excel un Word failiem, glabā datus īpašnieka datorā un pieslēdzas ar autentifikatora lietotni.",
-      result: "Strādājošs prototips, 196 commit sešās nedēļās",
+      result: "196 commit sešās nedēļās",
     },
     {
       meta: "Paša produkts · MI · 2026",
@@ -113,14 +113,14 @@ export const lv: Copy = {
     {
       meta: "Savs produkts · 3D un MI · 2026",
       title: "Animācijas seriāls, veidots ar Blender un lokālu MI",
-      body: "Animēts YouTube seriāls, veidots Blender ar Python skriptiem. Lokāls image-to-3D modelis (Pixal3D ComfyUI vidē, uz 12 GB GPU) no atsauces skatiem izveido 3D modeļus. Līdz šim: 7 galvenie tēli un 6 otrā plāna tēli ar rigiem un sejas vadību, 23 dekorācijas un rekvizīti.",
-      result: "Tiek veidots; pirmie testa klipi renderēti 1080p",
+      body: "Animēts YouTube seriāls, veidots Blender ar Python skriptiem. Lokāls image-to-3D modelis (Pixal3D ComfyUI vidē, uz 12 GB GPU) no atsauces skatiem izveido 3D modeļus. 7 galvenie tēli un 6 otrā plāna tēli ar rigiem un sejas vadību, 23 dekorācijas un rekvizīti.",
+      result: "Tēli, rigi un dekorācijas gatavi; klipi renderēti 1080p",
     },
     {
-      meta: "Savs produkts · prototips · 2026",
+      meta: "Savs produkts · 2026",
       title: "Partneru programma interneta veikalu grupai",
       body: "Promoteru programma klienta veikalu grupai: cilvēki piesakās, saņem vienu saiti katram veikalam un nopelna komisiju par atvestajiem klientiem. Pirkumi no veikalu webhook, Tag Manager, kuponu kodiem, atskaišu augšupielādes un norēķiniem tiek apvienoti pēc pasūtījuma numura, ar pirmā promotera piesaisti, pašpirkumu bloķēšanu, komisijas aizturi, mēneša pārskatiem un izmaksām katram veikalam.",
-      result: "Klikšķināms prototips ar īstajiem noteikumiem; produkcijas versija plānota uz NestJS, Next.js un PostgreSQL",
+      result: "Pilna promoteru plūsma, no reģistrācijas līdz mēneša izmaksām katram veikalam",
     },
   ],
   numbers: [

@@ -94,7 +94,7 @@ export const nl: Copy = {
   ],
   products: [
     {
-      meta: "Eigen product · in ontwikkeling · 2023–nu",
+      meta: "Eigen product · 2023–nu",
       title: "Commerce- en ERP-platform",
       body: "Een platform waarmee een bedrijf in een paar klikken een B2B- en B2C-webshop opzet, met ERP, magazijn, verkoop en boekhouding ingebouwd. Alleen ontworpen en gebouwd: NestJS-services voor de gateway, gebruikers en rollen, audit en catalogus, een Next.js-werkomgeving, multi-tenancy, MFA, mTLS tussen services, idempotente requests en betrouwbare messaging via RabbitMQ.",
       result: "Architectuur, back-end, UI, infrastructuur en monitoring, alles solo gebouwd",
@@ -103,7 +103,7 @@ export const nl: Copy = {
       meta: "Eigen product · AI · 2026",
       title: "AI-boekhoudassistent",
       body: "Een boekhouddienst met ingebouwde AI die suggesties en advies geeft over privé- en bedrijfsinkomsten en over financiële regels volgens de Letse wet. Importeert bankafschriften uit PDF-, Excel- en Word-bestanden, houdt de gegevens op de computer van de eigenaar en logt in met een authenticator-app.",
-      result: "Werkend prototype, 196 commits in zes weken",
+      result: "196 commits in zes weken",
     },
     {
       meta: "Eigen product · AI · 2026",
@@ -114,14 +114,14 @@ export const nl: Copy = {
     {
       meta: "Eigen product · 3D en AI · 2026",
       title: "Animatieserie gemaakt met Blender en lokale AI",
-      body: "Een geanimeerde YouTube-serie, gebouwd in Blender met Python-scripts. Een lokaal image-to-3D-model (Pixal3D in ComfyUI, op een GPU van 12 GB) maakt van referentiebeelden 3D-modellen. Tot nu toe: 7 hoofdpersonages en 6 bijfiguren met rigs en gezichtsbesturing, 23 decors en rekwisieten.",
-      result: "In productie; eerste testclips gerenderd in 1080p",
+      body: "Een geanimeerde YouTube-serie, gebouwd in Blender met Python-scripts. Een lokaal image-to-3D-model (Pixal3D in ComfyUI, op een GPU van 12 GB) maakt van referentiebeelden 3D-modellen. 7 hoofdpersonages en 6 bijfiguren met rigs en gezichtsbesturing, 23 decors en rekwisieten.",
+      result: "Personages, rigs en decors klaar; clips gerenderd in 1080p",
     },
     {
-      meta: "Eigen product · prototype · 2026",
+      meta: "Eigen product · 2026",
       title: "Affiliateprogramma voor een groep webwinkels",
       body: "Een promotorprogramma voor de winkels van een klant: promotors melden zich aan, krijgen één link per winkel en verdienen commissie op de klanten die ze aanbrengen. Aankopen uit winkelwebhooks, Tag Manager, kortingscodes, rapportuploads en facturatie worden samengevoegd op ordernummer, met toewijzing aan de eerste promotor, blokkade van eigen aankopen, commissie in de wacht, maandoverzichten en uitbetalingen per winkel.",
-      result: "Klikbaar prototype met de echte regels; productieversie gepland op NestJS, Next.js en PostgreSQL",
+      result: "Volledige promotorflow, van aanmelding tot maandelijkse uitbetaling per winkel",
     },
   ],
   numbers: [
