@@ -10,9 +10,9 @@ In 2022 I moved to the Netherlands to work for a manufacturer that sells its pro
 
 ## What was going wrong
 
-When I joined, the problems showed up in six places: the product page, the checkout, cron, emails, orders and the XML files the store generates.
+When I joined, the problems showed up in six places: the product page, the checkout, cron, emails, orders and the XML order files that are generated for production.
 
-That looks like six separate problems. In Magento they usually come down to a few causes. Pages are slow when requests that a cache could answer start PHP anyway. Emails, order processing and generated files all depend on background jobs, so when cron falls behind, they fall behind together.
+That looks like six separate problems. In Magento they usually come down to a few causes. Pages are slow when requests that a cache could answer start PHP anyway. Emails, order processing and file generation usually run as background jobs, so when cron falls behind, they fall behind together. The order files matter most, because production works from them: a late file is a late order.
 
 A peak makes all of it worse, because orders are expensive. Visitors who only look can be served from a cache. An order has to be checked, written to the database, paid, emailed and passed on to production. A store that feels fine on a normal day can drop orders on its best day of the year.
 
@@ -44,7 +44,7 @@ Magento keeps index tables so the storefront doesn't have to calculate prices, s
 
 ## 4. Cron and queues cleaned up
 
-Cron is the part of Magento nobody looks at until something is late. Scheduled indexers, emails, order processing and generated files all wait for it. If one job hangs or runs for an hour, everything behind it waits too.
+Cron is the part of Magento nobody looks at until something is late. Scheduled indexers, emails, order processing and generated files, such as the order files for production, all wait for it. If one job hangs or runs for an hour, everything behind it waits too.
 
 What a clean-up covers:
 
@@ -72,7 +72,7 @@ None of the five changes is unusual. They are what Magento itself recommends for
 
 ## The checklist
 
-- Write down what is slow or breaking today: pages, checkout, cron, emails, orders.
+- Write down what is slow or breaking today: pages, checkout, cron, emails, orders, generated files.
 - Varnish in front, with a high hit rate and no uncacheable product pages.
 - Cache and sessions in Redis, kept apart, with memory to spare.
 - Indexers on "Update by Schedule".
