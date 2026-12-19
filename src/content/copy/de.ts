@@ -46,7 +46,7 @@ export const de: Copy = {
     item2: "Canvas-Tasche",
     synced: "Webhook empfangen · Bestellung synchronisiert",
     pay: "Zahlen",
-    localMethods: "Lokale Methoden",
+    methods: "Wallets & Karten",
     stock: "Bestand · 3 Lager",
     underLoad: "p95 unter Last",
     order: "Bestellung",

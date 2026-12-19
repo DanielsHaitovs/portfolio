@@ -38,7 +38,7 @@ export type Copy = {
     item2: string;
     synced: string;
     pay: string;
-    localMethods: string;
+    methods: string;
     stock: string;
     underLoad: string;
     order: string;

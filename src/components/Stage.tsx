@@ -18,7 +18,7 @@ const tiles = [
 // Tile contents, in the same order. Tech names stay in English; short labels come from the copy.
 const tileBodies = (t: Labels) => [
   <><b>Checkout.ts</b><div className="code"><em>await</em> stripe{"\n"}  .paymentIntents{"\n"}  .confirm(id){"\n"}<em>await</em> queue{"\n"}  .add(&apos;order.paid&apos;)</div></>,
-  <><b>{t.localMethods}</b>iDEAL ✓<br />BLIK ✓<br />Bancontact ✓<br />Przelewy24 ✓</>,
+  <><b>{t.methods}</b>Apple Pay ✓<br />Google Pay ✓<br />PayPal ✓<br />Visa · Mastercard ✓</>,
   <><b>ERP sync</b>{t.stock}<br />Farfetch · Koongo<Bars h={[40, 70, 55, 90, 65]} /></>,
   <><b>k6 stress test</b>{t.underLoad}<Bars h={[85, 62, 48, 36, 30, 27]} /></>,
   <><b>Inbox pattern</b>callback ← received<br />dedupe ✓<br />process ✓<br />ack ✓</>,

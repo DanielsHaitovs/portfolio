@@ -45,7 +45,7 @@ export const lv: Copy = {
     item2: "Auduma soma",
     synced: "Webhook saņemts · pasūtījums sinhronizēts",
     pay: "Maksāt",
-    localMethods: "Vietējās metodes",
+    methods: "Maki un kartes",
     stock: "Krājumi · 3 noliktavas",
     underLoad: "p95 zem slodzes",
     order: "Pasūtījums",
