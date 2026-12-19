@@ -2,6 +2,7 @@
 title: "From 20 seconds to 0.4: fixing a slow query on a 4-million-row table"
 description: How I find the query that makes a back office slow, read the plan in PostgreSQL, add the index that fits it and put a cache in front, without guessing.
 date: 2026-12-18
+period: Early 2025
 tags: PostgreSQL, Performance, Indexes, Redis, Caching, NestJS
 ---
 
