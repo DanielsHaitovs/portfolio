@@ -174,7 +174,7 @@ export const nl: Copy = {
     note: "Ik werk in het Engels.",
     copyEmail: "E-mail kopiëren",
     copied: "Gekopieerd",
-    book: "Plan een gesprek van 15 minuten",
+    book: "Plan een gesprek van 30 minuten",
     faqHeading: "FAQ",
   },
   steps: [

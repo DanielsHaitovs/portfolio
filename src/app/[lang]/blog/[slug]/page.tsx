@@ -85,7 +85,12 @@ export default async function BlogPost({ params }: PageProps<"/[lang]/blog/[slug
           <aside className="pcta">
             <h2>{t.blog.ctaTitle}</h2>
             <p>{t.blog.ctaBody}</p>
-            <a className="btn o" href={`${home}#contact`}>{t.hero.cta}</a>
+            <div className="acts">
+              <a className="btn o" href={`${home}#contact`}>{t.hero.cta}</a>
+              {site.booking && (
+                <a className="book" href={site.booking} target="_blank" rel="noopener noreferrer">{t.contact.book} ↗</a>
+              )}
+            </div>
           </aside>
         </article>
       </main>

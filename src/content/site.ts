@@ -8,8 +8,8 @@ export const site = {
   email: "dnaforsolutions@gmail.com",
   linkedin: "https://www.linkedin.com/in/daniels-haitovs-b3607616b/",
   hourlyRate: 80, // EUR, shown on the site in each language's format
-  // Optional link to a booking page (e.g. Cal.com). When set, the contact section shows a "Book a call" button.
-  booking: "",
+  // Cal.com booking page. When set, the contact section and blog posts show a "Book a call" button.
+  booking: "https://cal.com/daniels-haitovs-eakzdl/30min",
   // Set NEXT_PUBLIC_SITE_URL to the live domain (used for canonical URLs, sitemap, social cards).
   url: (process.env.NEXT_PUBLIC_SITE_URL || "https://danielshaitovs.dev").replace(/\/$/, ""),
   city: "Riga",

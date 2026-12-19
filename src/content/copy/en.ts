@@ -172,7 +172,7 @@ export const en: Copy = {
     sendHeading: "Send me the problem",
     copyEmail: "Copy email",
     copied: "Copied",
-    book: "Book a 15-minute call",
+    book: "Book a 30-minute call",
     faqHeading: "FAQ",
   },
   steps: [
