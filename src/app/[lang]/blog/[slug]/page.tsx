@@ -108,7 +108,7 @@ export default async function BlogPost({ params }: PageProps<"/[lang]/blog/[slug
           datePublished: post.date,
           dateModified: post.updated ?? post.date,
           keywords: post.tags.join(", "),
-          image: `${site.url}/${locale}/opengraph-image`,
+          image: `${site.url}/${locale}/opengraph-image/card`,
           author: { "@type": "Person", "@id": `${site.url}/#person`, name: site.name, url: `${site.url}/`, sameAs: [site.linkedin] },
           publisher: { "@type": "Person", "@id": `${site.url}/#person`, name: site.name },
           isPartOf: { "@type": "Blog", "@id": `${site.url}${localePath(locale, "/blog")}#blog` },

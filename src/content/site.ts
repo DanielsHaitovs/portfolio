@@ -25,15 +25,15 @@ export const areaServed = [
 
 export const knowsAbout = [
   "Magento 2", "Adobe Commerce", "BigCommerce", "Next.js", "React", "NestJS", "Node.js", "TypeScript",
-  "PostgreSQL", "Redis", "PHP", "Laravel", "BullMQ", "RabbitMQ", "Stripe", "iDEAL", "BLIK", "Bancontact", "Przelewy24", "Klarna",
+  "PostgreSQL", "Redis", "PHP", "Laravel", "BullMQ", "RabbitMQ", "Klarna",
   "MongoDB", "MySQL", "GraphQL", "Prisma", "Elasticsearch", "Varnish", "Python", "Docker", "Kubernetes", "GCP",
   "Grafana", "Playwright", "k6", "Paysera", "ScandiPWA", "Strapi",
   "LLM integration", "Claude API", "Model Context Protocol (MCP)", "AI agents", "Spec-driven development",
-  "RabbitMQ", "Kubernetes", "OpenTelemetry", "Multi-tenancy",
+  "OpenTelemetry", "Multi-tenancy",
   "Headless commerce", "ERP integration", "Payment integration", "Checkout optimisation",
 ];
 
-// Prices of the three services, in the same order as `services` in the copy files.
+// Prices of the services, in the same order as `services` in the copy files.
 // `from` is a fixed price starting point, `hourly` an hourly rate. Both in EUR.
 export const servicePrices: ({ from: number } | { hourly: number })[] = [
   { from: 400 },
@@ -45,7 +45,7 @@ export const servicePrices: ({ from: number } | { hourly: number })[] = [
 // Tags stay in English in every language: they are names clients search for.
 export const caseTags: string[][] = [
   ["Node.js", "TypeScript", "NestJS", "Next.js", "PostgreSQL", "MongoDB", "Prisma", "Redis", "BullMQ", "Pub/Sub", "Dead-letter queue", "Microservices", "Python", "TanStack Query", "nuqs", "SSR", "Docker", "Kubernetes", "Argo", "GCP", "Cloudflare", "Grafana", "Prometheus", "Loki", "k6", "Playwright", "Cucumber", "Jest", "Penetration testing", "CI/CD", "Git/GitLab", "Figma", "InDesign", "BrowserStack", "Unit tests", "Integration tests", "E2E tests", "Stress testing"],
-  ["NestJS", "Next.js", "TypeScript", "BigCommerce", "Magento 2", "Adobe", "Strapi", "Stripe", "DHL API", "Amazon", "Facebook (Meta)", "Elasticsearch", "REST APIs", "Microservices", "Python", "PHP", "Docker", "Rancher", "CI/CD", "Git/GitLab", "Figma", "InDesign", "BrowserStack", "Unit tests", "Integration tests", "E2E tests", "Stress testing", "Penetration testing"],
+  ["NestJS", "Next.js", "TypeScript", "BigCommerce", "Magento 2", "Adobe", "Strapi", "DHL API", "Amazon", "Facebook (Meta)", "Elasticsearch", "REST APIs", "Microservices", "Python", "PHP", "Docker", "Rancher", "CI/CD", "Git/GitLab", "Figma", "InDesign", "BrowserStack", "Unit tests", "Integration tests", "E2E tests", "Stress testing", "Penetration testing"],
   ["Magento 2", "PHP", "ScandiPWA", "React", "GraphQL", "MySQL", "Elasticsearch", "Varnish", "Kibana", "ReadyMage", "ERP", "Farfetch", "Miinto", "Koongo", "Moneo", "B2B", "SEO", "Google Search Console", "Docker", "CI/CD", "Git/GitLab", "Google APIs", "Figma", "InDesign", "BrowserStack", "Unit tests", "Integration tests", "E2E tests", "Stress testing", "Penetration testing"],
   ["Magento 2.3/2.4", "PHP", "MySQL", "Elasticsearch", "JavaScript", "jQuery", "Knockout.js", "LESS/CSS", "Multi-store", "Multi-theme", "Custom modules", "Admin customisation", "Amasty", "Mageplaza", "Third-party extensions", "Klarna", "Google Search Console", "Docker", "CI/CD", "Git/GitLab", "Figma", "InDesign", "BrowserStack", "Unit tests", "Integration tests", "E2E tests", "Stress testing", "Penetration testing"],
   ["Next.js", "React", "TypeScript", "Waavo API", "Paysera", "REST APIs", "SSR", "Core Web Vitals", "SEO", "TanStack Query", "nuqs", "Docker", "CI/CD", "Git/GitLab", "Figma", "InDesign", "BrowserStack", "Unit tests", "Integration tests", "E2E tests", "Stress testing", "Penetration testing"],

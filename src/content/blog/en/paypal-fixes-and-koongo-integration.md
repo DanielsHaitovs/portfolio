@@ -2,7 +2,7 @@
 title: "Fixing PayPal and connecting Koongo"
 description: Two jobs for a fashion retailer's Magento 2 store. A script conflict from an extension stopped PayPal from loading, and Koongo connected the store to the Miinto marketplace with products, stock, prices and orders.
 date: 2026-12-19
-period: Mid 2025
+period: 2023
 tags: Magento 2, PayPal, Koongo, Miinto, Payments, Integrations, Freelance
 ---
 

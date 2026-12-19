@@ -33,15 +33,15 @@ The site is served in English at `/` and in German, Dutch, Latvian and Russian a
 - Languages, their names and URL prefixes: `src/i18n.ts`.
 
 ## Blog
-- Posts are Markdown files: `src/content/blog/<language>/<slug>.md`, e.g. `src/content/blog/en/ideal-blik-stripe.md` is served at `/blog/ideal-blik-stripe`. The file name is the URL, lowercase words joined by dashes.
-- A translation uses the same file name in another language folder (`src/content/blog/de/ideal-blik-stripe.md` → `/de/blog/ideal-blik-stripe`). The pages link to each other with `hreflang`.
+- Posts are Markdown files: `src/content/blog/<language>/<slug>.md`, e.g. `src/content/blog/en/slow-query.md` is served at `/blog/slow-query`. The file name is the URL, lowercase words joined by dashes.
+- A translation uses the same file name in another language folder (`src/content/blog/de/slow-query.md` → `/de/blog/slow-query`). The pages link to each other with `hreflang`.
 - Each file starts with front matter: `title`, `description` (~155 characters, used by Google and social cards), `date` (YYYY-MM-DD), and optionally `updated`, `tags` (comma-separated), `period` (the years a post is about, e.g. `2019–2021`, shown in place of the date) and `draft: true` (hides the post).
 - Blog pages in a language without its own posts list the English posts and are kept out of search results until they have one.
 - Generated per language: blog index, post pages with Article structured data, RSS feed at `/blog/feed.xml`, sitemap entries.
 
 ## SEO
 - Set `NEXT_PUBLIC_SITE_URL` (e.g. `https://danielshaitovs.dev`) in the Vercel env, or in your shell or `.env` before `docker compose build prod`. It is baked in at build time and drives canonical URLs, sitemap, robots and social cards.
-- Generated: `/sitemap.xml`, `/robots.txt`, `/manifest.webmanifest`, `/opengraph-image` (share card; one per language at `/<lang>/opengraph-image`), `/icon.svg`, `/apple-icon`.
+- Generated: `/sitemap.xml`, `/robots.txt`, `/manifest.webmanifest`, `/opengraph-image` (share card; one per language at `/<lang>/opengraph-image/card`), `/icon.svg`, `/apple-icon`.
 - Every language has its own canonical URL, `hreflang` links to the others (plus `x-default` = English) and a sitemap entry.
 - JSON-LD (schema.org): WebSite, Person, ProfessionalService (EU countries served, services with EUR prices), FAQPage, in the page's language. Source: `src/components/StructuredData.tsx`.
 - After deploying: add the domain in Google Search Console and Bing Webmaster Tools and submit the sitemap.
