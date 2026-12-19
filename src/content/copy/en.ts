@@ -113,8 +113,14 @@ export const en: Copy = {
     {
       meta: "Own product · 3D and AI · 2026",
       title: "Animated series made with Blender and local AI",
-      body: "An animated YouTube series, built in Blender with Python scripts. A local image-to-3D model (Pixal3D in ComfyUI, on a 12 GB GPU) turns reference views into a 3D model in about 100 seconds. So far: 7 main characters and 6 extras with rigs and face controls, 23 sets and props.",
+      body: "An animated YouTube series, built in Blender with Python scripts. A local image-to-3D model (Pixal3D in ComfyUI, on a 12 GB GPU) turns reference views into 3D models. So far: 7 main characters and 6 extras with rigs and face controls, 23 sets and props.",
       result: "In production; first test clips rendered at 1080p",
+    },
+    {
+      meta: "Own product · prototype · 2026",
+      title: "Affiliate programme for a group of online stores",
+      body: "A promoter programme for a client's group of stores: people apply, get one link per store and earn commission on the customers they bring. Purchases from store webhooks, Tag Manager, coupons, report uploads and billing are merged by order ID, with first-promoter attribution, self-purchase blocking, commission holds, monthly statements and payouts per store.",
+      result: "Clickable prototype running the real rules; production build planned on NestJS, Next.js and PostgreSQL",
     },
   ],
   numbers: [

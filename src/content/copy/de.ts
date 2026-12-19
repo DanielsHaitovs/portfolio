@@ -114,8 +114,14 @@ export const de: Copy = {
     {
       meta: "Eigenes Produkt · 3D und KI · 2026",
       title: "Animationsserie mit Blender und lokaler KI",
-      body: "Eine animierte YouTube-Serie, gebaut in Blender mit Python-Skripten. Ein lokales Image-to-3D-Modell (Pixal3D in ComfyUI, auf einer 12-GB-GPU) macht aus Referenzansichten in etwa 100 Sekunden ein 3D-Modell. Bisher: 7 Hauptfiguren und 6 Nebenfiguren mit Rigs und Gesichtssteuerung, 23 Sets und Requisiten.",
+      body: "Eine animierte YouTube-Serie, gebaut in Blender mit Python-Skripten. Ein lokales Image-to-3D-Modell (Pixal3D in ComfyUI, auf einer 12-GB-GPU) macht aus Referenzansichten 3D-Modelle. Bisher: 7 Hauptfiguren und 6 Nebenfiguren mit Rigs und Gesichtssteuerung, 23 Sets und Requisiten.",
       result: "In Produktion; erste Testclips in 1080p gerendert",
+    },
+    {
+      meta: "Eigenes Produkt · Prototyp · 2026",
+      title: "Partnerprogramm für eine Gruppe von Onlineshops",
+      body: "Ein Promoter-Programm für die Shops eines Kunden: Promoter bewerben sich, bekommen einen Link pro Shop und verdienen Provision für die Kunden, die sie bringen. Käufe aus Shop-Webhooks, Tag Manager, Gutscheincodes, Berichts-Uploads und Abrechnung werden per Bestellnummer zusammengeführt, mit Erst-Promoter-Zuordnung, Sperre von Eigenkäufen, Provisionsrückhalt, Monatsabrechnungen und Auszahlungen pro Shop.",
+      result: "Klickbarer Prototyp mit den echten Regeln; Produktivversion geplant mit NestJS, Next.js und PostgreSQL",
     },
   ],
   numbers: [

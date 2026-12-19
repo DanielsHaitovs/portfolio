@@ -114,8 +114,14 @@ export const nl: Copy = {
     {
       meta: "Eigen product · 3D en AI · 2026",
       title: "Animatieserie gemaakt met Blender en lokale AI",
-      body: "Een geanimeerde YouTube-serie, gebouwd in Blender met Python-scripts. Een lokaal image-to-3D-model (Pixal3D in ComfyUI, op een GPU van 12 GB) maakt van referentiebeelden in ongeveer 100 seconden een 3D-model. Tot nu toe: 7 hoofdpersonages en 6 bijfiguren met rigs en gezichtsbesturing, 23 decors en rekwisieten.",
+      body: "Een geanimeerde YouTube-serie, gebouwd in Blender met Python-scripts. Een lokaal image-to-3D-model (Pixal3D in ComfyUI, op een GPU van 12 GB) maakt van referentiebeelden 3D-modellen. Tot nu toe: 7 hoofdpersonages en 6 bijfiguren met rigs en gezichtsbesturing, 23 decors en rekwisieten.",
       result: "In productie; eerste testclips gerenderd in 1080p",
+    },
+    {
+      meta: "Eigen product · prototype · 2026",
+      title: "Affiliateprogramma voor een groep webwinkels",
+      body: "Een promotorprogramma voor de winkels van een klant: promotors melden zich aan, krijgen één link per winkel en verdienen commissie op de klanten die ze aanbrengen. Aankopen uit winkelwebhooks, Tag Manager, kortingscodes, rapportuploads en facturatie worden samengevoegd op ordernummer, met toewijzing aan de eerste promotor, blokkade van eigen aankopen, commissie in de wacht, maandoverzichten en uitbetalingen per winkel.",
+      result: "Klikbaar prototype met de echte regels; productieversie gepland op NestJS, Next.js en PostgreSQL",
     },
   ],
   numbers: [

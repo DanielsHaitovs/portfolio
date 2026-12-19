@@ -113,8 +113,14 @@ export const lv: Copy = {
     {
       meta: "Savs produkts · 3D un MI · 2026",
       title: "Animācijas seriāls, veidots ar Blender un lokālu MI",
-      body: "Animēts YouTube seriāls, veidots Blender ar Python skriptiem. Lokāls image-to-3D modelis (Pixal3D ComfyUI vidē, uz 12 GB GPU) no atsauces skatiem apmēram 100 sekundēs izveido 3D modeli. Līdz šim: 7 galvenie tēli un 6 otrā plāna tēli ar rigiem un sejas vadību, 23 dekorācijas un rekvizīti.",
+      body: "Animēts YouTube seriāls, veidots Blender ar Python skriptiem. Lokāls image-to-3D modelis (Pixal3D ComfyUI vidē, uz 12 GB GPU) no atsauces skatiem izveido 3D modeļus. Līdz šim: 7 galvenie tēli un 6 otrā plāna tēli ar rigiem un sejas vadību, 23 dekorācijas un rekvizīti.",
       result: "Tiek veidots; pirmie testa klipi renderēti 1080p",
+    },
+    {
+      meta: "Savs produkts · prototips · 2026",
+      title: "Partneru programma interneta veikalu grupai",
+      body: "Promoteru programma klienta veikalu grupai: cilvēki piesakās, saņem vienu saiti katram veikalam un nopelna komisiju par atvestajiem klientiem. Pirkumi no veikalu webhook, Tag Manager, kuponu kodiem, atskaišu augšupielādes un norēķiniem tiek apvienoti pēc pasūtījuma numura, ar pirmā promotera piesaisti, pašpirkumu bloķēšanu, komisijas aizturi, mēneša pārskatiem un izmaksām katram veikalam.",
+      result: "Klikšķināms prototips ar īstajiem noteikumiem; produkcijas versija plānota uz NestJS, Next.js un PostgreSQL",
     },
   ],
   numbers: [
