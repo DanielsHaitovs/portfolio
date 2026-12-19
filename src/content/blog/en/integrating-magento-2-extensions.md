@@ -15,7 +15,7 @@ An extension saves weeks when it fits. When it doesn't, it becomes the part of t
 Before an extension goes anywhere near the store, answer a few questions:
 
 - **Does it support your Magento version?** Vendors list the versions they test on. An extension made for 2.3 may install on 2.4 and break at checkout.
-- **Does it install through Composer?** Then it lives in `vendor/`, can be updated with one command, and its version is pinned in `composer.lock`. A ZIP copied into `app/code` is harder to update and easy to edit by accident.
+- **Does it install through Composer?** Then it lives in `vendor/`, can be updated with one command, and its version is pinned in `composer.lock`. That is where an extension you don't plan to change should stay. Code in `app/code` has to be updated by hand, so keep that folder for modules you own.
 - **What does it override?** Look at its `di.xml`. Plugins (interceptors) are fine. A `preference` that replaces a core class needs a closer look, because only one module can win, and two extensions replacing the same class will clash.
 - **What does it add to checkout and the product page?** Those pages carry the money. Every extra script or block there needs a reason.
 
@@ -25,13 +25,21 @@ Install it on a copy of the store first, with the store's real theme and other e
 
 The client always wants something the extension doesn't do. Sometimes a setting or a small change on top is enough. More often, client needs meant customising the extension itself, and existing Magento modules too: changing their logic, their admin pages and their templates until they did what the brand needed.
 
-That means changing vendor code, and there's no way around it. What matters is doing it so the change survives the next update. Here are the ways to do it, from lightest to heaviest:
+That means changing vendor code, and there's no way around it. What matters is doing it so the change isn't lost on the next install or update. Here are the ways to do it, from lightest to heaviest:
 
 - **A plugin** (`before`, `after` or `around`) on a public method, from your own module, when you only need to change what goes in or comes out.
 - **A preference** that replaces the extension's class with your own subclass, when the logic itself has to change. Only one module can win a preference, so check nothing else replaces the same class.
 - **Layout XML and template overrides** in your theme, when the markup or the blocks on a page have to change.
 - **A patch file** applied by Composer (for example with `cweagans/composer-patches`), when you have to change the extension's own files. The change lives in the repository, is re-applied on every install, and fails loudly if an update changes the same lines.
 - **Taking the extension over**: moving it into `app/code` and owning it, when the customisation is so deep that the vendor's updates no longer apply. Then it's your code, with your tests.
+
+On those projects, when an extension's own code had to change, I took the last route: I moved the extension into `app/code`. From then on it's the project's code. It lives in the repository, and every change to it shows up in the history like any other change.
+
+If you take an extension over, three habits keep it manageable:
+
+- **Keep one copy.** Remove the Composer package when you move the module, so the same module isn't in `vendor/` and in `app/code` at once.
+- **Commit the vendor's version first, untouched**, and make your changes in later commits. Then the history shows exactly what you changed.
+- **Write down the version you started from.** When the vendor ships a security fix, you can compare their new version with that one and bring the fix over by hand.
 
 What to avoid is editing files in `vendor/` by hand and leaving it at that. The next `composer install` on another machine throws the change away, and nobody remembers it was there. Whichever way you pick, keep a short note in the repository of what you changed in which extension and why.
 
