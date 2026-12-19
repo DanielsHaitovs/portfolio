@@ -45,7 +45,7 @@ export const en: Copy = {
     item2: "Canvas tote",
     synced: "Webhook received · order synced",
     pay: "Pay",
-    localMethods: "Local methods",
+    methods: "Wallets & cards",
     stock: "Stock · 3 warehouses",
     underLoad: "p95 under load",
     order: "Order",

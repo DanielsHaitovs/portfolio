@@ -46,7 +46,7 @@ export const nl: Copy = {
     item2: "Canvas tas",
     synced: "Webhook ontvangen · bestelling gesynchroniseerd",
     pay: "Betaal",
-    localMethods: "Lokale methodes",
+    methods: "Wallets & kaarten",
     stock: "Voorraad · 3 magazijnen",
     underLoad: "p95 onder belasting",
     order: "Bestelling",

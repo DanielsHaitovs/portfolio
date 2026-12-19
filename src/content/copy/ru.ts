@@ -46,7 +46,7 @@ export const ru: Copy = {
     item2: "Холщовая сумка",
     synced: "Webhook получен · заказ синхронизирован",
     pay: "Оплатить",
-    localMethods: "Локальные методы",
+    methods: "Кошельки и карты",
     stock: "Остатки · 3 склада",
     underLoad: "p95 под нагрузкой",
     order: "Заказ",
