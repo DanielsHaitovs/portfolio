@@ -2,7 +2,6 @@ import { Nav } from "@/components/Nav";
 import { Hero } from "@/components/Hero";
 import { About, Contact, Footer, Intro, Numbers, Services, Work } from "@/components/Sections";
 import { HireBar } from "@/components/HireBar";
-import { site } from "@/content/site";
 import { getCopy } from "@/content/copy";
 import { StructuredData } from "@/components/StructuredData";
 
@@ -21,7 +20,7 @@ export default async function Home() {
         <Contact />
       </main>
       <Footer onHome />
-      <HireBar name={site.name} role={t.role} cta={t.hero.cta} />
+      <HireBar name={t.name} role={t.role} cta={t.hero.cta} />
       <StructuredData />
     </>
   );

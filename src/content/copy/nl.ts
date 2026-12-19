@@ -4,6 +4,7 @@ import type { Copy } from "./types";
 const availability = "Ik heb op dit moment ruimte voor nieuwe projecten.";
 
 export const nl: Copy = {
+  name: "Daniels Haitovs",
   role: "Senior full-stack engineer",
   seo: {
     title: "Daniels Haitovs · Freelance full-stack developer voor e-commerce (EU)",

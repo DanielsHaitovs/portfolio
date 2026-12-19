@@ -29,13 +29,13 @@ async function load(params: PageProps<"/[lang]/blog/[slug]">["params"]) {
 }
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/blog/[slug]">): Promise<Metadata> {
-  const { locale, post } = await load(params);
+  const [{ locale, post }, t] = await Promise.all([load(params), getCopy()]);
   const path = localePath(locale, `/blog/${post.slug}`);
   const langs = translationsOf(post.slug);
   const languages: Record<string, string> = Object.fromEntries(langs.map((l) => [l, localePath(l, `/blog/${post.slug}`)]));
   if (langs.includes(defaultLocale)) languages["x-default"] = localePath(defaultLocale, `/blog/${post.slug}`);
   return {
-    title: `${post.title} · ${site.name}`,
+    title: `${post.title} · ${t.name}`,
     description: post.description,
     keywords: post.tags,
     alternates: { canonical: path, languages, types: { "application/rss+xml": localePath(locale, "/blog/feed.xml") } },
@@ -75,7 +75,7 @@ export default async function BlogPost({ params }: PageProps<"/[lang]/blog/[slug
             <h1>{post.title}</h1>
             <p className="lead">{post.description}</p>
             <small>
-              {site.name} · {post.period ?? <>{t.blog.published} <time dateTime={post.date}>{formatDate(post.date, locale)}</time></>}
+              {t.name} · {post.period ?? <>{t.blog.published} <time dateTime={post.date}>{formatDate(post.date, locale)}</time></>}
               {!post.period && post.updated && <> · {t.blog.updated} <time dateTime={post.updated}>{formatDate(post.updated, locale)}</time></>}
               {!post.stub && <>{" · "}{t.blog.minutes(post.minutes)}</>}
             </small>

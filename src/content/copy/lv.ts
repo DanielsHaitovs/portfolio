@@ -4,6 +4,7 @@ import type { Copy } from "./types";
 const availability = "Šobrīd varu uzņemties jaunus projektus.";
 
 export const lv: Copy = {
+  name: "Daniels Haitovs",
   role: "Senior full-stack izstrādātājs",
   seo: {
     title: "Daniels Haitovs · Ārštata full-stack izstrādātājs e-komercijai (ES)",
