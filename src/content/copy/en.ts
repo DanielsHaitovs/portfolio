@@ -110,6 +110,12 @@ export const en: Copy = {
       body: "Reads financial news as it is published, scores it with Claude (with a keyword fallback), and combines it with technical indicators into buy, sell or hold suggestions. Compares strategies on any symbol and sends orders to Interactive Brokers over REST, behind risk limits, order previews, a kill switch and an audit log. A person approves every order.",
       result: "Simulator, paper and live modes; 246 commits in two weeks",
     },
+    {
+      meta: "Own product · 3D and AI · 2026",
+      title: "Animated series made with Blender and local AI",
+      body: "An animated YouTube series, built in Blender with Python scripts. A local image-to-3D model (Pixal3D in ComfyUI, on a 12 GB GPU) turns reference views into a 3D model in about 100 seconds. So far: 7 main characters and 6 extras with rigs and face controls, 23 sets and props.",
+      result: "In production; first test clips rendered at 1080p",
+    },
   ],
   numbers: [
     ["7", "years in e-commerce and fintech"],

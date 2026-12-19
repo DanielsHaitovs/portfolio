@@ -110,6 +110,12 @@ export const lv: Copy = {
       body: "Lasa finanšu ziņas, tiklīdz tās publicētas, novērtē tās ar Claude (ar atslēgvārdu rezerves variantu) un apvieno ar tehniskajiem indikatoriem pirkšanas, pārdošanas vai turēšanas ieteikumos. Salīdzina stratēģijas jebkuram simbolam un sūta orderus uz Interactive Brokers caur REST, aiz riska limitiem, orderu priekšskatījuma, avārijas slēdža un audita žurnāla. Katru orderi apstiprina cilvēks.",
       result: "Simulatora, paper un live režīmi; 246 commit divās nedēļās",
     },
+    {
+      meta: "Savs produkts · 3D un MI · 2026",
+      title: "Animācijas seriāls, veidots ar Blender un lokālu MI",
+      body: "Animēts YouTube seriāls, veidots Blender ar Python skriptiem. Lokāls image-to-3D modelis (Pixal3D ComfyUI vidē, uz 12 GB GPU) no atsauces skatiem apmēram 100 sekundēs izveido 3D modeli. Līdz šim: 7 galvenie tēli un 6 otrā plāna tēli ar rigiem un sejas vadību, 23 dekorācijas un rekvizīti.",
+      result: "Tiek veidots; pirmie testa klipi renderēti 1080p",
+    },
   ],
   numbers: [
     ["7", "gadi e-komercijā un fintech"],

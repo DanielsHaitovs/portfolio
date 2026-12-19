@@ -111,6 +111,12 @@ export const nl: Copy = {
       body: "Leest financieel nieuws zodra het verschijnt, beoordeelt het met Claude (met een trefwoord-fallback) en combineert het met technische indicatoren tot koop-, verkoop- of houdadviezen. Vergelijkt strategieën op elk symbool en stuurt orders via REST naar Interactive Brokers, achter risicolimieten, orderpreviews, een noodstop en een auditlog. Een mens keurt elke order goed.",
       result: "Simulator-, paper- en live-modus; 246 commits in twee weken",
     },
+    {
+      meta: "Eigen product · 3D en AI · 2026",
+      title: "Animatieserie gemaakt met Blender en lokale AI",
+      body: "Een geanimeerde YouTube-serie, gebouwd in Blender met Python-scripts. Een lokaal image-to-3D-model (Pixal3D in ComfyUI, op een GPU van 12 GB) maakt van referentiebeelden in ongeveer 100 seconden een 3D-model. Tot nu toe: 7 hoofdpersonages en 6 bijfiguren met rigs en gezichtsbesturing, 23 decors en rekwisieten.",
+      result: "In productie; eerste testclips gerenderd in 1080p",
+    },
   ],
   numbers: [
     ["7", "jaar in e-commerce en fintech"],

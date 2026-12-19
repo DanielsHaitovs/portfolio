@@ -111,6 +111,12 @@ export const de: Copy = {
       body: "Liest Finanznachrichten, sobald sie erscheinen, bewertet sie mit Claude (mit Stichwort-Fallback) und kombiniert sie mit technischen Indikatoren zu Kauf-, Verkaufs- oder Halteempfehlungen. Vergleicht Strategien für jedes Symbol und sendet Orders per REST an Interactive Brokers, abgesichert durch Risikolimits, Order-Vorschau, Not-Aus und Audit-Log. Jede Order wird von einem Menschen freigegeben.",
       result: "Simulator-, Paper- und Live-Modus; 246 Commits in zwei Wochen",
     },
+    {
+      meta: "Eigenes Produkt · 3D und KI · 2026",
+      title: "Animationsserie mit Blender und lokaler KI",
+      body: "Eine animierte YouTube-Serie, gebaut in Blender mit Python-Skripten. Ein lokales Image-to-3D-Modell (Pixal3D in ComfyUI, auf einer 12-GB-GPU) macht aus Referenzansichten in etwa 100 Sekunden ein 3D-Modell. Bisher: 7 Hauptfiguren und 6 Nebenfiguren mit Rigs und Gesichtssteuerung, 23 Sets und Requisiten.",
+      result: "In Produktion; erste Testclips in 1080p gerendert",
+    },
   ],
   numbers: [
     ["7", "Jahre in E-Commerce und Fintech"],
