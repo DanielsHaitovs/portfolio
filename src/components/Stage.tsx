@@ -24,6 +24,26 @@ const tileBodies = (t: Labels) => [
   <><b>DHL label</b>EU → UK<br />{t.order} 4812<div className="bc"></div></>,
 ];
 
+// Small product pictures for the cart lines on the phone.
+function Shirt() {
+  return (
+    <svg viewBox="0 0 100 100" aria-hidden="true">
+      <path d="M38 12 44 9Q50 15 56 9L62 12 83 23 77 45 69 41V90H31V41L23 45 17 23Z" fill="var(--or)" />
+      <path d="M44 9 50 20 56 9M50 20V90M35 48H45V56H35ZM55 48H65V56H55Z" fill="none" stroke="#140600" strokeOpacity=".45" strokeWidth="2" />
+    </svg>
+  );
+}
+
+function Tote() {
+  return (
+    <svg viewBox="0 0 100 100" aria-hidden="true">
+      <path d="M36 38V28Q36 14 50 14T64 28V38" fill="none" stroke="#d6d4cc" strokeWidth="5" />
+      <path d="M22 36H78L74 90H26Z" fill="#d6d4cc" />
+      <path d="M38 58H62" stroke="#140600" strokeOpacity=".35" strokeWidth="3" />
+    </svg>
+  );
+}
+
 function Bars({ h }: { h: number[] }) {
   return <div className="bars">{h.map((v, i) => <span key={i} style={{ height: `${v}%` }} />)}</div>;
 }
@@ -83,11 +103,23 @@ export function Stage({ bigWord, scale = 1, labels }: { bigWord: string; scale?:
       <div className="phone" ref={phone} role="img" aria-label={labels.label}>
         <div className="scr">
           <div className="tt"><span>{labels.checkout}</span><span>{labels.items}</span></div>
-          <div className="amt">€84.90</div>
-          <div className="pm on"><span>iDEAL</span><i></i></div>
-          <div className="pm"><span>BLIK</span><i></i></div>
-          <div className="pm"><span>Bancontact</span><i></i></div>
-          <div className="pm"><span>{labels.card}</span><i></i></div>
+          <div className="ci">
+            <div className="th"><Shirt /></div>
+            <div><b>{labels.item1}</b><small>M · 1×</small></div>
+            <span>€59.90</span>
+          </div>
+          <div className="ci">
+            <div className="th"><Tote /></div>
+            <div><b>{labels.item2}</b><small>1×</small></div>
+            <span>€25.00</span>
+          </div>
+          <div className="sum"><span>{labels.total}</span><div className="amt">€84.90</div></div>
+          <div className="pms">
+            <div className="pm on"><span>Apple Pay</span><i></i></div>
+            <div className="pm"><span>Google Pay</span><i></i></div>
+            <div className="pm"><span>PayPal</span><i></i></div>
+            <div className="pm"><span>{labels.card}</span><i></i></div>
+          </div>
           <div className="ok">● {labels.synced}</div>
           <div className="pay">{labels.pay} €84.90</div>
         </div>

@@ -27,12 +27,15 @@ export type Copy = {
   outro: string;
   bigWord: string;
   bigWordScale?: number; // shrinks the big headline when the translation is wider than the English one
-  // Labels on the checkout illustration
+  // Labels on the store checkout illustration (phone in the hero stage)
   stage: {
     label: string;
     checkout: string;
     items: string;
     card: string;
+    total: string;
+    item1: string;
+    item2: string;
     synced: string;
     pay: string;
     localMethods: string;
