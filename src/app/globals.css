@@ -232,6 +232,8 @@ footer{contain-intrinsic-size:auto 400px}
 .pcta{margin-top:56px;background:#121212;color:#fff;border-radius:14px;padding:clamp(24px,4vw,40px);display:grid;gap:14px;justify-items:start}
 .pcta h2{font:400 clamp(28px,3vw,40px)/1 var(--font-anton),sans-serif;text-transform:uppercase}
 .pcta p{color:#bbb;font-size:17px;max-width:52ch}
+.pcta .acts{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.pcta .book{margin-top:0;display:inline-flex;align-items:center;min-height:52px;padding:0 22px;border-radius:6px}
 /* nav on pages that start on cream (blog) */
 nav.light .logo{mix-blend-mode:normal;color:var(--ink)}
 nav.light .logo i{background:var(--ink)}

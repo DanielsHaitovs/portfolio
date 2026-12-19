@@ -172,7 +172,7 @@ export const lv: Copy = {
     sendHeading: "Atsūtiet man problēmu",
     copyEmail: "Kopēt e-pastu",
     copied: "Nokopēts",
-    book: "Pieteikt 15 minūšu zvanu",
+    book: "Pieteikt 30 minūšu zvanu",
     faqHeading: "BUJ",
   },
   steps: [
