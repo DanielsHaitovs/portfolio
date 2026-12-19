@@ -56,7 +56,12 @@ nav{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;align-items:center;j
 .sum .amt{margin:0;color:#fff}
 .pms{display:flex;flex-direction:column;gap:6px}
 .pm{display:flex;justify-content:space-between;align-items:center;gap:4px;padding:8px 12px;border-radius:10px;background:#1b1b1b;border:1px solid #2a2a2a;min-width:0}
-.pm span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pm>span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lgs{display:flex;gap:4px;margin-left:auto;margin-right:6px}
+.lg{display:grid;place-items:center;width:28px;height:18px;border-radius:4px;background:#fff}
+.lg svg{width:72%;height:62%}
+.lg.applePay svg{width:100%;height:100%}
+.lg.payPal svg{height:72%}
 .pm i{flex:none}
 .pm.on{border-color:var(--or);background:#2a140b}
 .pm i{width:12px;height:12px;border-radius:50%;border:2px solid #666}
@@ -74,7 +79,7 @@ nav{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;align-items:center;j
 .code em{font-style:normal;color:var(--or)}
 .bc{margin-top:auto;height:34%;background:repeating-linear-gradient(90deg,#111 0 2px,transparent 2px 4px,#111 4px 7px,transparent 7px 9px,#111 9px 10px,transparent 10px 13px)}
 .outro{font-family:var(--m);text-transform:uppercase;font-size:clamp(16px,1.55vw,21px);line-height:1.75;text-align:center;max-width:44ch;margin:0 auto;padding-bottom:40px}
-@media(max-width:700px){.tile.hm{display:none}.phone{border-radius:30px}.scr{border-radius:22px;font-size:9px;padding:24px 10px 10px}.scr .amt{font-size:22px}.pm{padding:5px 8px}.pms{gap:4px}.scr{gap:7px}.ci{gap:7px;padding-bottom:6px}.ci .th{width:30px;border-radius:7px}}
+@media(max-width:700px){.tile.hm{display:none}.phone{border-radius:30px}.scr{border-radius:22px;font-size:9px;padding:24px 10px 10px}.scr .amt{font-size:22px}.pm{padding:5px 8px}.pms{gap:4px}.scr{gap:7px}.ci{gap:7px;padding-bottom:6px}.ci .th{width:30px;border-radius:7px}.lg{width:20px;height:13px;border-radius:3px}.lgs{gap:3px;margin-right:4px}}
 .work{background:var(--cr);color:var(--ink);padding-top:70px;padding-bottom:90px}
 .hd{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:34px}
 .hd h2{font:400 clamp(52px,8vw,120px)/.88 var(--font-anton),sans-serif;text-transform:uppercase}

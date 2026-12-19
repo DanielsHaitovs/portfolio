@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, type CSSProperties } from "react";
 import type { Copy } from "@/content/copy/types";
+import { PayLogos } from "./PayLogos";
 
 type Labels = Copy["stage"];
 
@@ -115,10 +116,10 @@ export function Stage({ bigWord, scale = 1, labels }: { bigWord: string; scale?:
           </div>
           <div className="sum"><span>{labels.total}</span><div className="amt">€84.90</div></div>
           <div className="pms">
-            <div className="pm on"><span>Apple Pay</span><i></i></div>
-            <div className="pm"><span>Google Pay</span><i></i></div>
-            <div className="pm"><span>PayPal</span><i></i></div>
-            <div className="pm"><span>{labels.card}</span><i></i></div>
+            <div className="pm on"><span>Apple Pay</span><PayLogos names={["applePay"]} /><i></i></div>
+            <div className="pm"><span>Google Pay</span><PayLogos names={["googlePay"]} /><i></i></div>
+            <div className="pm"><span>PayPal</span><PayLogos names={["payPal"]} /><i></i></div>
+            <div className="pm"><span>{labels.card}</span><PayLogos names={["visa", "mastercard"]} /><i></i></div>
           </div>
           <div className="ok">● {labels.synced}</div>
           <div className="pay">{labels.pay} €84.90</div>
