@@ -61,4 +61,4 @@ export const productTags: string[][] = [
 ];
 
 // Tech names in the footer's "Stack" column.
-export const footerStack = ["TypeScript", "NestJS · Next.js", "Stripe", "Magento 2", "BigCommerce"];
+export const footerStack = ["TypeScript · Node.js", "NestJS · Next.js", "React", "PostgreSQL · Redis", "Magento 2 · PHP"];

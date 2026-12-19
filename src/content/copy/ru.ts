@@ -9,10 +9,10 @@ export const ru: Copy = {
   seo: {
     title: "Даниэль Хайтов · Фриланс full-stack разработчик для e-commerce (ЕС)",
     description:
-      "Senior фриланс full-stack разработчик в Риге для e-commerce в ЕС: Magento 2, Next.js, NestJS, Stripe, платежи iDEAL и BLIK. Фиксированная цена или 80 €/ч.",
+      "Senior фриланс full-stack разработчик в Риге для e-commerce в ЕС: Magento 2, Next.js, NestJS, TypeScript и PostgreSQL. Фиксированная цена или 80 €/ч.",
     keywords: [
       "фриланс full-stack разработчик", "Magento 2 разработчик", "Next.js разработчик", "NestJS разработчик",
-      "интеграция Stripe", "интеграция iDEAL", "платежи BLIK", "headless commerce", "разработчик интернет-магазинов ЕС",
+      "TypeScript разработчик", "Node.js разработчик", "PostgreSQL разработчик", "headless commerce", "разработчик интернет-магазинов ЕС",
       "фриланс разработчик Латвия", "фриланс разработчик Рига", "BigCommerce разработчик", "исправление оформления заказа",
     ],
   },
