@@ -12,6 +12,8 @@ h1,h2,h3,p{margin:0}a{color:inherit;text-decoration:none}
 .arr{display:inline-grid;place-items:center;width:38px;height:24px;border-radius:999px;background:var(--or);color:#140600;font-size:15px}
 a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--or);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+/* The stage tiles keep a slow bob even with reduced motion, as the hero tiles keep drifting. */
+@media (prefers-reduced-motion:reduce){.stage .tile{animation:bob 14s ease-in-out infinite!important}}
 nav{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px max(2.2vw,16px)}
 .logo{display:flex;align-items:center;gap:10px;font:500 22px var(--font-inter),sans-serif;letter-spacing:-.02em;mix-blend-mode:difference;color:#fff}
 .logo i{width:34px;height:34px;border-radius:9px;background:#fff;display:grid;place-items:center}

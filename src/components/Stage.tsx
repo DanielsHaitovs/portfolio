@@ -28,7 +28,7 @@ function Bars({ h }: { h: number[] }) {
   return <div className="bars">{h.map((v, i) => <span key={i} style={{ height: `${v}%` }} />)}</div>;
 }
 
-// Phone, headline and tiles move with scroll position.
+// Phone, headline and tiles move with scroll position; tiles also bob gently.
 export function Stage({ bigWord, scale = 1, labels }: { bigWord: string; scale?: number; labels: Labels }) {
   const bodies = tileBodies(labels);
   const stage = useRef<HTMLDivElement>(null);
@@ -38,14 +38,17 @@ export function Stage({ bigWord, scale = 1, labels }: { bigWord: string; scale?:
 
   useEffect(() => {
     const el = stage.current;
-    if (!el || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!el) return;
+    // With "reduce motion" on (e.g. Windows animation effects off) things still move, just half as far,
+    // like the hero tiles.
+    const k = matchMedia("(prefers-reduced-motion: reduce)").matches ? 0.5 : 1;
     let ticking = false;
     const move = () => {
       ticking = false;
       const st = stage.current;
       if (!st || !phone.current || !big.current) return;
       const r = st.getBoundingClientRect();
-      const p = Math.max(-1, Math.min(1, (r.top + r.height / 2 - innerHeight / 2) / innerHeight));
+      const p = k * Math.max(-1, Math.min(1, (r.top + r.height / 2 - innerHeight / 2) / innerHeight));
       phone.current.style.transform = `rotate(${14 + p * -22}deg) translateY(${p * 40}px)`;
       big.current.style.transform = `translateY(-50%) translateX(${p * 6}%)`;
       tileRefs.current.forEach((t, i) => {
