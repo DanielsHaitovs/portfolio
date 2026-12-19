@@ -64,8 +64,8 @@ export const nl: Copy = {
     {
       meta: "Nederlandse fabrikant · 7 landen · 2022–2025",
       title: "Van Magento naar headless BigCommerce",
-      body: "Meegewerkt aan de overstap naar headless BigCommerce van een fabrikant die verkoopt in Nederland, Duitsland, Frankrijk, Spanje, Italië, Polen en het Verenigd Koninkrijk, plus via Amazon in elk van die landen. NestJS-services en koppelingen gebouwd en onderhouden voor bestellingen, klanten, kortingen, marketing, Amazon-kanalen, Stripe, DHL en B2B-partners.",
-      result: "Duizenden bestellingen per dag van 14 storefronts naar productie, zonder handmatige stappen",
+      body: "Voor een fabrikant die verkoopt in Nederland, Duitsland, Frankrijk, Spanje, Italië, Polen en het Verenigd Koninkrijk 7 Magento-webshops en 7 Amazon-kanalen onderhouden, en tegelijk met het team de overstap van Magento naar headless BigCommerce gemaakt. NestJS-services en koppelingen gebouwd en onderhouden voor bestellingen, klanten, kortingen, marketing, Amazon-kanalen, Stripe, DHL en B2B-partners.",
+      result: "Duizenden bestellingen per dag van 7 webshops en 7 Amazon-kanalen naar productie, zonder handmatige stappen",
     },
     {
       meta: "Modewinkel · Riga · 2023–nu",
@@ -115,7 +115,7 @@ export const nl: Copy = {
   numbers: [
     ["7", "jaar in e-commerce en fintech"],
     ["50x", "snellere belangrijkste query op een tabel van 4 miljoen rijen in een betaalgateway"],
-    ["14", "storefronts in 7 landen, bestellingen naar productie zonder handmatige stappen"],
+    ["14", "verkoopkanalen in 7 landen (7 webshops, 7 Amazon), bestellingen naar productie zonder handmatige stappen"],
     ["3", "Magento-merkwebshops gelanceerd in één jaar: B&B Italia, Aspesi, Scarpe&Scarpe"],
   ],
   about: {

@@ -63,8 +63,8 @@ export const lv: Copy = {
     {
       meta: "Nīderlandes ražotājs · 7 valstis · 2022–2025",
       title: "No Magento uz headless BigCommerce",
-      body: "Strādāju pie tā, lai ražotāju, kas pārdod Nīderlandē, Vācijā, Francijā, Spānijā, Itālijā, Polijā un Lielbritānijā, kā arī Amazon katrā no šīm valstīm, pārceltu uz headless BigCommerce. Izveidoju un uzturēju NestJS servisus un integrācijas pasūtījumiem, klientiem, atlaidēm, mārketingam, Amazon kanāliem, Stripe, DHL un B2B partneriem.",
-      result: "Tūkstošiem pasūtījumu dienā no 14 veikaliem uz produkciju bez manuāliem soļiem",
+      body: "Ražotājam, kas pārdod Nīderlandē, Vācijā, Francijā, Spānijā, Itālijā, Polijā un Lielbritānijā, uzturēju 7 Magento veikalus un 7 Amazon kanālus un vienlaikus kopā ar komandu pārcēlu to no Magento uz headless BigCommerce. Izveidoju un uzturēju NestJS servisus un integrācijas pasūtījumiem, klientiem, atlaidēm, mārketingam, Amazon kanāliem, Stripe, DHL un B2B partneriem.",
+      result: "Tūkstošiem pasūtījumu dienā no 7 veikaliem un 7 Amazon kanāliem uz produkciju bez manuāliem soļiem",
     },
     {
       meta: "Modes mazumtirgotājs · Rīga · 2023–šobrīd",
@@ -114,7 +114,7 @@ export const lv: Copy = {
   numbers: [
     ["7", "gadi e-komercijā un fintech"],
     ["50x", "ātrāks galvenais vaicājums tabulā ar 4 miljoniem rindu maksājumu vārtejā"],
-    ["14", "veikali 7 valstīs, pasūtījumi nonāk produkcijā bez manuāliem soļiem"],
+    ["14", "pārdošanas kanāli 7 valstīs (7 veikali, 7 Amazon), pasūtījumi nonāk produkcijā bez manuāliem soļiem"],
     ["3", "Magento zīmolu veikali palaisti viena gada laikā: B&B Italia, Aspesi, Scarpe&Scarpe"],
   ],
   about: {

@@ -63,8 +63,8 @@ export const en: Copy = {
     {
       meta: "Dutch manufacturer · 7 countries · 2022–2025",
       title: "Magento to headless BigCommerce",
-      body: "Worked on moving a manufacturer selling in the Netherlands, Germany, France, Spain, Italy, Poland and the UK, plus Amazon in each country, to headless BigCommerce. Built and maintained NestJS services and integrations for orders, customers, discounts, marketing, Amazon channels, Stripe, DHL and B2B partners.",
-      result: "Thousands of orders a day from 14 storefronts to production, with no manual steps",
+      body: "Maintained 7 Magento stores and 7 Amazon channels for a manufacturer selling in the Netherlands, Germany, France, Spain, Italy, Poland and the UK, and at the same time, with the team, migrated it from Magento to headless BigCommerce. Built and maintained NestJS services and integrations for orders, customers, discounts, marketing, Amazon channels, Stripe, DHL and B2B partners.",
+      result: "Thousands of orders a day from 7 stores and 7 Amazon channels to production, with no manual steps",
     },
     {
       meta: "Fashion retailer · Riga · 2023–now",
@@ -114,7 +114,7 @@ export const en: Copy = {
   numbers: [
     ["7", "years in e-commerce and fintech"],
     ["50x", "faster key query on a 4-million-row table in a payment gateway"],
-    ["14", "storefronts in 7 countries, orders flowing to production with no manual steps"],
+    ["14", "sales channels in 7 countries (7 stores, 7 Amazon), orders flowing to production with no manual steps"],
     ["3", "Magento brand stores launched in one year: B&B Italia, Aspesi, Scarpe&Scarpe"],
   ],
   about: {
