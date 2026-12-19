@@ -3,12 +3,17 @@ title: "Optimising production templates for a manufacturer"
 description: What a production template is on a store that sells personalised products, and the seven things I worked on to optimise them, from wrong output and print quality to speed, file size and order throughput.
 date: 2026-12-19
 period: Early 2023
-tags: Personalised products, Print files, Performance, Automation, E-commerce
+tags: Magento 2, PHP, Personalised products, Print files, Performance, E-commerce
 ---
 
 In the Netherlands I worked for a manufacturer that sells its products online in seven countries. Customers personalise the products on the website, and every order then has to be made exactly the way the customer set it up.
 
-That's the job of the production template. It's the print file configuration that aligns the items a customer personalised on the website: it decides where each of them is placed on the file that goes to production. In early 2023 I was given the chance to optimise those templates.
+That's the job of the production template. It's the print file configuration that aligns the items a customer personalised on the website, and it works on two levels:
+
+- **Inside one product,** it places what the customer chose: the text, the font, the colour and the icon.
+- **On the print sheet,** it lays out the ordered products next to each other.
+
+The code for this lived in the Magento store, in PHP. In early 2023 I was given the chance to optimise those templates.
 
 ## What there was to optimise
 
@@ -39,7 +44,7 @@ A slow file costs minutes. A wrong file costs material, a reprint and a late del
 What looks sharp on a screen can still print badly.
 
 - **Text and shapes as vectors,** so they stay sharp at any size, with the fonts embedded in the file.
-- **Images with enough pixels.** A common rule for print is 300 pixels per inch at the printed size. Check uploads against it on the website and warn the customer.
+- **Images with enough pixels,** wherever a template uses them. A common rule for print is 300 pixels per inch at the printed size.
 - **Colours agreed with production.** Screens show RGB and most printing works in CMYK, so decide together with production which colour profile the files use.
 - **Sizes in real units.** Positions and margins in millimetres, checked against a printed sample.
 
@@ -55,8 +60,8 @@ Measure before changing anything: how long does each step of making one file tak
 
 A heavy file is slow at every step after it's made: saving it, sending it and opening it at the machine.
 
-- **Images no bigger than print needs.** A photo at ten times the needed resolution adds weight, not quality.
-- **Embed once.** A logo or background that appears fifty times in a file should be stored in it once and reused.
+- **Embed once.** An icon or background that appears fifty times on a sheet should be stored in the file once and reused.
+- **Images no bigger than print needs.** An image at ten times the needed resolution adds weight, not quality.
 - **Only the characters you use.** A subset of a font is far smaller than the whole font.
 
 ## 5. Database queries
@@ -91,7 +96,7 @@ On a store like this, the customer sees a preview while they personalise the pro
 - Test orders for every template, compared after each change.
 - Vectors, embedded fonts, images checked for resolution, colours agreed with production.
 - Timings per step, templates and fonts loaded once, files made in the background.
-- Images at print resolution, embedded once, fonts as subsets.
+- Icons and images embedded once and at print resolution, fonts as subsets.
 - A few queries per batch, not one per item.
 - A queue with several workers, and a place for orders that fail.
 - A preview drawn from the same template as the print file.
