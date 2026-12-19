@@ -135,7 +135,7 @@ export async function Contact() {
 }
 
 export async function Footer({ onHome = false }: { onHome?: boolean }) {
-  const [locale, { footer, role }] = await Promise.all([getLocale(), getCopy()]);
+  const [locale, { footer, role, name }] = await Promise.all([getLocale(), getCopy()]);
   const home = onHome ? "" : localePath(locale);
   return (
     <footer className="pad">
@@ -149,7 +149,7 @@ export async function Footer({ onHome = false }: { onHome?: boolean }) {
       <div><h3>{footer.stack}</h3>{footerStack.map((s) => <span key={s}>{s}</span>)}</div>
       <div><h3>{footer.languages}</h3>{footer.languageList.map((s) => <span key={s}>{s}</span>)}</div>
       <div><h3>{footer.social}</h3><a href={site.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href={`mailto:${site.email}`}>{footer.email}</a></div>
-      <div className="fc"><span>{site.name}</span><span style={{ color: "#888" }}>{role}<br />{site.location} · © 2026</span></div>
+      <div className="fc"><span>{name}</span><span style={{ color: "#888" }}>{role}<br />{site.location} · © 2026</span></div>
     </footer>
   );
 }

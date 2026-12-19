@@ -4,9 +4,10 @@ import type { Copy } from "./types";
 const availability = "Сейчас у меня есть время на новые проекты.";
 
 export const ru: Copy = {
+  name: "Даниэль Хайтов",
   role: "Senior full-stack разработчик",
   seo: {
-    title: "Daniels Haitovs · Фриланс full-stack разработчик для e-commerce (ЕС)",
+    title: "Даниэль Хайтов · Фриланс full-stack разработчик для e-commerce (ЕС)",
     description:
       "Senior фриланс full-stack разработчик в Риге для e-commerce в ЕС: Magento 2, Next.js, NestJS, Stripe, платежи iDEAL и BLIK. Фиксированная цена или 80 €/ч.",
     keywords: [
@@ -134,8 +135,8 @@ export const ru: Copy = {
     ["3", "брендовых магазина на Magento запущены за один год: B&B Italia, Aspesi, Scarpe&Scarpe"],
   ],
   about: {
-    heading: "Привет, я Daniels",
-    photoAlt: "Портрет Daniels Haitovs",
+    heading: "Привет, я Даниэль",
+    photoAlt: "Портрет Даниэля Хайтова",
     paragraphs: [
       "Я senior full-stack разработчик из Риги. Начинал в 2019 году в Scandiweb с тестирования больших магазинов на Magento, затем в 77Agency, входящем в группу Jakala, строил магазины на Magento 2 для таких брендов, как B&B Italia и Aspesi.",
       "В 2022 году за месяц переехал в Нидерланды, чтобы работать в Goedgemerkt, где участвовал в разработке headless commerce платформы, NestJS-сервисов и интеграций для производителя, который продаёт по всему ЕС и в Великобритании. Сейчас я отвечаю за архитектуру headless-магазина PlazaFashionStore на Magento и беру клиентские проекты через свою компанию.",
@@ -189,7 +190,7 @@ export const ru: Copy = {
     ["Как устроены счета и часовые пояса?", "Я выставляю счета в евро через свою зарегистрированную компанию в Латвии. Я в Риге (EET), на час впереди Центральной Европы, поэтому рабочее время почти полностью совпадает с командами в Нидерландах, Германии и странах Северной Европы."],
   ],
   blog: {
-    title: "Блог · Daniels Haitovs",
+    title: "Блог · Даниэль Хайтов",
     heading: "Блог",
     sub: "Заметки из реальных проектов: платежи, оформление заказа, интеграции и системы под нагрузкой.",
     minutes: (n) => `${n} мин чтения`,

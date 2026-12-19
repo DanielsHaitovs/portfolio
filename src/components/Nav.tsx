@@ -17,7 +17,7 @@ export async function Nav({
   const home = onHome ? "" : localePath(locale);
   return (
     <nav className={light ? "light" : undefined}>
-      <a className="logo" href={onHome ? "#top" : home} aria-label={`${site.name}, ${t.nav.home}`}>
+      <a className="logo" href={onHome ? "#top" : home} aria-label={`${t.name}, ${t.nav.home}`}>
         <i></i>
         <span>{site.handle}</span>
       </a>

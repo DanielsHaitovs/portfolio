@@ -26,7 +26,8 @@ export async function StructuredData() {
       {
         "@type": "Person",
         "@id": personId,
-        name: site.name,
+        name: t.name,
+        ...(t.name !== site.name && { alternateName: site.name }),
         jobTitle: t.role,
         url: `${site.url}/`,
         email: `mailto:${site.email}`,
@@ -40,7 +41,7 @@ export async function StructuredData() {
       {
         "@type": "ProfessionalService",
         "@id": serviceId,
-        name: `${site.name} · ${t.role}`,
+        name: `${t.name} · ${t.role}`,
         description: seo.description,
         url: `${site.url}/`,
         email: site.email,
