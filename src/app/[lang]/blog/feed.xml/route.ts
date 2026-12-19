@@ -17,6 +17,7 @@ export async function GET(_req: Request, { params }: RouteContext<"/[lang]/blog/
   const blog = `${site.url}${localePath(lang, "/blog")}`;
   const items = postsIn(lang)
     .filter((p) => !p.stub)
+    .sort((a, b) => b.date.localeCompare(a.date)) // a feed goes by publish date
     .map((p) => {
       const link = `${site.url}${localePath(lang, `/blog/${p.slug}`)}`;
       return `<item><title>${esc(p.title)}</title><link>${link}</link><guid>${link}</guid><pubDate>${new Date(`${p.date}T08:00:00Z`).toUTCString()}</pubDate><description>${esc(p.description)}</description></item>`;
