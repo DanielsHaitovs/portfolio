@@ -9,6 +9,11 @@ import { formatDate } from "@/content/blog/format";
 import { defaultLocale, localePath, locales, ogLocales, type Locale } from "@/i18n";
 import { site } from "@/content/site";
 
+// Every post is prerendered (see generateStaticParams) and the site links with plain <a> tags, so there are no
+// client-side navigations to make instant. The page needs the slug at the top to pick the post, its metadata
+// and the language menu, so it opts out of the instant-navigation check instead of wrapping itself in Suspense.
+export const instant = false;
+
 // One static page per post and language it is written in. A language without posts gets a placeholder,
 // because the build needs at least one; it has no post, so it renders the 404 page.
 export async function generateStaticParams({ params }: { params: { lang: string } }) {
