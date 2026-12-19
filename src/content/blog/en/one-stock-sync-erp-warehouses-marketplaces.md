@@ -2,6 +2,7 @@
 title: "One stock number for every channel: syncing ERP, warehouses and marketplaces"
 description: How to stop overselling when one product sells in your own store and on several marketplaces at once, with one source of truth, a sellable quantity per channel and a nightly check.
 date: 2026-12-18
+period: December 2026
 tags: Magento 2, ERP, Inventory, Marketplaces, Farfetch, Miinto, Integrations
 ---
 
