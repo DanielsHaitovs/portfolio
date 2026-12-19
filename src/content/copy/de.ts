@@ -174,7 +174,7 @@ export const de: Copy = {
     note: "Ich arbeite auf Englisch. Deutsch spreche ich auf B1-Niveau.",
     copyEmail: "E-Mail kopieren",
     copied: "Kopiert",
-    book: "15-Minuten-Call buchen",
+    book: "30-Minuten-Call buchen",
     faqHeading: "FAQ",
   },
   steps: [

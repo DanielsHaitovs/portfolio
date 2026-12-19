@@ -173,7 +173,7 @@ export const ru: Copy = {
     sendHeading: "Опишите мне проблему",
     copyEmail: "Скопировать email",
     copied: "Скопировано",
-    book: "Записаться на 15-минутный звонок",
+    book: "Записаться на 30-минутный звонок",
     faqHeading: "FAQ",
   },
   steps: [
