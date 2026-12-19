@@ -9,10 +9,10 @@ export const lv: Copy = {
   seo: {
     title: "Daniels Haitovs · Ārštata full-stack izstrādātājs e-komercijai (ES)",
     description:
-      "Senior ārštata full-stack izstrādātājs Rīgā e-komercijai ES: Magento 2, Next.js, NestJS, Stripe, iDEAL un BLIK maksājumi. Fiksēta cena vai 80 €/h.",
+      "Senior ārštata full-stack izstrādātājs Rīgā e-komercijai ES: Magento 2, Next.js, NestJS, TypeScript un PostgreSQL. Fiksēta cena vai 80 €/h.",
     keywords: [
       "ārštata full-stack izstrādātājs", "Magento 2 izstrādātājs", "Next.js izstrādātājs", "NestJS izstrādātājs",
-      "Stripe integrācija", "iDEAL integrācija", "BLIK maksājumi", "headless commerce", "e-komercijas izstrādātājs",
+      "TypeScript izstrādātājs", "Node.js izstrādātājs", "PostgreSQL izstrādātājs", "headless commerce", "e-komercijas izstrādātājs",
       "ārštata programmētājs Latvijā", "ārštata programmētājs Rīgā", "BigCommerce izstrādātājs", "interneta veikala izstrāde",
     ],
   },

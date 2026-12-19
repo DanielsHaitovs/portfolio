@@ -9,10 +9,10 @@ export const nl: Copy = {
   seo: {
     title: "Daniels Haitovs · Freelance full-stack developer voor e-commerce (EU)",
     description:
-      "Senior freelance full-stack developer in Riga voor e-commerce in de EU: Magento 2, Next.js, NestJS, Stripe, iDEAL en BLIK. Vaste prijs of € 80 per uur.",
+      "Senior freelance full-stack developer in Riga voor e-commerce in de EU: Magento 2, Next.js, NestJS, TypeScript en PostgreSQL. Vaste prijs of € 80 per uur.",
     keywords: [
       "freelance full-stack developer", "Magento 2 developer", "Next.js developer", "NestJS developer",
-      "Stripe koppeling", "iDEAL koppeling", "BLIK betalingen", "headless commerce", "e-commerce developer EU",
+      "TypeScript developer", "Node.js developer", "PostgreSQL developer", "headless commerce", "e-commerce developer EU",
       "freelance developer Letland", "freelance developer Riga", "BigCommerce developer", "checkout probleem oplossen",
     ],
   },

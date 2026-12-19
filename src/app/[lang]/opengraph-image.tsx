@@ -12,7 +12,7 @@ export default async function OgImage() {
     readFile(join(process.cwd(), "src/assets/Anton-Regular.ttf")),
     readFile(join(process.cwd(), "src/assets/IBMPlexMono-Medium.ttf")),
   ]);
-  const chips = ["Magento 2", "Next.js", "NestJS", "Stripe", "iDEAL · BLIK", "PostgreSQL"];
+  const chips = ["Magento 2", "Next.js", "NestJS", "TypeScript", "PostgreSQL", "Redis"];
   return new ImageResponse(
     (
       <div style={{ width: "100%", height: "100%", background: "#000", color: "#fff", display: "flex", flexDirection: "column", justifyContent: "space-between", padding: 64, fontFamily: "Plex" }}>

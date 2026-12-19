@@ -9,10 +9,10 @@ export const en: Copy = {
   seo: {
     title: "Daniels Haitovs · Freelance Full-Stack Developer for E-commerce (EU)",
     description:
-      "Senior freelance full-stack developer in Riga for EU e-commerce: Magento 2, Next.js, NestJS, Stripe, iDEAL and BLIK payments. Fixed quotes or €80/h.",
+      "Senior freelance full-stack developer in Riga for EU e-commerce: Magento 2, Next.js, NestJS, TypeScript and PostgreSQL. Fixed quotes or €80/h.",
     keywords: [
       "freelance full-stack developer", "Magento 2 developer", "Next.js developer", "NestJS developer",
-      "Stripe integration", "iDEAL integration", "BLIK payments", "headless commerce", "e-commerce developer EU",
+      "TypeScript developer", "Node.js developer", "PostgreSQL developer", "headless commerce", "e-commerce developer EU",
       "freelance developer Latvia", "freelance developer Riga", "BigCommerce developer", "checkout fix",
     ],
   },
