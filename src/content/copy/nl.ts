@@ -64,8 +64,8 @@ export const nl: Copy = {
     {
       meta: "Nederlandse fabrikant · 7 landen · 2022–2025",
       title: "Van Magento naar headless BigCommerce",
-      body: "Meegewerkt aan de overstap naar headless BigCommerce van een fabrikant die verkoopt in Nederland, Duitsland, Frankrijk, Spanje, Italië, Polen en het Verenigd Koninkrijk, plus via Amazon in elk van die landen. NestJS-services en koppelingen gebouwd en onderhouden voor bestellingen, klanten, kortingen, marketing, Amazon-kanalen, Stripe, DHL en B2B-partners.",
-      result: "Duizenden bestellingen per dag van 14 storefronts naar productie, zonder handmatige stappen",
+      body: "Voor een fabrikant die verkoopt in Nederland, Duitsland, Frankrijk, Spanje, Italië, Polen en het Verenigd Koninkrijk 7 Magento-webshops en 7 Amazon-kanalen onderhouden, en tegelijk met het team de overstap van Magento naar headless BigCommerce gemaakt. NestJS-services en koppelingen gebouwd en onderhouden voor bestellingen, klanten, kortingen, marketing, Amazon-kanalen, Stripe, DHL en B2B-partners.",
+      result: "Duizenden bestellingen per dag van 7 webshops en 7 Amazon-kanalen naar productie, zonder handmatige stappen",
     },
     {
       meta: "Modewinkel · Riga · 2023–nu",
@@ -111,11 +111,23 @@ export const nl: Copy = {
       body: "Leest financieel nieuws zodra het verschijnt, beoordeelt het met Claude (met een trefwoord-fallback) en combineert het met technische indicatoren tot koop-, verkoop- of houdadviezen. Vergelijkt strategieën op elk symbool en stuurt orders via REST naar Interactive Brokers, achter risicolimieten, orderpreviews, een noodstop en een auditlog. Een mens keurt elke order goed.",
       result: "Simulator-, paper- en live-modus; 246 commits in twee weken",
     },
+    {
+      meta: "Eigen product · 3D en AI · 2026",
+      title: "Animatieserie gemaakt met Blender en lokale AI",
+      body: "Een geanimeerde YouTube-serie, gebouwd in Blender met Python-scripts. Een lokaal image-to-3D-model (Pixal3D in ComfyUI, op een GPU van 12 GB) maakt van referentiebeelden 3D-modellen. Tot nu toe: 7 hoofdpersonages en 6 bijfiguren met rigs en gezichtsbesturing, 23 decors en rekwisieten.",
+      result: "In productie; eerste testclips gerenderd in 1080p",
+    },
+    {
+      meta: "Eigen product · prototype · 2026",
+      title: "Affiliateprogramma voor een groep webwinkels",
+      body: "Een promotorprogramma voor de winkels van een klant: promotors melden zich aan, krijgen één link per winkel en verdienen commissie op de klanten die ze aanbrengen. Aankopen uit winkelwebhooks, Tag Manager, kortingscodes, rapportuploads en facturatie worden samengevoegd op ordernummer, met toewijzing aan de eerste promotor, blokkade van eigen aankopen, commissie in de wacht, maandoverzichten en uitbetalingen per winkel.",
+      result: "Klikbaar prototype met de echte regels; productieversie gepland op NestJS, Next.js en PostgreSQL",
+    },
   ],
   numbers: [
     ["7", "jaar in e-commerce en fintech"],
     ["50x", "snellere belangrijkste query op een tabel van 4 miljoen rijen in een betaalgateway"],
-    ["14", "storefronts in 7 landen, bestellingen naar productie zonder handmatige stappen"],
+    ["14", "verkoopkanalen in 7 landen (7 webshops, 7 Amazon), bestellingen naar productie zonder handmatige stappen"],
     ["3", "Magento-merkwebshops gelanceerd in één jaar: B&B Italia, Aspesi, Scarpe&Scarpe"],
   ],
   about: {
@@ -184,6 +196,7 @@ export const nl: Copy = {
     allPosts: "Alle artikelen",
     inEnglish: "In het Engels",
     empty: "De eerste artikelen komen eraan.",
+    soon: "Het volledige verhaal volgt binnenkort.",
     ctaTitle: "Heb je een probleem als dit?",
     ctaBody: "Stuur het probleem en een link. Ik vertel je wat er mis is, en de check is gratis.",
   },

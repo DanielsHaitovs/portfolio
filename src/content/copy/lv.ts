@@ -63,8 +63,8 @@ export const lv: Copy = {
     {
       meta: "Nīderlandes ražotājs · 7 valstis · 2022–2025",
       title: "No Magento uz headless BigCommerce",
-      body: "Strādāju pie tā, lai ražotāju, kas pārdod Nīderlandē, Vācijā, Francijā, Spānijā, Itālijā, Polijā un Lielbritānijā, kā arī Amazon katrā no šīm valstīm, pārceltu uz headless BigCommerce. Izveidoju un uzturēju NestJS servisus un integrācijas pasūtījumiem, klientiem, atlaidēm, mārketingam, Amazon kanāliem, Stripe, DHL un B2B partneriem.",
-      result: "Tūkstošiem pasūtījumu dienā no 14 veikaliem uz produkciju bez manuāliem soļiem",
+      body: "Ražotājam, kas pārdod Nīderlandē, Vācijā, Francijā, Spānijā, Itālijā, Polijā un Lielbritānijā, uzturēju 7 Magento veikalus un 7 Amazon kanālus un vienlaikus kopā ar komandu pārcēlu to no Magento uz headless BigCommerce. Izveidoju un uzturēju NestJS servisus un integrācijas pasūtījumiem, klientiem, atlaidēm, mārketingam, Amazon kanāliem, Stripe, DHL un B2B partneriem.",
+      result: "Tūkstošiem pasūtījumu dienā no 7 veikaliem un 7 Amazon kanāliem uz produkciju bez manuāliem soļiem",
     },
     {
       meta: "Modes mazumtirgotājs · Rīga · 2023–šobrīd",
@@ -110,11 +110,23 @@ export const lv: Copy = {
       body: "Lasa finanšu ziņas, tiklīdz tās publicētas, novērtē tās ar Claude (ar atslēgvārdu rezerves variantu) un apvieno ar tehniskajiem indikatoriem pirkšanas, pārdošanas vai turēšanas ieteikumos. Salīdzina stratēģijas jebkuram simbolam un sūta orderus uz Interactive Brokers caur REST, aiz riska limitiem, orderu priekšskatījuma, avārijas slēdža un audita žurnāla. Katru orderi apstiprina cilvēks.",
       result: "Simulatora, paper un live režīmi; 246 commit divās nedēļās",
     },
+    {
+      meta: "Savs produkts · 3D un MI · 2026",
+      title: "Animācijas seriāls, veidots ar Blender un lokālu MI",
+      body: "Animēts YouTube seriāls, veidots Blender ar Python skriptiem. Lokāls image-to-3D modelis (Pixal3D ComfyUI vidē, uz 12 GB GPU) no atsauces skatiem izveido 3D modeļus. Līdz šim: 7 galvenie tēli un 6 otrā plāna tēli ar rigiem un sejas vadību, 23 dekorācijas un rekvizīti.",
+      result: "Tiek veidots; pirmie testa klipi renderēti 1080p",
+    },
+    {
+      meta: "Savs produkts · prototips · 2026",
+      title: "Partneru programma interneta veikalu grupai",
+      body: "Promoteru programma klienta veikalu grupai: cilvēki piesakās, saņem vienu saiti katram veikalam un nopelna komisiju par atvestajiem klientiem. Pirkumi no veikalu webhook, Tag Manager, kuponu kodiem, atskaišu augšupielādes un norēķiniem tiek apvienoti pēc pasūtījuma numura, ar pirmā promotera piesaisti, pašpirkumu bloķēšanu, komisijas aizturi, mēneša pārskatiem un izmaksām katram veikalam.",
+      result: "Klikšķināms prototips ar īstajiem noteikumiem; produkcijas versija plānota uz NestJS, Next.js un PostgreSQL",
+    },
   ],
   numbers: [
     ["7", "gadi e-komercijā un fintech"],
     ["50x", "ātrāks galvenais vaicājums tabulā ar 4 miljoniem rindu maksājumu vārtejā"],
-    ["14", "veikali 7 valstīs, pasūtījumi nonāk produkcijā bez manuāliem soļiem"],
+    ["14", "pārdošanas kanāli 7 valstīs (7 veikali, 7 Amazon), pasūtījumi nonāk produkcijā bez manuāliem soļiem"],
     ["3", "Magento zīmolu veikali palaisti viena gada laikā: B&B Italia, Aspesi, Scarpe&Scarpe"],
   ],
   about: {
@@ -182,6 +194,7 @@ export const lv: Copy = {
     allPosts: "Visi raksti",
     inEnglish: "Angļu valodā",
     empty: "Pirmie raksti drīzumā.",
+    soon: "Pilns stāsts drīzumā.",
     ctaTitle: "Jums ir līdzīga problēma?",
     ctaBody: "Atsūtiet problēmu un saiti. Es pateikšu, kas nav kārtībā, un apskate ir bez maksas.",
   },

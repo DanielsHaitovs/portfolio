@@ -63,8 +63,8 @@ export const en: Copy = {
     {
       meta: "Dutch manufacturer · 7 countries · 2022–2025",
       title: "Magento to headless BigCommerce",
-      body: "Worked on moving a manufacturer selling in the Netherlands, Germany, France, Spain, Italy, Poland and the UK, plus Amazon in each country, to headless BigCommerce. Built and maintained NestJS services and integrations for orders, customers, discounts, marketing, Amazon channels, Stripe, DHL and B2B partners.",
-      result: "Thousands of orders a day from 14 storefronts to production, with no manual steps",
+      body: "Maintained 7 Magento stores and 7 Amazon channels for a manufacturer selling in the Netherlands, Germany, France, Spain, Italy, Poland and the UK, and at the same time, with the team, migrated it from Magento to headless BigCommerce. Built and maintained NestJS services and integrations for orders, customers, discounts, marketing, Amazon channels, Stripe, DHL and B2B partners.",
+      result: "Thousands of orders a day from 7 stores and 7 Amazon channels to production, with no manual steps",
     },
     {
       meta: "Fashion retailer · Riga · 2023–now",
@@ -110,11 +110,23 @@ export const en: Copy = {
       body: "Reads financial news as it is published, scores it with Claude (with a keyword fallback), and combines it with technical indicators into buy, sell or hold suggestions. Compares strategies on any symbol and sends orders to Interactive Brokers over REST, behind risk limits, order previews, a kill switch and an audit log. A person approves every order.",
       result: "Simulator, paper and live modes; 246 commits in two weeks",
     },
+    {
+      meta: "Own product · 3D and AI · 2026",
+      title: "Animated series made with Blender and local AI",
+      body: "An animated YouTube series, built in Blender with Python scripts. A local image-to-3D model (Pixal3D in ComfyUI, on a 12 GB GPU) turns reference views into 3D models. So far: 7 main characters and 6 extras with rigs and face controls, 23 sets and props.",
+      result: "In production; first test clips rendered at 1080p",
+    },
+    {
+      meta: "Own product · prototype · 2026",
+      title: "Affiliate programme for a group of online stores",
+      body: "A promoter programme for a client's group of stores: people apply, get one link per store and earn commission on the customers they bring. Purchases from store webhooks, Tag Manager, coupons, report uploads and billing are merged by order ID, with first-promoter attribution, self-purchase blocking, commission holds, monthly statements and payouts per store.",
+      result: "Clickable prototype running the real rules; production build planned on NestJS, Next.js and PostgreSQL",
+    },
   ],
   numbers: [
     ["7", "years in e-commerce and fintech"],
     ["50x", "faster key query on a 4-million-row table in a payment gateway"],
-    ["14", "storefronts in 7 countries, orders flowing to production with no manual steps"],
+    ["14", "sales channels in 7 countries (7 stores, 7 Amazon), orders flowing to production with no manual steps"],
     ["3", "Magento brand stores launched in one year: B&B Italia, Aspesi, Scarpe&Scarpe"],
   ],
   about: {
@@ -182,6 +194,7 @@ export const en: Copy = {
     allPosts: "All posts",
     inEnglish: "In English",
     empty: "The first posts are on their way.",
+    soon: "Full story coming soon.",
     ctaTitle: "Have a problem like this?",
     ctaBody: "Send me the problem and a link. I tell you what is wrong, and the look is free.",
   },

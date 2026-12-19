@@ -47,6 +47,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/blog/[slug
       tags: post.tags,
     },
     twitter: { card: "summary_large_image", title: post.title, description: post.description },
+    ...(post.stub && { robots: { index: false, follow: true } }),
   };
 }
 
@@ -71,10 +72,10 @@ export default async function BlogPost({ params }: PageProps<"/[lang]/blog/[slug
             <small>
               {site.name} · {post.period ?? <>{t.blog.published} <time dateTime={post.date}>{formatDate(post.date, locale)}</time></>}
               {!post.period && post.updated && <> · {t.blog.updated} <time dateTime={post.updated}>{formatDate(post.updated, locale)}</time></>}
-              {" · "}{t.blog.minutes(post.minutes)}
+              {!post.stub && <>{" · "}{t.blog.minutes(post.minutes)}</>}
             </small>
           </header>
-          <div className="prose" dangerouslySetInnerHTML={{ __html: post.html }} />
+          {post.stub ? <p className="soon">{t.blog.soon}</p> : <div className="prose" dangerouslySetInnerHTML={{ __html: post.html }} />}
           {post.tags.length > 0 && <ul className="ptags">{post.tags.map((tag) => <li key={tag}>{tag}</li>)}</ul>}
           <aside className="pcta">
             <h2>{t.blog.ctaTitle}</h2>

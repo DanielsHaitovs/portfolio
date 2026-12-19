@@ -56,6 +56,8 @@ export const productTags: string[][] = [
   ["Nx", "pnpm", "NestJS", "Fastify", "Next.js", "React", "TypeScript", "PostgreSQL", "MongoDB", "Redis", "RabbitMQ", "BullMQ", "TypeORM", "Microservices", "DDD", "Multi-tenancy", "MFA", "mTLS", "Swagger", "OpenTelemetry", "Prometheus", "Grafana", "Loki", "Tempo", "Traefik", "Nginx", "Docker", "Kubernetes", "Jest", "Playwright", "Mailpit", "CI/CD", "Git", "Spec Kit", "Claude Code", "MCP", "Unit tests", "Integration tests", "E2E tests", "Stress testing", "Penetration testing"],
   ["Next.js", "React", "NestJS", "TypeScript", "PostgreSQL", "LLM", "Zod", "Tailwind", "shadcn/ui", "PDF and Excel parsing", "TOTP", "Vitest", "Playwright", "Docker", "Spec Kit", "Claude Code", "Agent skills", "Unit tests", "Integration tests", "E2E tests", "Stress testing", "Penetration testing"],
   ["NestJS", "Next.js", "React", "TypeScript", "PostgreSQL", "TypeORM", "Claude API", "Anthropic SDK", "WebSockets", "RSS", "Recharts", "SWR", "Zod", "Interactive Brokers API", "Vitest", "Playwright", "Docker", "Agent skills", "Claude Code", "Unit tests", "Integration tests", "E2E tests", "Stress testing", "Penetration testing"],
+  ["Blender", "Python", "ComfyUI", "Pixal3D", "Image-to-3D", "Local AI", "Rigging", "3D animation", "YouTube"],
+  ["Node.js", "SQLite", "JavaScript", "Webhooks", "Google Tag Manager", "TOTP", "Cloudflare", "Prototype", "NestJS (planned)", "Next.js (planned)", "PostgreSQL (planned)"],
 ];
 
 // Tech names in the footer's "Stack" column.

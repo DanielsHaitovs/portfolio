@@ -27,6 +27,7 @@ export type Post = {
   period?: string; // shown in place of the date, e.g. 2019–2021
   tags: string[];
   html: string;
+  stub: boolean; // no text yet: listed, but the page says "coming soon" and is kept out of search, sitemap and feed
   minutes: number; // reading time
 };
 
@@ -59,20 +60,35 @@ function parse(file: string, locale: Locale, slug: string): Post | null {
     period: meta.period || undefined,
     tags: meta.tags ? meta.tags.split(",").map((t) => t.trim()).filter(Boolean) : [],
     html: marked.parse(body, { async: false, gfm: true }),
+    stub: body.trim() === "",
     minutes: Math.max(1, Math.round(words / 220)),
   };
 }
 
-// For posts published on the same day, the one about the later period comes first.
-// "Late 2021" > "Mid 2021" > "Early 2021" > "2019–2021"; posts without a period come before all of them.
-function periodRank(period?: string): number {
-  if (!period) return Infinity;
+// Where a post sits in time: its period if it has one ("September 2026", "Late 2021" > "Mid 2021" > "Early 2021" > "2019–2021"),
+// otherwise its publish date. The list runs newest first by this.
+const MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"];
+
+function timeRank(post: { date: string; period?: string }): number {
+  const { period } = post;
+  if (!period) {
+    const d = new Date(`${post.date}T00:00:00Z`);
+    const start = Date.UTC(d.getUTCFullYear(), 0, 1);
+    return d.getUTCFullYear() + (d.getTime() - start) / (366 * 86400000);
+  }
   const year = Number(period.match(/\d{4}/)?.[0] ?? 0);
-  const part = /late/i.test(period) ? 0.75 : /mid/i.test(period) ? 0.5 : /early/i.test(period) ? 0.25 : 0;
+  const month = MONTHS.findIndex((m) => new RegExp(`\\b${m}`, "i").test(period));
+  if (month >= 0) return year + (month + 0.5) / 12;
+  const part = /late|second half/i.test(period) ? 0.75 : /mid/i.test(period) ? 0.5 : /early|first half/i.test(period) ? 0.25 : 0;
   return year + part;
 }
 
-// All published posts, newest first. Read once per build (re-read on every request in development).
+// Sort order for lists: newest first by timeRank, then publish date, then slug.
+export function newestFirst(a: Post, b: Post): number {
+  return timeRank(b) - timeRank(a) || b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug);
+}
+
+// All published posts, newest first (see timeRank). Read once per build (re-read on every request in development).
 let cache: Post[] | undefined;
 export function allPosts(): Post[] {
   if (cache && process.env.NODE_ENV === "production") return cache;
@@ -89,8 +105,7 @@ export function allPosts(): Post[] {
     }
   }
   cache = posts.sort(
-    (a, b) => b.date.localeCompare(a.date) || periodRank(b.period) - periodRank(a.period) || a.slug.localeCompare(b.slug),
-  );
+newestFirst);
   return cache;
 }
 

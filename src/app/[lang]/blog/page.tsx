@@ -3,7 +3,7 @@ import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Sections";
 import { JsonLd } from "@/components/JsonLd";
 import { getCopy, getLocale } from "@/content/copy";
-import { postsIn, type Post } from "@/content/blog";
+import { newestFirst, postsIn, type Post } from "@/content/blog";
 import type { Copy } from "@/content/copy/types";
 import { formatDate } from "@/content/blog/format";
 import { defaultLocale, localePath, locales, type Locale } from "@/i18n";
@@ -35,7 +35,7 @@ export default async function BlogIndex() {
   // English posts that aren't translated into this language yet, marked as English.
   const ownSlugs = new Set(own.map((p) => p.slug));
   const fallback = locale === defaultLocale ? [] : postsIn(defaultLocale).filter((p) => !ownSlugs.has(p.slug));
-  const posts = [...own, ...fallback].sort((a, b) => b.date.localeCompare(a.date));
+  const posts = [...own, ...fallback].sort(newestFirst);
   const url = `${site.url}${localePath(locale, "/blog")}`;
   return (
     <>
@@ -84,7 +84,7 @@ function PostCard({ post, pageLocale, t }: { post: Post; pageLocale: Locale; t: 
     <li>
       <a href={localePath(post.locale, `/blog/${post.slug}`)} hrefLang={lang}>
         <small>
-          {post.period ?? <time dateTime={post.date}>{formatDate(post.date, pageLocale)}</time>} · {t.blog.minutes(post.minutes)}
+          {post.period ?? <time dateTime={post.date}>{formatDate(post.date, pageLocale)}</time>}{!post.stub && <> · {t.blog.minutes(post.minutes)}</>}
           {other && <> · {t.blog.inEnglish}</>}
         </small>
         <h2 lang={lang}>{post.title}</h2>

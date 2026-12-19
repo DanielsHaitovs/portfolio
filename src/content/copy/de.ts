@@ -64,8 +64,8 @@ export const de: Copy = {
     {
       meta: "Niederländischer Hersteller · 7 Länder · 2022–2025",
       title: "Von Magento zu Headless BigCommerce",
-      body: "Mitgearbeitet an der Migration eines Herstellers, der in den Niederlanden, Deutschland, Frankreich, Spanien, Italien, Polen und Großbritannien sowie über Amazon in jedem dieser Länder verkauft, zu Headless BigCommerce. NestJS-Services und Integrationen für Bestellungen, Kunden, Rabatte, Marketing, Amazon-Kanäle, Stripe, DHL und B2B-Partner gebaut und gepflegt.",
-      result: "Tausende Bestellungen am Tag aus 14 Storefronts in die Produktion, ohne manuelle Schritte",
+      body: "Für einen Hersteller, der in den Niederlanden, Deutschland, Frankreich, Spanien, Italien, Polen und Großbritannien verkauft, 7 Magento-Shops und 7 Amazon-Kanäle betreut und parallel dazu mit dem Team die Migration von Magento zu Headless BigCommerce umgesetzt. NestJS-Services und Integrationen für Bestellungen, Kunden, Rabatte, Marketing, Amazon-Kanäle, Stripe, DHL und B2B-Partner gebaut und gepflegt.",
+      result: "Tausende Bestellungen am Tag aus 7 Shops und 7 Amazon-Kanälen in die Produktion, ohne manuelle Schritte",
     },
     {
       meta: "Modehändler · Riga · seit 2023",
@@ -111,11 +111,23 @@ export const de: Copy = {
       body: "Liest Finanznachrichten, sobald sie erscheinen, bewertet sie mit Claude (mit Stichwort-Fallback) und kombiniert sie mit technischen Indikatoren zu Kauf-, Verkaufs- oder Halteempfehlungen. Vergleicht Strategien für jedes Symbol und sendet Orders per REST an Interactive Brokers, abgesichert durch Risikolimits, Order-Vorschau, Not-Aus und Audit-Log. Jede Order wird von einem Menschen freigegeben.",
       result: "Simulator-, Paper- und Live-Modus; 246 Commits in zwei Wochen",
     },
+    {
+      meta: "Eigenes Produkt · 3D und KI · 2026",
+      title: "Animationsserie mit Blender und lokaler KI",
+      body: "Eine animierte YouTube-Serie, gebaut in Blender mit Python-Skripten. Ein lokales Image-to-3D-Modell (Pixal3D in ComfyUI, auf einer 12-GB-GPU) macht aus Referenzansichten 3D-Modelle. Bisher: 7 Hauptfiguren und 6 Nebenfiguren mit Rigs und Gesichtssteuerung, 23 Sets und Requisiten.",
+      result: "In Produktion; erste Testclips in 1080p gerendert",
+    },
+    {
+      meta: "Eigenes Produkt · Prototyp · 2026",
+      title: "Partnerprogramm für eine Gruppe von Onlineshops",
+      body: "Ein Promoter-Programm für die Shops eines Kunden: Promoter bewerben sich, bekommen einen Link pro Shop und verdienen Provision für die Kunden, die sie bringen. Käufe aus Shop-Webhooks, Tag Manager, Gutscheincodes, Berichts-Uploads und Abrechnung werden per Bestellnummer zusammengeführt, mit Erst-Promoter-Zuordnung, Sperre von Eigenkäufen, Provisionsrückhalt, Monatsabrechnungen und Auszahlungen pro Shop.",
+      result: "Klickbarer Prototyp mit den echten Regeln; Produktivversion geplant mit NestJS, Next.js und PostgreSQL",
+    },
   ],
   numbers: [
     ["7", "Jahre in E-Commerce und Fintech"],
     ["50x", "schnellere zentrale Abfrage auf einer Tabelle mit 4 Millionen Zeilen in einem Payment-Gateway"],
-    ["14", "Storefronts in 7 Ländern, Bestellungen ohne manuelle Schritte in der Produktion"],
+    ["14", "Verkaufskanäle in 7 Ländern (7 Shops, 7 Amazon), Bestellungen ohne manuelle Schritte in der Produktion"],
     ["3", "Magento-Markenshops in einem Jahr live: B&B Italia, Aspesi, Scarpe&Scarpe"],
   ],
   about: {
@@ -184,6 +196,7 @@ export const de: Copy = {
     allPosts: "Alle Beiträge",
     inEnglish: "Auf Englisch",
     empty: "Die ersten Beiträge sind in Arbeit.",
+    soon: "Der ausführliche Beitrag folgt bald.",
     ctaTitle: "Haben Sie ein ähnliches Problem?",
     ctaBody: "Schicken Sie mir das Problem und einen Link. Ich sage Ihnen, woran es liegt, und die Prüfung ist kostenlos.",
   },
