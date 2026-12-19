@@ -1,5 +1,6 @@
-// Languages the site is served in. English lives at "/", the others at "/de", "/nl", "/lv" and "/ru".
-export const locales = ["en", "de", "nl", "lv", "ru"] as const;
+// Languages the site is served in, in the order the language menu lists them. English lives at "/",
+// the others at "/ru", "/lv", "/nl" and "/de".
+export const locales = ["en", "ru", "lv", "nl", "de"] as const;
 export type Locale = (typeof locales)[number];
 export const defaultLocale: Locale = "en";
 
@@ -8,10 +9,10 @@ export const isLocale = (value: string): value is Locale => (locales as readonly
 // Name of each language in that language, for the language switcher.
 export const localeNames: Record<Locale, string> = {
   en: "English",
-  de: "Deutsch",
-  nl: "Nederlands",
-  lv: "Latviešu",
   ru: "Русский",
+  lv: "Latviešu",
+  nl: "Nederlands",
+  de: "Deutsch",
 };
 
 // Open Graph locale per language.
