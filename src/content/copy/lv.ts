@@ -41,6 +41,7 @@ export const lv: Copy = {
     "Septiņi gadi ar interneta veikaliem, maksājumu plūsmām un platformām Nīderlandē, Latvijā un Lielbritānijā. Headless commerce, maksājumu integrācijas, ERP un tirdzniecības vietņu sinhronizācija, NestJS servisi zem slodzes.",
   outro: "Ja caur to plūst īsta nauda, tam jāstrādā. Es parūpējos, lai tā būtu.",
   bigWord: "Tam jāstrādā",
+  bigWordScaleMobile: 0.86, // "jāstrādā" is one long word on its own line on phones
   stage: {
     label: "Interneta veikala apmaksas ilustrācija",
     checkout: "Apmaksa",

@@ -49,12 +49,22 @@ function Bars({ h }: { h: number[] }) {
   return <div className="bars">{h.map((v, i) => <span key={i} style={{ height: `${v}%` }} />)}</div>;
 }
 
+// Where the headline hands over from "in front" to "behind": progress runs from 1 (stage just entering
+// at the bottom) through 0 (stage centred) to -1 (leaving at the top). Above FRONT_UNTIL the headline
+// sits fully in front of the phone and tiles; by BEHIND_FROM it has sunk fully behind them.
+const FRONT_UNTIL = 0.08;
+const BEHIND_FROM = -0.28;
+
 // Phone, headline and tiles move with scroll position; tiles also bob gently.
-export function Stage({ bigWord, scale = 1, labels }: { bigWord: string; scale?: number; labels: Labels }) {
+// The headline is drawn twice: once behind the phone and tiles, once in front. The front copy fades
+// out as the stage scrolls past the middle of the screen, so the words read first and then sink behind.
+export function Stage({ bigWord, scale = 1, scaleMobile = scale, labels }: { bigWord: string; scale?: number; scaleMobile?: number; labels: Labels }) {
   const bodies = tileBodies(labels);
+  const fit = { "--fit": scale, "--fit-m": scaleMobile } as CSSProperties;
   const stage = useRef<HTMLDivElement>(null);
   const phone = useRef<HTMLDivElement>(null);
   const big = useRef<HTMLDivElement>(null);
+  const front = useRef<HTMLDivElement>(null);
   const tileRefs = useRef<(HTMLDivElement | null)[]>([]);
 
   useEffect(() => {
@@ -67,11 +77,17 @@ export function Stage({ bigWord, scale = 1, labels }: { bigWord: string; scale?:
     const move = () => {
       ticking = false;
       const st = stage.current;
-      if (!st || !phone.current || !big.current) return;
+      if (!st || !phone.current || !big.current || !front.current) return;
       const r = st.getBoundingClientRect();
-      const p = k * Math.max(-1, Math.min(1, (r.top + r.height / 2 - innerHeight / 2) / innerHeight));
+      const q = Math.max(-1, Math.min(1, (r.top + r.height / 2 - innerHeight / 2) / innerHeight));
+      const p = k * q;
       phone.current.style.transform = `rotate(${14 + p * -22}deg) translateY(${p * 40}px)`;
-      big.current.style.transform = `translateY(-50%) translateX(${p * 6}%)`;
+      const word = `translateY(-50%) translateX(${p * 6}%)`;
+      big.current.style.transform = word;
+      front.current.style.transform = word;
+      // The hand-over follows the real scroll position (q), so it happens at the same spot with reduced motion;
+      // it is only a fade, which reduced motion allows.
+      front.current.style.opacity = String(Math.max(0, Math.min(1, (q - BEHIND_FROM) / (FRONT_UNTIL - BEHIND_FROM))));
       tileRefs.current.forEach((t, i) => {
         if (!t) return;
         const s = tiles[i].s;
@@ -100,7 +116,7 @@ export function Stage({ bigWord, scale = 1, labels }: { bigWord: string; scale?:
 
   return (
     <div className="stage" ref={stage}>
-      <div className="big" ref={big} style={{ "--fit": scale } as CSSProperties}>{bigWord}</div>
+      <div className="big" ref={big} style={fit}>{bigWord}</div>
       <div className="phone" ref={phone} role="img" aria-label={labels.label}>
         <div className="scr">
           <div className="tt"><span>{labels.checkout}</span><span>{labels.items}</span></div>
@@ -135,6 +151,7 @@ export function Stage({ bigWord, scale = 1, labels }: { bigWord: string; scale?:
           <div className="in">{bodies[i]}</div>
         </div>
       ))}
+      <div className="big front" ref={front} aria-hidden="true" style={fit}>{bigWord}</div>
     </div>
   );
 }
