@@ -65,8 +65,10 @@ function parse(file: string, locale: Locale, slug: string): Post | null {
   };
 }
 
-// Where a post sits in time: its period if it has one ("Late 2021" > "Mid 2021" > "Early 2021" > "2019–2021"),
+// Where a post sits in time: its period if it has one ("September 2026", "Late 2021" > "Mid 2021" > "Early 2021" > "2019–2021"),
 // otherwise its publish date. The list runs newest first by this.
+const MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"];
+
 function timeRank(post: { date: string; period?: string }): number {
   const { period } = post;
   if (!period) {
@@ -75,6 +77,8 @@ function timeRank(post: { date: string; period?: string }): number {
     return d.getUTCFullYear() + (d.getTime() - start) / (366 * 86400000);
   }
   const year = Number(period.match(/\d{4}/)?.[0] ?? 0);
+  const month = MONTHS.findIndex((m) => new RegExp(`\\b${m}`, "i").test(period));
+  if (month >= 0) return year + (month + 0.5) / 12;
   const part = /late|second half/i.test(period) ? 0.75 : /mid/i.test(period) ? 0.5 : /early|first half/i.test(period) ? 0.25 : 0;
   return year + part;
 }
