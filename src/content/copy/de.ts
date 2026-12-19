@@ -184,6 +184,7 @@ export const de: Copy = {
     allPosts: "Alle Beiträge",
     inEnglish: "Auf Englisch",
     empty: "Die ersten Beiträge sind in Arbeit.",
+    soon: "Der ausführliche Beitrag folgt bald.",
     ctaTitle: "Haben Sie ein ähnliches Problem?",
     ctaBody: "Schicken Sie mir das Problem und einen Link. Ich sage Ihnen, woran es liegt, und die Prüfung ist kostenlos.",
   },

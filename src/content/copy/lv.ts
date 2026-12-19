@@ -182,6 +182,7 @@ export const lv: Copy = {
     allPosts: "Visi raksti",
     inEnglish: "Angļu valodā",
     empty: "Pirmie raksti drīzumā.",
+    soon: "Pilns stāsts drīzumā.",
     ctaTitle: "Jums ir līdzīga problēma?",
     ctaBody: "Atsūtiet problēmu un saiti. Es pateikšu, kas nav kārtībā, un apskate ir bez maksas.",
   },

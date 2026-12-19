@@ -23,7 +23,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     alternates: { languages: blogLanguages },
   }));
 
-  const posts = allPosts().map((post) => {
+  const posts = allPosts().filter((post) => !post.stub).map((post) => {
     const path = (l: Locale) => `${site.url}${localePath(l, `/blog/${post.slug}`)}`;
     return {
       url: path(post.locale),

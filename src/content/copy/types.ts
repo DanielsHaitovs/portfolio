@@ -69,6 +69,7 @@ export type Copy = {
     allPosts: string;
     inEnglish: string; // label on posts not translated into this language
     empty: string;
+    soon: string; // shown on a post that has no text yet
     ctaTitle: string;
     ctaBody: string;
   };

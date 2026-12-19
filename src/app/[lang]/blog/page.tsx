@@ -84,7 +84,7 @@ function PostCard({ post, pageLocale, t }: { post: Post; pageLocale: Locale; t: 
     <li>
       <a href={localePath(post.locale, `/blog/${post.slug}`)} hrefLang={lang}>
         <small>
-          {post.period ?? <time dateTime={post.date}>{formatDate(post.date, pageLocale)}</time>} · {t.blog.minutes(post.minutes)}
+          {post.period ?? <time dateTime={post.date}>{formatDate(post.date, pageLocale)}</time>}{!post.stub && <> · {t.blog.minutes(post.minutes)}</>}
           {other && <> · {t.blog.inEnglish}</>}
         </small>
         <h2 lang={lang}>{post.title}</h2>

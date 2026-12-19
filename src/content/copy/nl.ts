@@ -184,6 +184,7 @@ export const nl: Copy = {
     allPosts: "Alle artikelen",
     inEnglish: "In het Engels",
     empty: "De eerste artikelen komen eraan.",
+    soon: "Het volledige verhaal volgt binnenkort.",
     ctaTitle: "Heb je een probleem als dit?",
     ctaBody: "Stuur het probleem en een link. Ik vertel je wat er mis is, en de check is gratis.",
   },

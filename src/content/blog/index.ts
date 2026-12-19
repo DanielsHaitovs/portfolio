@@ -27,6 +27,7 @@ export type Post = {
   period?: string; // shown in place of the date, e.g. 2019–2021
   tags: string[];
   html: string;
+  stub: boolean; // no text yet: listed, but the page says "coming soon" and is kept out of search, sitemap and feed
   minutes: number; // reading time
 };
 
@@ -59,6 +60,7 @@ function parse(file: string, locale: Locale, slug: string): Post | null {
     period: meta.period || undefined,
     tags: meta.tags ? meta.tags.split(",").map((t) => t.trim()).filter(Boolean) : [],
     html: marked.parse(body, { async: false, gfm: true }),
+    stub: body.trim() === "",
     minutes: Math.max(1, Math.round(words / 220)),
   };
 }
@@ -68,7 +70,7 @@ function parse(file: string, locale: Locale, slug: string): Post | null {
 function periodRank(period?: string): number {
   if (!period) return Infinity;
   const year = Number(period.match(/\d{4}/)?.[0] ?? 0);
-  const part = /late/i.test(period) ? 0.75 : /mid/i.test(period) ? 0.5 : /early/i.test(period) ? 0.25 : 0;
+  const part = /late|second half/i.test(period) ? 0.75 : /mid/i.test(period) ? 0.5 : /early|first half/i.test(period) ? 0.25 : 0;
   return year + part;
 }
 

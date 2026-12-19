@@ -182,6 +182,7 @@ export const en: Copy = {
     allPosts: "All posts",
     inEnglish: "In English",
     empty: "The first posts are on their way.",
+    soon: "Full story coming soon.",
     ctaTitle: "Have a problem like this?",
     ctaBody: "Send me the problem and a link. I tell you what is wrong, and the look is free.",
   },
