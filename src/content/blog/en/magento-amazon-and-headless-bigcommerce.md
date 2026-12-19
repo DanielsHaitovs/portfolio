@@ -14,7 +14,7 @@ In the second half of 2024 I had two jobs at once at a Dutch manufacturer. The f
 - **Pointing the NestJS services at BigCommerce.** Those services handle orders, customers, discounts, marketing and more, and until then they talked to Magento.
 - **The new front end.**
 
-The switch was made country by country. The checkout and the payments were not my part.
+The switch was made country by country, and the responsibilities in the team were shared equally. The checkout and the payments were not my part.
 
 The rest of this post is how I'd plan a migration like this. It's general advice, not a record of the manufacturer's project.
 

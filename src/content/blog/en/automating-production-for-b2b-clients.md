@@ -16,7 +16,7 @@ A web store sends every order in the same shape. Business clients don't.
 - **Production setup** meant two things: preparing the products and templates for each client, and the settings for the machines.
 - **Invoices** were generated automatically.
 
-I built this as NestJS services. Below is how I'd approach each part today. It's general advice, not a description of the manufacturer's system.
+I built this as NestJS services, with screens in Next.js. Below is how I'd approach each part today. It's general advice, not a description of the manufacturer's system.
 
 ## 1. One order format inside
 

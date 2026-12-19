@@ -10,7 +10,7 @@ Working through my own company in Latvia means two sets of financial rules, the 
 
 ## What it is
 
-- **An accounting service with AI inside.** It looks at income, personal and company, and gives suggestions and advice under Latvian rules.
+- **An accounting service with AI inside.** It supports both personal and company finances: it looks at income and gives suggestions and advice under Latvian rules.
 - **It imports bank statements** from PDF, Excel and Word files. I wrote about that part in [a separate post](/blog/importing-bank-statements-pdf-xlsx-docx).
 - **The data stays on the owner's machine.** It runs locally.
 - **Sign-in needs an authenticator app.**

@@ -8,7 +8,7 @@ tags: NestJS, Next.js, Amazon, SP-API, Integrations, Order processing
 
 A Dutch manufacturer I worked for sells in seven countries, through its own stores and through an Amazon channel in each country. At one point I took over the Amazon technical side. The main piece was an app, built with NestJS and Next.js, that brings the orders from all seven Amazon channels into the company's own system and on to production, with no manual steps.
 
-The app read the orders in two ways: through Amazon's API and from the order report files of Seller Central. In the other direction it sent the shipment confirmation and the tracking number back to Amazon. Stock was never part of it, because the products had no stock to keep in sync.
+The app read the orders in two ways: through Amazon's API and from the order report files of Seller Central. In the other direction it sent the shipment confirmation and the tracking number back to Amazon. Stock was never part of it. The products are produced in-house, so there is no stock to keep in sync.
 
 Marketplace orders look simple: fetch them and save them. The work is in everything around that. Seven channels mean seven languages, several currencies and tax rules, and a customer who expects the parcel just as fast as from any other seller. This post is what an order pipeline like that has to get right, whatever you build it with.
 
