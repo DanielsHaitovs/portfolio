@@ -93,7 +93,7 @@ export const en: Copy = {
   ],
   products: [
     {
-      meta: "Own product · in development · 2023–now",
+      meta: "Own product · 2023–now",
       title: "Commerce and ERP platform",
       body: "A platform designed so a business can set up a B2B and B2C store in a few clicks, with ERP, warehouse, sales and accounting built in. Designed and built alone: NestJS services for the gateway, users and roles, audit and catalog, a Next.js workspace, multi-tenancy, MFA, mTLS between services, idempotent requests and durable messaging over RabbitMQ.",
       result: "Architecture, back end, UI, infrastructure and monitoring, all built solo",
@@ -102,7 +102,7 @@ export const en: Copy = {
       meta: "Own product · AI · 2026",
       title: "AI accounting assistant",
       body: "An accounting service with built-in AI that suggests and advises on personal and company income and on financial rules under Latvian law. Imports bank statements from PDF, Excel and Word files, keeps the data on the owner's machine, and signs in with an authenticator app.",
-      result: "Working prototype, 196 commits in six weeks",
+      result: "196 commits in six weeks",
     },
     {
       meta: "Own product · AI · 2026",
@@ -113,14 +113,14 @@ export const en: Copy = {
     {
       meta: "Own product · 3D and AI · 2026",
       title: "Animated series made with Blender and local AI",
-      body: "An animated YouTube series, built in Blender with Python scripts. A local image-to-3D model (Pixal3D in ComfyUI, on a 12 GB GPU) turns reference views into 3D models. So far: 7 main characters and 6 extras with rigs and face controls, 23 sets and props.",
-      result: "In production; first test clips rendered at 1080p",
+      body: "An animated YouTube series, built in Blender with Python scripts. A local image-to-3D model (Pixal3D in ComfyUI, on a 12 GB GPU) turns reference views into 3D models. 7 main characters and 6 extras with rigs and face controls, 23 sets and props.",
+      result: "Characters, rigs and sets built; clips rendered at 1080p",
     },
     {
-      meta: "Own product · prototype · 2026",
+      meta: "Own product · 2026",
       title: "Affiliate programme for a group of online stores",
       body: "A promoter programme for a client's group of stores: people apply, get one link per store and earn commission on the customers they bring. Purchases from store webhooks, Tag Manager, coupons, report uploads and billing are merged by order ID, with first-promoter attribution, self-purchase blocking, commission holds, monthly statements and payouts per store.",
-      result: "Clickable prototype running the real rules; production build planned on NestJS, Next.js and PostgreSQL",
+      result: "Full promoter flow, from sign-up to monthly payouts per store",
     },
   ],
   numbers: [
