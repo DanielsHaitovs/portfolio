@@ -49,15 +49,19 @@ function Bars({ h }: { h: number[] }) {
   return <div className="bars">{h.map((v, i) => <span key={i} style={{ height: `${v}%` }} />)}</div>;
 }
 
-// Where the headline hands over from "in front" to "behind": progress runs from 1 (stage just entering
-// at the bottom) through 0 (stage centred) to -1 (leaving at the top). Above FRONT_UNTIL the headline
-// sits fully in front of the phone and tiles; by BEHIND_FROM it has sunk fully behind them.
-const FRONT_UNTIL = 0.08;
-const BEHIND_FROM = -0.28;
+// Scroll progress q runs from 1 (stage just entering at the bottom) through 0 (stage centred) to -1 (leaving
+// at the top). Between DRIFT_START and DRIFT_END the headline drifts from the top of the stage down to its
+// middle. It is drawn twice, behind and in front of the phone and tiles: the front copy is fully visible at
+// the top, where little covers it, and fades out early in the drift (FADE_FROM to FADE_TO of the way), while
+// it still overlaps only the dark tiles and the phone's top, so the words sink behind before the stage
+// reaches the middle of the screen and never show through the orange tile.
+const DRIFT_START = 0.75;
+const DRIFT_END = 0.15;
+const FADE_FROM = 0.25;
+const FADE_TO = 0.55;
+const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
 
 // Phone, headline and tiles move with scroll position; tiles also bob gently.
-// The headline is drawn twice: once behind the phone and tiles, once in front. The front copy fades
-// out as the stage scrolls past the middle of the screen, so the words read first and then sink behind.
 export function Stage({ bigWord, scale = 1, scaleMobile = scale, labels }: { bigWord: string; scale?: number; scaleMobile?: number; labels: Labels }) {
   const bodies = tileBodies(labels);
   const fit = { "--fit": scale, "--fit-m": scaleMobile } as CSSProperties;
@@ -82,12 +86,16 @@ export function Stage({ bigWord, scale = 1, scaleMobile = scale, labels }: { big
       const q = Math.max(-1, Math.min(1, (r.top + r.height / 2 - innerHeight / 2) / innerHeight));
       const p = k * q;
       phone.current.style.transform = `rotate(${14 + p * -22}deg) translateY(${p * 40}px)`;
-      const word = `translateY(-50%) translateX(${p * 6}%)`;
+      // How far the headline has drifted down (0 = top of the stage, 1 = middle), smoothed at both ends.
+      const d0 = clamp01((DRIFT_START - q) / (DRIFT_START - DRIFT_END));
+      const d = d0 * d0 * (3 - 2 * d0);
+      const lift = (st.offsetHeight - big.current.offsetHeight) / 2 - 12;
+      const word = `translateY(calc(-50% - ${(1 - d) * lift * k}px)) translateX(${p * 6}%)`;
       big.current.style.transform = word;
       front.current.style.transform = word;
-      // The hand-over follows the real scroll position (q), so it happens at the same spot with reduced motion;
-      // it is only a fade, which reduced motion allows.
-      front.current.style.opacity = String(Math.max(0, Math.min(1, (q - BEHIND_FROM) / (FRONT_UNTIL - BEHIND_FROM))));
+      // The hand-over is a fade tied to the real scroll position, so with reduced motion it happens at the same
+      // spot; only the drift distance is halved there.
+      front.current.style.opacity = String(clamp01((FADE_TO - d0) / (FADE_TO - FADE_FROM)));
       tileRefs.current.forEach((t, i) => {
         if (!t) return;
         const s = tiles[i].s;
