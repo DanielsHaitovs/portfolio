@@ -6,7 +6,7 @@ import { defaultLocale, languageAlternates, localePath, locales, type Locale } f
 export default function sitemap(): MetadataRoute.Sitemap {
   const home = locales.map((locale) => ({
     url: `${site.url}${localePath(locale)}`,
-    lastModified: new Date("2026-12-18"), // bump when content changes
+    lastModified: new Date("2026-12-19"), // bump when content changes
     changeFrequency: "monthly" as const,
     priority: locale === defaultLocale ? 1 : 0.9,
     alternates: { languages: languageAlternates("/", site.url) },

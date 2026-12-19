@@ -34,7 +34,7 @@ export default async function OgImage() {
             ))}
           </div>
           <div style={{ display: "flex", background: "#ff5a1f", color: "#140600", borderRadius: 10, padding: "16px 24px", fontSize: 30, textTransform: "uppercase" }}>
-            from €{site.hourlyRate}/h
+            €{site.hourlyRate}/h
           </div>
         </div>
       </div>

@@ -54,7 +54,7 @@ export const lv: Copy = {
   work: {
     heading: "Izvēlēti darbi",
     sub: "Sistēmas, ko esmu projektējis, izbūvējis un uzturējis darbībā, ar īstiem pasūtījumiem un īstu naudu.",
-    ownHeading: "Paša produkti",
+    ownHeading: "Savi produkti",
     ownSub: "Produkti, ko projektēju un būvēju pats, ar mākslīgo intelektu tur, kur tas palīdz.",
   },
   cases: [
@@ -97,19 +97,19 @@ export const lv: Copy = {
   ],
   products: [
     {
-      meta: "Paša produkts · 2023–šobrīd",
+      meta: "Savs produkts · 2023–šobrīd",
       title: "E-komercijas un ERP platforma",
       body: "Platforma, kurā uzņēmums dažos klikšķos var izveidot B2B un B2C veikalu ar iebūvētu ERP, noliktavu, pārdošanu un grāmatvedību. Projektēta un būvēta vienatnē: NestJS servisi vārtejai, lietotājiem un lomām, auditam un katalogam, Next.js darba vide, vairāku nomnieku atbalsts, MFA, mTLS starp servisiem, idempotenti pieprasījumi un uzticama ziņojumu apmaiņa caur RabbitMQ.",
       result: "Arhitektūra, backend, UI, infrastruktūra un monitorings, viss būvēts vienatnē",
     },
     {
-      meta: "Paša produkts · MI · 2026",
+      meta: "Savs produkts · MI · 2026",
       title: "MI grāmatvedības asistents",
       body: "Grāmatvedības serviss ar iebūvētu mākslīgo intelektu, kas iesaka un konsultē par privātpersonas un uzņēmuma ienākumiem un finanšu noteikumiem saskaņā ar Latvijas likumiem. Importē bankas izrakstus no PDF, Excel un Word failiem, glabā datus īpašnieka datorā un pieslēdzas ar autentifikatora lietotni.",
       result: "196 commit sešās nedēļās",
     },
     {
-      meta: "Paša produkts · MI · 2026",
+      meta: "Savs produkts · MI · 2026",
       title: "MI tirdzniecības darbstacija",
       body: "Lasa finanšu ziņas, tiklīdz tās publicētas, novērtē tās ar Claude (ar atslēgvārdu rezerves variantu) un apvieno ar tehniskajiem indikatoriem pirkšanas, pārdošanas vai turēšanas ieteikumos. Salīdzina stratēģijas jebkuram simbolam un sūta orderus uz Interactive Brokers caur REST, aiz riska limitiem, orderu priekšskatījuma, avārijas slēdža un audita žurnāla. Katru orderi apstiprina cilvēks.",
       result: "Simulatora, paper un live režīmi; 246 commit divās nedēļās",
