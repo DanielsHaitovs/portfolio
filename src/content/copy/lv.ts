@@ -16,6 +16,11 @@ export const lv: Copy = {
       "ārštata programmētājs Latvijā", "ārštata programmētājs Rīgā", "BigCommerce izstrādātājs", "interneta veikala izstrāde",
     ],
   },
+  og: {
+    alt: "Daniels Haitovs, senior ārštata full-stack izstrādātājs maksājumiem un e-komercijai",
+    place: "Rīga, Latvija · ES",
+    lines: ["Apmaksa, kas", "turpina strādāt"],
+  },
   nav: { home: "sākumlapa", work: "Darbi", services: "Pakalpojumi", faq: "BUJ", blog: "Blogs", hire: "Sazināties", linkedin: "LinkedIn profils", language: "Valoda" },
   hero: {
     eyebrow: "Ārštata · Rīga, Latvija · visā ES",
@@ -33,7 +38,7 @@ export const lv: Copy = {
     { icon: "bolt", lines: ["Augstas slodzes", "Node.js"] },
   ],
   intro:
-    "Septiņi gadi ar interneta veikaliem, maksājumu plūsmām un platformām Nīderlandē, Latvijā un Lielbritānijā. Headless commerce, Stripe, ERP un tirdzniecības vietņu sinhronizācija, NestJS servisi zem slodzes.",
+    "Septiņi gadi ar interneta veikaliem, maksājumu plūsmām un platformām Nīderlandē, Latvijā un Lielbritānijā. Headless commerce, maksājumu integrācijas, ERP un tirdzniecības vietņu sinhronizācija, NestJS servisi zem slodzes.",
   outro: "Ja caur to plūst īsta nauda, tam jāstrādā. Es parūpējos, lai tā būtu.",
   bigWord: "Tam jāstrādā",
   stage: {
@@ -67,7 +72,7 @@ export const lv: Copy = {
     {
       meta: "Nīderlandes ražotājs · 7 valstis · 2022–2025",
       title: "No Magento uz headless BigCommerce",
-      body: "Ražotājam, kas pārdod Nīderlandē, Vācijā, Francijā, Spānijā, Itālijā, Polijā un Lielbritānijā, uzturēju 7 Magento veikalus un 7 Amazon kanālus un vienlaikus kopā ar komandu pārcēlu to no Magento uz headless BigCommerce. Izveidoju un uzturēju NestJS servisus un integrācijas pasūtījumiem, klientiem, atlaidēm, mārketingam, Amazon kanāliem, Stripe, DHL un B2B partneriem.",
+      body: "Ražotājam, kas pārdod Nīderlandē, Vācijā, Francijā, Spānijā, Itālijā, Polijā un Lielbritānijā, uzturēju 7 Magento veikalus un 7 Amazon kanālus un vienlaikus kopā ar komandu pārcēlu to no Magento uz headless BigCommerce. Izveidoju un uzturēju NestJS servisus un integrācijas pasūtījumiem, klientiem, atlaidēm, mārketingam, Amazon kanāliem, DHL un B2B partneriem.",
       result: "Tūkstošiem pasūtījumu dienā no 7 veikaliem un 7 Amazon kanāliem uz produkciju bez manuāliem soļiem",
     },
     {
@@ -150,9 +155,9 @@ export const lv: Copy = {
   },
   services: [
     {
-      title: "Vietējās maksājumu metodes",
-      body: "Jūsu veikals sūta preces uz ārzemēm, bet pieņem tikai kartes. Es pievienoju to, ko pircēji katrā valstī sagaida.",
-      points: ["iDEAL, Bancontact, BLIK, P24, Klarna", "Iestatīts caur Stripe", "Pilnībā notestēts, arī atmaksas"],
+      title: "Maksājumu integrācijas",
+      body: "Jebkurš maksājumu pakalpojumu sniedzējs, vārteja vai metode, kas vajadzīga jūsu veikalam, pievienota vai pārbūvēta un pilnībā notestēta.",
+      points: ["Jebkura vārteja, sniedzējs vai metode", "Pilnībā notestēts, arī atmaksas", "Magento 2, BigCommerce, headless, pielāgoti risinājumi"],
       hot: true,
     },
     {
@@ -184,7 +189,7 @@ export const lv: Copy = {
   faq: [
     ["Vai varat sākt šonedēļ?", `Jā. ${availability} Atsūtiet problēmu un saiti, un dienas laikā atbildēšu ar fiksētu cenu vai laika novērtējumu.`],
     ["Ko ietver bezmaksas apskate?", "Es pārbaudu veikalu vai kodu attiecībā uz jūsu aprakstīto problēmu un pasaku, kas nav kārtībā un ko ietver labojums. Jūs izlemjat, vai turpināt; par apskati nav jāmaksā."],
-    ["Ar kurām platformām strādājat?", "Mana pieredze produkcijā ir Magento 2, BigCommerce un headless veikali uz Next.js ar NestJS servisiem, Stripe un piegādes un ERP integrācijām. Ja jums ir kas cits, pasakiet, kas tas ir, un es godīgi atbildēšu, vai esmu piemērots."],
+    ["Ar kurām platformām strādājat?", "Mana pieredze produkcijā ir Magento 2, BigCommerce un headless veikali uz Next.js ar NestJS servisiem un maksājumu, piegādes un ERP integrācijām. Ja jums ir kas cits, pasakiet, kas tas ir, un es godīgi atbildēšu, vai esmu piemērots."],
     ["Vai varat pievienoties mūsu komandai kā papildspēks?", "Jā. Strādāju jūsu repozitorijā, rīkos un koda pārskatīšanas procesā, un labprāt sāku ar nelielu apmaksātu testa uzdevumu, lai jūs vispirms varētu novērtēt darbu."],
     ["Kā notiek rēķini un laika joslas?", "Izrakstu rēķinus eiro caur savu reģistrēto uzņēmumu Latvijā. Esmu Rīgā (EET), stundu priekšā Centrāleiropai, tāpēc darba laiks gandrīz pilnībā sakrīt ar komandām Nīderlandē, Vācijā un Ziemeļvalstīs."],
   ],

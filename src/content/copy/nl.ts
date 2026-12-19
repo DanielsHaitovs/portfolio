@@ -16,6 +16,11 @@ export const nl: Copy = {
       "freelance developer Letland", "freelance developer Riga", "BigCommerce developer", "checkout probleem oplossen",
     ],
   },
+  og: {
+    alt: "Daniels Haitovs, senior freelance full-stack developer voor betalingen en e-commerce",
+    place: "Riga, Letland · EU",
+    lines: ["Checkouts die", "blijven werken"],
+  },
   nav: { home: "home", work: "Werk", services: "Diensten", faq: "FAQ", blog: "Blog", hire: "Inhuren", linkedin: "LinkedIn-profiel", language: "Taal" },
   hero: {
     eyebrow: "Freelance · Riga, Letland · in heel de EU",
@@ -33,7 +38,7 @@ export const nl: Copy = {
     { icon: "bolt", lines: ["High-load", "Node.js"] },
   ],
   intro:
-    "Zeven jaar webshops, betaalstromen en platforms, in Nederland, Letland en het Verenigd Koninkrijk. Headless commerce, Stripe, ERP- en marktplaatssynchronisatie, NestJS-services onder belasting.",
+    "Zeven jaar webshops, betaalstromen en platforms, in Nederland, Letland en het Verenigd Koninkrijk. Headless commerce, betaalkoppelingen, ERP- en marktplaatssynchronisatie, NestJS-services onder belasting.",
   outro: "Als er echt geld doorheen gaat, moet het werken. Ik zorg dat het werkt.",
   bigWord: "Het moet werken",
   bigWordScale: 0.85,
@@ -68,7 +73,7 @@ export const nl: Copy = {
     {
       meta: "Nederlandse fabrikant · 7 landen · 2022–2025",
       title: "Van Magento naar headless BigCommerce",
-      body: "Voor een fabrikant die verkoopt in Nederland, Duitsland, Frankrijk, Spanje, Italië, Polen en het Verenigd Koninkrijk 7 Magento-webshops en 7 Amazon-kanalen onderhouden, en tegelijk met het team de overstap van Magento naar headless BigCommerce gemaakt. NestJS-services en koppelingen gebouwd en onderhouden voor bestellingen, klanten, kortingen, marketing, Amazon-kanalen, Stripe, DHL en B2B-partners.",
+      body: "Voor een fabrikant die verkoopt in Nederland, Duitsland, Frankrijk, Spanje, Italië, Polen en het Verenigd Koninkrijk 7 Magento-webshops en 7 Amazon-kanalen onderhouden, en tegelijk met het team de overstap van Magento naar headless BigCommerce gemaakt. NestJS-services en koppelingen gebouwd en onderhouden voor bestellingen, klanten, kortingen, marketing, Amazon-kanalen, DHL en B2B-partners.",
       result: "Duizenden bestellingen per dag van 7 webshops en 7 Amazon-kanalen naar productie, zonder handmatige stappen",
     },
     {
@@ -151,9 +156,9 @@ export const nl: Copy = {
   },
   services: [
     {
-      title: "Lokale betaalmethodes",
-      body: "Je webshop verzendt naar het buitenland, maar accepteert alleen kaarten. Ik voeg toe wat shoppers in elk land verwachten.",
-      points: ["iDEAL, Bancontact, BLIK, P24, Klarna", "Ingericht via Stripe", "Van begin tot eind getest, terugbetalingen inbegrepen"],
+      title: "Betaalkoppelingen",
+      body: "Elke betaalprovider, gateway of betaalmethode die je webshop nodig heeft, toegevoegd of opnieuw gebouwd en van begin tot eind getest.",
+      points: ["Elke gateway, provider of methode", "Van begin tot eind getest, terugbetalingen inbegrepen", "Magento 2, BigCommerce, headless, maatwerk"],
       hot: true,
     },
     {
@@ -186,7 +191,7 @@ export const nl: Copy = {
   faq: [
     ["Kun je deze week beginnen?", `Ja. ${availability} Stuur het probleem en een link, en ik antwoord binnen een dag met een vaste prijs of een tijdsinschatting.`],
     ["Wat houdt de gratis check in?", "Ik bekijk de webshop of codebase op het probleem dat je beschrijft en vertel je wat er mis is en wat de oplossing inhoudt. Jij beslist of we verdergaan; de check kost niets."],
-    ["Met welke platforms werk je?", "Mijn productie-ervaring ligt bij Magento 2, BigCommerce en headless webshops op Next.js, met NestJS-services, Stripe en verzend- en ERP-koppelingen. Gebruik je iets anders, vertel me wat het is en ik zeg eerlijk of ik de juiste ben."],
+    ["Met welke platforms werk je?", "Mijn productie-ervaring ligt bij Magento 2, BigCommerce en headless webshops op Next.js, met NestJS-services en betaal-, verzend- en ERP-koppelingen. Gebruik je iets anders, vertel me wat het is en ik zeg eerlijk of ik de juiste ben."],
     ["Kun je ons team versterken als extra capaciteit?", "Ja. Ik werk in jullie repo, tools en reviewproces, en begin graag met een kleine betaalde testopdracht zodat je het werk eerst kunt beoordelen."],
     ["Hoe werken facturatie en tijdzones?", "Ik factureer in EUR via mijn eigen geregistreerde bedrijf in Letland. Ik zit in Riga (EET), een uur voor op Midden-Europa, dus werktijden overlappen bijna volledig met teams in Nederland, Duitsland en de Noordse landen."],
   ],

@@ -16,6 +16,11 @@ export const de: Copy = {
       "Freelancer Entwickler Lettland", "Freelance Entwickler Riga", "BigCommerce Entwickler", "Checkout Fehler beheben",
     ],
   },
+  og: {
+    alt: "Daniels Haitovs, Senior Freelance Full-Stack-Entwickler für Zahlungen und E-Commerce",
+    place: "Riga, Lettland · EU",
+    lines: ["Checkouts, die", "funktionieren"],
+  },
   nav: { home: "Startseite", work: "Projekte", services: "Leistungen", faq: "FAQ", blog: "Blog", hire: "Anfragen", linkedin: "LinkedIn-Profil", language: "Sprache" },
   hero: {
     eyebrow: "Freelance · Riga, Lettland · EU-weit",
@@ -33,7 +38,7 @@ export const de: Copy = {
     { icon: "bolt", lines: ["High-Load", "Node.js"] },
   ],
   intro:
-    "Sieben Jahre Shops, Zahlungsabläufe und Plattformen, in den Niederlanden, Lettland und Großbritannien. Headless Commerce, Stripe, ERP- und Marktplatz-Synchronisierung, NestJS-Services unter Last.",
+    "Sieben Jahre Shops, Zahlungsabläufe und Plattformen, in den Niederlanden, Lettland und Großbritannien. Headless Commerce, Zahlungsintegrationen, ERP- und Marktplatz-Synchronisierung, NestJS-Services unter Last.",
   outro: "Wenn echtes Geld durchläuft, muss es funktionieren. Ich sorge dafür, dass es das tut.",
   bigWord: "Es muss laufen",
   bigWordScale: 0.94,
@@ -68,7 +73,7 @@ export const de: Copy = {
     {
       meta: "Niederländischer Hersteller · 7 Länder · 2022–2025",
       title: "Von Magento zu Headless BigCommerce",
-      body: "Für einen Hersteller, der in den Niederlanden, Deutschland, Frankreich, Spanien, Italien, Polen und Großbritannien verkauft, 7 Magento-Shops und 7 Amazon-Kanäle betreut und parallel dazu mit dem Team die Migration von Magento zu Headless BigCommerce umgesetzt. NestJS-Services und Integrationen für Bestellungen, Kunden, Rabatte, Marketing, Amazon-Kanäle, Stripe, DHL und B2B-Partner gebaut und gepflegt.",
+      body: "Für einen Hersteller, der in den Niederlanden, Deutschland, Frankreich, Spanien, Italien, Polen und Großbritannien verkauft, 7 Magento-Shops und 7 Amazon-Kanäle betreut und parallel dazu mit dem Team die Migration von Magento zu Headless BigCommerce umgesetzt. NestJS-Services und Integrationen für Bestellungen, Kunden, Rabatte, Marketing, Amazon-Kanäle, DHL und B2B-Partner gebaut und gepflegt.",
       result: "Tausende Bestellungen am Tag aus 7 Shops und 7 Amazon-Kanälen in die Produktion, ohne manuelle Schritte",
     },
     {
@@ -151,9 +156,9 @@ export const de: Copy = {
   },
   services: [
     {
-      title: "Lokale Zahlungsmethoden",
-      body: "Ihr Shop liefert ins Ausland, nimmt aber nur Karten an. Ich ergänze, was Kunden in jedem Land erwarten.",
-      points: ["iDEAL, Bancontact, BLIK, P24, Klarna", "Eingerichtet über Stripe", "Komplett getestet, inklusive Erstattungen"],
+      title: "Zahlungsintegrationen",
+      body: "Jeder Zahlungsanbieter, jedes Gateway und jede Zahlungsart, die Ihr Shop braucht, eingebunden oder neu gebaut und komplett getestet.",
+      points: ["Jedes Gateway, jeder Anbieter, jede Zahlungsart", "Komplett getestet, inklusive Erstattungen", "Magento 2, BigCommerce, Headless, individuell"],
       hot: true,
     },
     {
@@ -186,7 +191,7 @@ export const de: Copy = {
   faq: [
     ["Können Sie diese Woche anfangen?", `Ja. ${availability} Schicken Sie mir das Problem und einen Link, und ich antworte innerhalb eines Tages mit einem Festpreis oder einer Zeitschätzung.`],
     ["Was umfasst die kostenlose Prüfung?", "Ich schaue mir den Shop oder die Codebasis auf das beschriebene Problem an und sage Ihnen, woran es liegt und was die Behebung umfasst. Sie entscheiden, ob es weitergeht; die Prüfung kostet nichts."],
-    ["Mit welchen Plattformen arbeiten Sie?", "Mein Produktionshintergrund sind Magento 2, BigCommerce und Headless-Shops auf Next.js, mit NestJS-Services, Stripe sowie Versand- und ERP-Integrationen. Wenn Ihre Plattform eine andere ist, sagen Sie mir welche, und ich sage Ihnen ehrlich, ob ich der Richtige dafür bin."],
+    ["Mit welchen Plattformen arbeiten Sie?", "Mein Produktionshintergrund sind Magento 2, BigCommerce und Headless-Shops auf Next.js, mit NestJS-Services sowie Zahlungs-, Versand- und ERP-Integrationen. Wenn Ihre Plattform eine andere ist, sagen Sie mir welche, und ich sage Ihnen ehrlich, ob ich der Richtige dafür bin."],
     ["Können Sie unser Team als Verstärkung ergänzen?", "Ja. Ich arbeite in Ihrem Repo, mit Ihren Tools und in Ihrem Review-Prozess und starte gern mit einer kleinen bezahlten Testaufgabe, damit Sie die Arbeit zuerst beurteilen können."],
     ["Wie funktionieren Rechnung und Zeitzonen?", "Ich stelle Rechnungen in EUR über meine eigene eingetragene Firma in Lettland. Ich bin in Riga (EET), eine Stunde vor Mitteleuropa, sodass sich die Arbeitszeiten mit Teams in den Niederlanden, Deutschland und den nordischen Ländern fast vollständig überschneiden."],
   ],

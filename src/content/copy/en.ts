@@ -16,6 +16,11 @@ export const en: Copy = {
       "freelance developer Latvia", "freelance developer Riga", "BigCommerce developer", "checkout fix",
     ],
   },
+  og: {
+    alt: "Daniels Haitovs, senior freelance full-stack developer for payments and e-commerce",
+    place: "Riga, Latvia · EU",
+    lines: ["Checkouts that", "keep working"],
+  },
   nav: { home: "home", work: "Work", services: "Services", faq: "FAQ", blog: "Blog", hire: "Hire me", linkedin: "LinkedIn profile", language: "Language" },
   hero: {
     eyebrow: "Freelance · Riga, Latvia · EU-wide",
@@ -33,7 +38,7 @@ export const en: Copy = {
     { icon: "bolt", lines: ["High-load", "Node.js"] },
   ],
   intro:
-    "Seven years of stores, payment flows and platforms, in the Netherlands, Latvia and the UK. Headless commerce, Stripe, ERP and marketplace syncs, NestJS services under load.",
+    "Seven years of stores, payment flows and platforms, in the Netherlands, Latvia and the UK. Headless commerce, payment integrations, ERP and marketplace syncs, NestJS services under load.",
   outro: "When real money runs through it, it has to work. I make sure it does.",
   bigWord: "It has to work",
   stage: {
@@ -67,7 +72,7 @@ export const en: Copy = {
     {
       meta: "Dutch manufacturer · 7 countries · 2022–2025",
       title: "Magento to headless BigCommerce",
-      body: "Maintained 7 Magento stores and 7 Amazon channels for a manufacturer selling in the Netherlands, Germany, France, Spain, Italy, Poland and the UK, and at the same time, with the team, migrated it from Magento to headless BigCommerce. Built and maintained NestJS services and integrations for orders, customers, discounts, marketing, Amazon channels, Stripe, DHL and B2B partners.",
+      body: "Maintained 7 Magento stores and 7 Amazon channels for a manufacturer selling in the Netherlands, Germany, France, Spain, Italy, Poland and the UK, and at the same time, with the team, migrated it from Magento to headless BigCommerce. Built and maintained NestJS services and integrations for orders, customers, discounts, marketing, Amazon channels, DHL and B2B partners.",
       result: "Thousands of orders a day from 7 stores and 7 Amazon channels to production, with no manual steps",
     },
     {
@@ -150,9 +155,9 @@ export const en: Copy = {
   },
   services: [
     {
-      title: "Local payment methods",
-      body: "Your store ships abroad but only takes cards. I add what shoppers in each country expect.",
-      points: ["iDEAL, Bancontact, BLIK, P24, Klarna", "Set up through Stripe", "Tested end to end, refunds included"],
+      title: "Payment integrations",
+      body: "Any payment provider, gateway or method your store needs, added or rebuilt and tested end to end.",
+      points: ["Any gateway, provider or method", "Tested end to end, refunds included", "Magento 2, BigCommerce, headless, custom"],
       hot: true,
     },
     {
@@ -184,7 +189,7 @@ export const en: Copy = {
   faq: [
     ["Can you start this week?", `Yes. ${availability} Send the problem and a link, and I'll reply within a day with a fixed price or a time estimate.`],
     ["What does the free look include?", "I check the store or codebase for the issue you describe and tell you what is wrong and what fixing it involves. You decide whether to go ahead; there's no charge for the look."],
-    ["Which platforms do you work with?", "My production background is Magento 2, BigCommerce and headless stores on Next.js, with NestJS services, Stripe and shipping and ERP integrations. If yours is something else, tell me what it is and I'll say honestly whether I'm the right fit."],
+    ["Which platforms do you work with?", "My production background is Magento 2, BigCommerce and headless stores on Next.js, with NestJS services and payment, shipping and ERP integrations. If yours is something else, tell me what it is and I'll say honestly whether I'm the right fit."],
     ["Can you join our team as overflow?", "Yes. I work inside your repo, tools and review process, and I'm happy to start with a small paid test task so you can judge the work first."],
     ["How do invoicing and time zones work?", "I invoice in EUR through my own registered company in Latvia. I'm in Riga (EET), one hour ahead of Central Europe, so working hours overlap almost completely with teams in the Netherlands, Germany and the Nordics."],
   ],

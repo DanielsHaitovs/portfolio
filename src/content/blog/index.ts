@@ -8,11 +8,11 @@ import { locales, type Locale } from "@/i18n";
 // Each file starts with a front matter block:
 //
 // ---
-// title: Adding iDEAL and BLIK to a store through Stripe
+// title: From 20 seconds to 0.4: fixing a slow query
 // description: One or two sentences for search results and social cards (~155 characters).
 // date: 2026-12-20
 // updated: 2026-12-28        (optional)
-// tags: Stripe, iDEAL, BLIK  (optional)
+// tags: PostgreSQL, Performance  (optional)
 // period: 2019–2021         (optional: the years the post is about; shown instead of the date)
 // draft: true                (optional: hides the post everywhere)
 // ---

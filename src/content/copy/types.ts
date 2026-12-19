@@ -13,6 +13,8 @@ export type Copy = {
   name: string; // how the name is written in this language
   role: string;
   seo: { title: string; description: string; keywords: string[] };
+  // Social share image (opengraph-image): alt text, place line and the two headline lines
+  og: { alt: string; place: string; lines: [string, string] };
   nav: { home: string; work: string; services: string; faq: string; blog: string; hire: string; linkedin: string; language: string };
   hero: {
     eyebrow: string;
