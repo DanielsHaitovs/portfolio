@@ -30,6 +30,7 @@ export type Copy = {
   outro: string;
   bigWord: string;
   bigWordScale?: number; // shrinks the big headline when the translation is wider than the English one
+  bigWordScaleMobile?: number; // same, for phones, where the headline wraps to two lines (defaults to bigWordScale)
   // Labels on the store checkout illustration (phone in the hero stage)
   stage: {
     label: string;

@@ -49,12 +49,26 @@ function Bars({ h }: { h: number[] }) {
   return <div className="bars">{h.map((v, i) => <span key={i} style={{ height: `${v}%` }} />)}</div>;
 }
 
+// Scroll progress q runs from 1 (stage just entering at the bottom) through 0 (stage centred) to -1 (leaving
+// at the top). Between DRIFT_START and DRIFT_END the headline drifts from the top of the stage down to its
+// middle. It is drawn twice, behind and in front of the phone and tiles: the front copy is fully visible at
+// the top, where little covers it, and fades out early in the drift (FADE_FROM to FADE_TO of the way), while
+// it still overlaps only the dark tiles and the phone's top, so the words sink behind before the stage
+// reaches the middle of the screen and never show through the orange tile.
+const DRIFT_START = 0.75;
+const DRIFT_END = 0.15;
+const FADE_FROM = 0.25;
+const FADE_TO = 0.55;
+const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
+
 // Phone, headline and tiles move with scroll position; tiles also bob gently.
-export function Stage({ bigWord, scale = 1, labels }: { bigWord: string; scale?: number; labels: Labels }) {
+export function Stage({ bigWord, scale = 1, scaleMobile = scale, labels }: { bigWord: string; scale?: number; scaleMobile?: number; labels: Labels }) {
   const bodies = tileBodies(labels);
+  const fit = { "--fit": scale, "--fit-m": scaleMobile } as CSSProperties;
   const stage = useRef<HTMLDivElement>(null);
   const phone = useRef<HTMLDivElement>(null);
   const big = useRef<HTMLDivElement>(null);
+  const front = useRef<HTMLDivElement>(null);
   const tileRefs = useRef<(HTMLDivElement | null)[]>([]);
 
   useEffect(() => {
@@ -67,11 +81,21 @@ export function Stage({ bigWord, scale = 1, labels }: { bigWord: string; scale?:
     const move = () => {
       ticking = false;
       const st = stage.current;
-      if (!st || !phone.current || !big.current) return;
+      if (!st || !phone.current || !big.current || !front.current) return;
       const r = st.getBoundingClientRect();
-      const p = k * Math.max(-1, Math.min(1, (r.top + r.height / 2 - innerHeight / 2) / innerHeight));
+      const q = Math.max(-1, Math.min(1, (r.top + r.height / 2 - innerHeight / 2) / innerHeight));
+      const p = k * q;
       phone.current.style.transform = `rotate(${14 + p * -22}deg) translateY(${p * 40}px)`;
-      big.current.style.transform = `translateY(-50%) translateX(${p * 6}%)`;
+      // How far the headline has drifted down (0 = top of the stage, 1 = middle), smoothed at both ends.
+      const d0 = clamp01((DRIFT_START - q) / (DRIFT_START - DRIFT_END));
+      const d = d0 * d0 * (3 - 2 * d0);
+      const lift = (st.offsetHeight - big.current.offsetHeight) / 2 - 12;
+      const word = `translateY(calc(-50% - ${(1 - d) * lift * k}px)) translateX(${p * 6}%)`;
+      big.current.style.transform = word;
+      front.current.style.transform = word;
+      // The hand-over is a fade tied to the real scroll position, so with reduced motion it happens at the same
+      // spot; only the drift distance is halved there.
+      front.current.style.opacity = String(clamp01((FADE_TO - d0) / (FADE_TO - FADE_FROM)));
       tileRefs.current.forEach((t, i) => {
         if (!t) return;
         const s = tiles[i].s;
@@ -100,7 +124,7 @@ export function Stage({ bigWord, scale = 1, labels }: { bigWord: string; scale?:
 
   return (
     <div className="stage" ref={stage}>
-      <div className="big" ref={big} style={{ "--fit": scale } as CSSProperties}>{bigWord}</div>
+      <div className="big" ref={big} style={fit}>{bigWord}</div>
       <div className="phone" ref={phone} role="img" aria-label={labels.label}>
         <div className="scr">
           <div className="tt"><span>{labels.checkout}</span><span>{labels.items}</span></div>
@@ -135,6 +159,7 @@ export function Stage({ bigWord, scale = 1, labels }: { bigWord: string; scale?:
           <div className="in">{bodies[i]}</div>
         </div>
       ))}
+      <div className="big front" ref={front} aria-hidden="true" style={fit}>{bigWord}</div>
     </div>
   );
 }

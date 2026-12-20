@@ -13,7 +13,7 @@ export async function Intro() {
     <section className="cream pad">
       <p className="stars" aria-hidden="true">******</p>
       <p className="intro">{t.intro}</p>
-      <Stage bigWord={t.bigWord} scale={t.bigWordScale} labels={t.stage} />
+      <Stage bigWord={t.bigWord} scale={t.bigWordScale} scaleMobile={t.bigWordScaleMobile} labels={t.stage} />
       <p className="outro">{t.outro}</p>
       <p className="stars" aria-hidden="true" style={{ paddingTop: 20 }}>******</p>
     </section>
