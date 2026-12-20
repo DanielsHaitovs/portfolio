@@ -39,14 +39,16 @@ nav{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;align-items:center;j
 .cream{background:var(--cr);color:var(--ink);border-radius:22px 22px 0 0;position:relative;z-index:3;margin-top:-22px}
 .stars{font-family:var(--m);text-align:center;letter-spacing:.3em;padding-top:96px;color:#333}
 .intro{font-family:var(--m);text-transform:uppercase;font-size:clamp(16px,1.55vw,21px);line-height:1.75;text-align:center;max-width:46ch;margin:44px auto 0}
-.stage{position:relative;height:clamp(560px,64vw,860px);margin-top:20px;overflow:hidden}
+.stage{position:relative;height:clamp(560px,64vw,860px);overflow:hidden}
 .big{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;font-family:var(--font-anton),Impact,sans-serif;color:var(--or);font-size:calc(min(15vw,300px) * var(--fit,1));line-height:.85;white-space:nowrap;text-transform:uppercase;z-index:1}
 /* Phones: two lines, so the whole phrase fits and stays big. 15vw keeps one line inside the stage on wider screens. */
 @media(max-width:700px){.big{white-space:normal;text-wrap:balance;font-size:calc(25vw * var(--fit-m,1));line-height:.95;padding:0 4vw}}
 /* Latvian: the long marks over Ā need room between the two lines. */
 @media(max-width:700px){.big:lang(lv){line-height:1.15}}
-/* Front copy of the headline, over the phone and tiles; Stage.tsx fades it out on scroll. */
-.big.front{z-index:4;pointer-events:none;will-change:opacity,transform}
+/* The headline sits outside .stage (whose content-visibility clips its painting) so it can start up at the
+   intro text. z-index -1 puts it under the intro text and the stage, above the cream background. */
+.stage-box{position:relative;margin-top:20px}
+.stage-box>.big{z-index:-1;pointer-events:none;will-change:transform}
 .phone{position:absolute;left:50%;top:50%;width:clamp(190px,20vw,300px);aspect-ratio:9/19;margin:calc(clamp(190px,20vw,300px)*-1.05) 0 0 calc(clamp(190px,20vw,300px)/-2);z-index:2;border-radius:42px;background:linear-gradient(150deg,#262626,#050505 60%);box-shadow:0 40px 80px -20px rgba(0,0,0,.55),inset 0 0 0 2px #333;padding:12px;transform:rotate(14deg);will-change:transform}
 .scr{height:100%;border-radius:32px;background:#0b0b0b;padding:34px 16px 16px;display:flex;flex-direction:column;gap:10px;color:#fff;font-family:var(--m);font-size:11px;overflow:hidden}
 .scr .tt{display:flex;justify-content:space-between;color:#aaa}
