@@ -50,57 +50,110 @@ function Bars({ h }: { h: number[] }) {
 }
 
 // Scroll progress q runs from 1 (stage just entering at the bottom) through 0 (stage centred) to -1 (leaving
-// at the top). Between DRIFT_START and DRIFT_END the headline drifts from the top of the stage down to its
-// middle. It is drawn twice, behind and in front of the phone and tiles: the front copy is fully visible at
-// the top, where little covers it, and fades out early in the drift (FADE_FROM to FADE_TO of the way), while
-// it still overlaps only the dark tiles and the phone's top, so the words sink behind before the stage
-// reaches the middle of the screen and never show through the orange tile.
-const DRIFT_START = 0.75;
-const DRIFT_END = 0.15;
-const FADE_FROM = 0.25;
-const FADE_TO = 0.55;
+// at the top). Between DRIFT_START and DRIFT_END the headline drifts from up at the intro text (the element
+// just before the stage) down to the middle of the stage. It sits behind everything: over the intro it is
+// clear of the phone and tiles, so it reads big and loud, and as it comes down the phone and tiles slide over it.
+const DRIFT_START = 0.9;
+const DRIFT_END = 0.1;
 const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
 
+// The browser's view timeline, where it exists (Chrome, Edge, Safari 26+). Not in every TypeScript DOM lib yet.
+type ViewTimelineCtor = new (options: { subject: Element; axis?: "block" | "inline" }) => AnimationTimeline;
+
 // Phone, headline and tiles move with scroll position; tiles also bob gently.
+// Where the browser has a view timeline, the motion is handed to it as keyframes: it then runs in step with the
+// scroll on the compositor, so it doesn't trail the finger on phones. Elsewhere a scroll listener sets the same
+// transforms every frame.
 export function Stage({ bigWord, scale = 1, scaleMobile = scale, labels }: { bigWord: string; scale?: number; scaleMobile?: number; labels: Labels }) {
   const bodies = tileBodies(labels);
   const fit = { "--fit": scale, "--fit-m": scaleMobile } as CSSProperties;
+  const box = useRef<HTMLDivElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const phone = useRef<HTMLDivElement>(null);
   const big = useRef<HTMLDivElement>(null);
-  const front = useRef<HTMLDivElement>(null);
   const tileRefs = useRef<(HTMLDivElement | null)[]>([]);
 
   useEffect(() => {
-    const el = stage.current;
-    if (!el) return;
+    const bx = box.current, st = stage.current, ph = phone.current, bg = big.current;
+    if (!bx || !st || !ph || !bg) return;
     // With "reduce motion" on (e.g. Windows animation effects off) things still move, just half as far,
     // like the hero tiles.
     const k = matchMedia("(prefers-reduced-motion: reduce)").matches ? 0.5 : 1;
+
+    // How far up the headline starts: from the middle of the stage to the top of the element before it (the intro).
+    const measureLift = () => {
+      const before = bx.previousElementSibling;
+      const startTop = before ? before.getBoundingClientRect().top - st.getBoundingClientRect().top : 0;
+      return st.offsetHeight / 2 - bg.offsetHeight / 2 - startTop;
+    };
+
+    // Every transform for one scroll position q.
+    const frame = (q: number, lift: number) => {
+      const p = k * q;
+      // How far the headline has come down (0 = up at the intro, 1 = middle of the stage), smoothed at both ends.
+      const d0 = clamp01((DRIFT_START - q) / (DRIFT_START - DRIFT_END));
+      const d = d0 * d0 * (3 - 2 * d0);
+      return {
+        phone: `rotate(${14 + p * -22}deg) translateY(${p * 40}px)`,
+        big: `translateY(calc(-50% - ${(1 - d) * lift * k}px)) translateX(${p * 6}%)`,
+        tiles: tiles.map(({ s }) => `translateY(${p * s * 260}px) rotate(${p * s * 10}deg)`),
+      };
+    };
+
+    const VT = (window as unknown as { ViewTimeline?: ViewTimelineCtor }).ViewTimeline;
+    if (VT) {
+      let anims: Animation[] = [];
+      let size = "";
+      let queued = 0;
+      // The view timeline runs from 0 (stage top at the bottom of the screen) to 1 (stage bottom at the top of the
+      // screen below the scroll padding that keeps anchors clear of the nav). Sample q along it into keyframes.
+      // Rebuilt when sizes change.
+      const build = () => {
+        queued = 0;
+        const vh = document.documentElement.clientHeight;
+        const pad = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+        const H = st.offsetHeight;
+        const lift = measureLift();
+        const key = `${innerWidth}:${vh}:${pad}:${H}:${Math.round(lift)}`;
+        if (key === size) return;
+        size = key;
+        anims.forEach((a) => a.cancel());
+        const N = 60;
+        const big: Keyframe[] = [], phoneK: Keyframe[] = [], tileK: Keyframe[][] = tiles.map(() => []);
+        for (let i = 0; i <= N; i++) {
+          const offset = i / N;
+          const f = frame(Math.max(-1, Math.min(1, (vh / 2 + H / 2 - offset * (vh - pad + H)) / vh)), lift);
+          big.push({ offset, transform: f.big });
+          phoneK.push({ offset, transform: f.phone });
+          f.tiles.forEach((t, j) => tileK[j].push({ offset, transform: t }));
+        }
+        const timeline = new VT({ subject: st });
+        const opts: KeyframeAnimationOptions = { timeline, fill: "both", duration: "auto" };
+        anims = [bg.animate(big, opts), ph.animate(phoneK, opts)];
+        tileRefs.current.forEach((t, j) => { if (t) anims.push(t.animate(tileK[j], opts)); });
+      };
+      const later = () => { if (!queued) queued = requestAnimationFrame(build); };
+      // Sizes change on resize, when fonts load (headline and intro height) and when the phone's address bar
+      // shows or hides; the key above skips rebuilds that change nothing.
+      const ro = new ResizeObserver(later);
+      [bx, bg, bx.previousElementSibling].forEach((e) => e && ro.observe(e));
+      addEventListener("resize", later);
+      return () => {
+        ro.disconnect();
+        removeEventListener("resize", later);
+        cancelAnimationFrame(queued);
+        anims.forEach((a) => a.cancel());
+      };
+    }
+
     let ticking = false;
     const move = () => {
       ticking = false;
-      const st = stage.current;
-      if (!st || !phone.current || !big.current || !front.current) return;
       const r = st.getBoundingClientRect();
-      const q = Math.max(-1, Math.min(1, (r.top + r.height / 2 - innerHeight / 2) / innerHeight));
-      const p = k * q;
-      phone.current.style.transform = `rotate(${14 + p * -22}deg) translateY(${p * 40}px)`;
-      // How far the headline has drifted down (0 = top of the stage, 1 = middle), smoothed at both ends.
-      const d0 = clamp01((DRIFT_START - q) / (DRIFT_START - DRIFT_END));
-      const d = d0 * d0 * (3 - 2 * d0);
-      const lift = (st.offsetHeight - big.current.offsetHeight) / 2 - 12;
-      const word = `translateY(calc(-50% - ${(1 - d) * lift * k}px)) translateX(${p * 6}%)`;
-      big.current.style.transform = word;
-      front.current.style.transform = word;
-      // The hand-over is a fade tied to the real scroll position, so with reduced motion it happens at the same
-      // spot; only the drift distance is halved there.
-      front.current.style.opacity = String(clamp01((FADE_TO - d0) / (FADE_TO - FADE_FROM)));
-      tileRefs.current.forEach((t, i) => {
-        if (!t) return;
-        const s = tiles[i].s;
-        t.style.transform = `translateY(${p * s * 260}px) rotate(${p * s * 10}deg)`;
-      });
+      const f = frame(Math.max(-1, Math.min(1, (r.top + r.height / 2 - innerHeight / 2) / innerHeight)), measureLift());
+      ph.style.transform = f.phone;
+      bg.style.transform = f.big;
+      tileRefs.current.forEach((t, i) => { if (t) t.style.transform = f.tiles[i]; });
     };
     const onScroll = () => {
       if (!ticking) {
@@ -115,7 +168,7 @@ export function Stage({ bigWord, scale = 1, scaleMobile = scale, labels }: { big
         addEventListener("scroll", onScroll, { passive: true });
       } else removeEventListener("scroll", onScroll);
     }, { rootMargin: "50% 0px" });
-    io.observe(el);
+    io.observe(st);
     return () => {
       io.disconnect();
       removeEventListener("scroll", onScroll);
@@ -123,43 +176,44 @@ export function Stage({ bigWord, scale = 1, scaleMobile = scale, labels }: { big
   }, []);
 
   return (
-    <div className="stage" ref={stage}>
+    <div className="stage-box" ref={box}>
       <div className="big" ref={big} style={fit}>{bigWord}</div>
-      <div className="phone" ref={phone} role="img" aria-label={labels.label}>
-        <div className="scr">
-          <div className="tt"><span>{labels.checkout}</span><span>{labels.items}</span></div>
-          <div className="ci">
-            <div className="th"><Shirt /></div>
-            <div><b>{labels.item1}</b><small>M · 1×</small></div>
-            <span>€59.90</span>
+      <div className="stage" ref={stage}>
+        <div className="phone" ref={phone} role="img" aria-label={labels.label}>
+          <div className="scr">
+            <div className="tt"><span>{labels.checkout}</span><span>{labels.items}</span></div>
+            <div className="ci">
+              <div className="th"><Shirt /></div>
+              <div><b>{labels.item1}</b><small>M · 1×</small></div>
+              <span>€59.90</span>
+            </div>
+            <div className="ci">
+              <div className="th"><Tote /></div>
+              <div><b>{labels.item2}</b><small>1×</small></div>
+              <span>€25.00</span>
+            </div>
+            <div className="sum"><span>{labels.total}</span><div className="amt">€84.90</div></div>
+            <div className="pms">
+              <div className="pm on"><span>Apple Pay</span><PayLogos names={["applePay"]} /><i></i></div>
+              <div className="pm"><span>Google Pay</span><PayLogos names={["googlePay"]} /><i></i></div>
+              <div className="pm"><span>PayPal</span><PayLogos names={["payPal"]} /><i></i></div>
+              <div className="pm"><span>{labels.card}</span><PayLogos names={["visa", "mastercard"]} /><i></i></div>
+            </div>
+            <div className="ok">● {labels.synced}</div>
+            <div className="pay">{labels.pay} €84.90</div>
           </div>
-          <div className="ci">
-            <div className="th"><Tote /></div>
-            <div><b>{labels.item2}</b><small>1×</small></div>
-            <span>€25.00</span>
-          </div>
-          <div className="sum"><span>{labels.total}</span><div className="amt">€84.90</div></div>
-          <div className="pms">
-            <div className="pm on"><span>Apple Pay</span><PayLogos names={["applePay"]} /><i></i></div>
-            <div className="pm"><span>Google Pay</span><PayLogos names={["googlePay"]} /><i></i></div>
-            <div className="pm"><span>PayPal</span><PayLogos names={["payPal"]} /><i></i></div>
-            <div className="pm"><span>{labels.card}</span><PayLogos names={["visa", "mastercard"]} /><i></i></div>
-          </div>
-          <div className="ok">● {labels.synced}</div>
-          <div className="pay">{labels.pay} €84.90</div>
         </div>
+        {tiles.map((t, i) => (
+          <div
+            key={i}
+            ref={(el) => { tileRefs.current[i] = el; }}
+            className={`tile ${t.cls}`}
+            style={{ left: `${t.x}%`, top: `${t.y}%`, animationDelay: `${t.delay}s` }}
+          >
+            <div className="in">{bodies[i]}</div>
+          </div>
+        ))}
       </div>
-      {tiles.map((t, i) => (
-        <div
-          key={i}
-          ref={(el) => { tileRefs.current[i] = el; }}
-          className={`tile ${t.cls}`}
-          style={{ left: `${t.x}%`, top: `${t.y}%`, animationDelay: `${t.delay}s` }}
-        >
-          <div className="in">{bodies[i]}</div>
-        </div>
-      ))}
-      <div className="big front" ref={front} aria-hidden="true" style={fit}>{bigWord}</div>
     </div>
   );
 }
