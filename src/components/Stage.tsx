@@ -64,6 +64,8 @@ type ViewTimelineCtor = new (options: { subject: Element; axis?: "block" | "inli
 // Where the browser has a view timeline, the motion is handed to it as keyframes: it then runs in step with the
 // scroll on the compositor, so it doesn't trail the finger on phones. Elsewhere a scroll listener sets the same
 // transforms every frame.
+// The scroll motion is deliberately the same with "reduce motion" on (e.g. Windows animation effects off): it only
+// moves while the visitor scrolls, and a halved version left the headline's drift barely visible to them.
 export function Stage({ bigWord, scale = 1, scaleMobile = scale, labels }: { bigWord: string; scale?: number; scaleMobile?: number; labels: Labels }) {
   const bodies = tileBodies(labels);
   const fit = { "--fit": scale, "--fit-m": scaleMobile } as CSSProperties;
@@ -76,9 +78,6 @@ export function Stage({ bigWord, scale = 1, scaleMobile = scale, labels }: { big
   useEffect(() => {
     const bx = box.current, st = stage.current, ph = phone.current, bg = big.current;
     if (!bx || !st || !ph || !bg) return;
-    // With "reduce motion" on (e.g. Windows animation effects off) things still move, just half as far,
-    // like the hero tiles.
-    const k = matchMedia("(prefers-reduced-motion: reduce)").matches ? 0.5 : 1;
 
     // How far up the headline starts: from the middle of the stage to the top of the element before it (the intro).
     const measureLift = () => {
@@ -87,15 +86,14 @@ export function Stage({ bigWord, scale = 1, scaleMobile = scale, labels }: { big
       return st.offsetHeight / 2 - bg.offsetHeight / 2 - startTop;
     };
 
-    // Every transform for one scroll position q.
-    const frame = (q: number, lift: number) => {
-      const p = k * q;
+    // Every transform for one scroll position p.
+    const frame = (p: number, lift: number) => {
       // How far the headline has come down (0 = up at the intro, 1 = middle of the stage), smoothed at both ends.
-      const d0 = clamp01((DRIFT_START - q) / (DRIFT_START - DRIFT_END));
+      const d0 = clamp01((DRIFT_START - p) / (DRIFT_START - DRIFT_END));
       const d = d0 * d0 * (3 - 2 * d0);
       return {
         phone: `rotate(${14 + p * -22}deg) translateY(${p * 40}px)`,
-        big: `translateY(calc(-50% - ${(1 - d) * lift * k}px)) translateX(${p * 6}%)`,
+        big: `translateY(calc(-50% - ${(1 - d) * lift}px)) translateX(${p * 6}%)`,
         tiles: tiles.map(({ s }) => `translateY(${p * s * 260}px) rotate(${p * s * 10}deg)`),
       };
     };
