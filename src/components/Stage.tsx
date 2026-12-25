@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef, type CSSProperties } from "react";
+import { Fragment, useEffect, useRef, type CSSProperties } from "react";
 import type { Copy } from "@/content/copy/types";
 import { PayLogos } from "./PayLogos";
 
@@ -49,13 +49,29 @@ function Bars({ h }: { h: number[] }) {
   return <div className="bars">{h.map((v, i) => <span key={i} style={{ height: `${v}%` }} />)}</div>;
 }
 
-// Scroll progress q runs from 1 (stage just entering at the bottom) through 0 (stage centred) to -1 (leaving
-// at the top). Between DRIFT_START and DRIFT_END the headline drifts from up at the intro text (the element
-// just before the stage) down to the middle of the stage. It sits behind everything: over the intro it is
-// clear of the phone and tiles, so it reads big and loud, and as it comes down the phone and tiles slide over it.
+// Scroll position p is where the stage's centre is on the screen, in screen heights from the middle: 1 is a full
+// screen below it (the stage is about to enter), 0 is centred, -1 is a full screen above.
+//
+// The headline sits behind everything. Between DRIFT_START and DRIFT_END it drifts from up at the intro text (the
+// element just before the stage), clear of the phone and tiles, down to the middle of the stage, where they cover it.
+// Its words land one at a time while it is still in the clear: each appears START_SCALE times its size in the middle of
+// the headline and shrinks into its own place.
 const DRIFT_START = 0.9;
 const DRIFT_END = 0.1;
+const START_SCALE = 3.6;
+// The next word starts when the one before it has gone this share of its way.
+const STAGGER = 0.65;
+
 const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
+// How far the headline has come down (0 = up at the intro, 1 = middle of the stage), smoothed at both ends.
+const drift = (p: number) => {
+  const t = clamp01((DRIFT_START - p) / (DRIFT_START - DRIFT_END));
+  return t * t * (3 - 2 * t);
+};
+// How far scrolling has moved a tile of strength s from its own place.
+const tileShift = (p: number, s: number) => p * s * 260;
+// Fast at first, runs slightly past 1, then settles on it: this is what makes a word land with a punch.
+const land = (t: number) => 1 + 2.2 * (t - 1) ** 3 + 1.2 * (t - 1) ** 2;
 
 // The browser's view timeline, where it exists (Chrome, Edge, Safari 26+). Not in every TypeScript DOM lib yet.
 type ViewTimelineCtor = new (options: { subject: Element; axis?: "block" | "inline" }) => AnimationTimeline;
@@ -64,6 +80,8 @@ type ViewTimelineCtor = new (options: { subject: Element; axis?: "block" | "inli
 // Where the browser has a view timeline, the motion is handed to it as keyframes: it then runs in step with the
 // scroll on the compositor, so it doesn't trail the finger on phones. Elsewhere a scroll listener sets the same
 // transforms every frame.
+// The scroll motion is deliberately the same with "reduce motion" on (e.g. Windows animation effects off): it only
+// moves while the visitor scrolls, and a halved version left the headline's drift barely visible to them.
 export function Stage({ bigWord, scale = 1, scaleMobile = scale, labels }: { bigWord: string; scale?: number; scaleMobile?: number; labels: Labels }) {
   const bodies = tileBodies(labels);
   const fit = { "--fit": scale, "--fit-m": scaleMobile } as CSSProperties;
@@ -76,28 +94,52 @@ export function Stage({ bigWord, scale = 1, scaleMobile = scale, labels }: { big
   useEffect(() => {
     const bx = box.current, st = stage.current, ph = phone.current, bg = big.current;
     if (!bx || !st || !ph || !bg) return;
-    // With "reduce motion" on (e.g. Windows animation effects off) things still move, just half as far,
-    // like the hero tiles.
-    const k = matchMedia("(prefers-reduced-motion: reduce)").matches ? 0.5 : 1;
 
-    // How far up the headline starts: from the middle of the stage to the top of the element before it (the intro).
-    const measureLift = () => {
+    // The headline is on screen before the stage is, so the motion follows the whole section.
+    const section = bx.parentElement ?? bx;
+    const words = [...bg.children] as HTMLElement[];
+
+    // Sizes that the motion depends on, in whole pixels so that they compare equal at any scroll position. They change
+    // with the screen, the language and once fonts load.
+    const topIn = (el: Element, parent: Element) => Math.round(el.getBoundingClientRect().top - parent.getBoundingClientRect().top);
+    const measure = () => {
+      const vh = document.documentElement.clientHeight;
+      const H = st.offsetHeight, h = bg.offsetHeight;
+      // Top of the element before the stage (the intro), measured from the top of the stage: the headline starts there.
       const before = bx.previousElementSibling;
-      const startTop = before ? before.getBoundingClientRect().top - st.getBoundingClientRect().top : 0;
-      return st.offsetHeight / 2 - bg.offsetHeight / 2 - startTop;
-    };
-
-    // Every transform for one scroll position q.
-    const frame = (q: number, lift: number) => {
-      const p = k * q;
-      // How far the headline has come down (0 = up at the intro, 1 = middle of the stage), smoothed at both ends.
-      const d0 = clamp01((DRIFT_START - q) / (DRIFT_START - DRIFT_END));
-      const d = d0 * d0 * (3 - 2 * d0);
+      const introTop = before ? topIn(before, st) : 0;
+      const lift = H / 2 - h / 2 - introTop;
+      // The first word starts as the headline's place comes into view at the bottom of the screen. The last one has
+      // landed when the headline reaches the highest tile, so the whole phrase is seen before anything covers it.
+      const from = 0.5 + (H / 2 - introTop - h / 4) / vh;
+      const clear = (p: number) => H / 2 + h / 2 - (1 - drift(p)) * lift < (H * tiles[0].y) / 100 + tileShift(p, tiles[0].s);
+      let to = DRIFT_START;
+      while (to > DRIFT_END && clear(to)) to -= 0.01;
+      to = Math.min(to, from - 0.2); // very tall screens
+      const step = (from - to) / (1 + STAGGER * (words.length - 1));
       return {
-        phone: `rotate(${14 + p * -22}deg) translateY(${p * 40}px)`,
-        big: `translateY(calc(-50% - ${(1 - d) * lift * k}px)) translateX(${p * 6}%)`,
-        tiles: tiles.map(({ s }) => `translateY(${p * s * 260}px) rotate(${p * s * 10}deg)`),
+        vh, H, lift,
+        words: words.map((w, i) => ({
+          from: from - i * step * STAGGER,
+          to: from - i * step * STAGGER - step,
+          // From the word's own place to the middle of the headline.
+          x: bg.offsetWidth / 2 - w.offsetLeft - w.offsetWidth / 2,
+          y: h / 2 - w.offsetTop - w.offsetHeight / 2,
+          // Long words start smaller, so they are still readable on a narrow screen.
+          grow: Math.min(START_SCALE, Math.max(1.6, (innerWidth * 1.6) / w.offsetWidth)) - 1,
+        })),
       };
+    };
+    type Sizes = ReturnType<typeof measure>;
+
+    // The styles for one scroll position.
+    const phoneAt = (p: number) => ({ transform: `rotate(${14 + p * -22}deg) translateY(${p * 40}px)` });
+    const tileAt = (p: number, s: number) => ({ transform: `translateY(${tileShift(p, s)}px) rotate(${p * s * 10}deg)` });
+    const bigAt = (p: number, { lift }: Sizes) => ({ transform: `translateY(calc(-50% - ${(1 - drift(p)) * lift}px)) translateX(${p * 6}%)` });
+    const wordAt = (p: number, { from, to, x, y, grow }: Sizes["words"][number]) => {
+      const t = clamp01((from - p) / (from - to));
+      const left = 1 - land(t);
+      return { transform: `translate(${x * left}px, ${y * left}px) scale(${1 + grow * left})`, opacity: clamp01(t * 7) };
     };
 
     const VT = (window as unknown as { ViewTimeline?: ViewTimelineCtor }).ViewTimeline;
@@ -105,38 +147,43 @@ export function Stage({ bigWord, scale = 1, scaleMobile = scale, labels }: { big
       let anims: Animation[] = [];
       let size = "";
       let queued = 0;
-      // The view timeline runs from 0 (stage top at the bottom of the screen) to 1 (stage bottom at the top of the
-      // screen below the scroll padding that keeps anchors clear of the nav). Sample q along it into keyframes.
-      // Rebuilt when sizes change.
+      // The timeline runs from 0 (section top at the bottom of the screen) to 1 (section bottom at the top of the
+      // screen, below the scroll padding that keeps anchors clear of the nav). Rebuilt when sizes change.
       const build = () => {
         queued = 0;
-        const vh = document.documentElement.clientHeight;
+        const m = measure();
         const pad = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
-        const H = st.offsetHeight;
-        const lift = measureLift();
-        const key = `${innerWidth}:${vh}:${pad}:${H}:${Math.round(lift)}`;
+        const above = topIn(st, section);
+        const length = m.vh - pad + section.offsetHeight;
+        const key = JSON.stringify([m, innerWidth, above, length]);
         if (key === size) return;
         size = key;
         anims.forEach((a) => a.cancel());
-        const N = 60;
-        const big: Keyframe[] = [], phoneK: Keyframe[] = [], tileK: Keyframe[][] = tiles.map(() => []);
-        for (let i = 0; i <= N; i++) {
-          const offset = i / N;
-          const f = frame(Math.max(-1, Math.min(1, (vh / 2 + H / 2 - offset * (vh - pad + H)) / vh)), lift);
-          big.push({ offset, transform: f.big });
-          phoneK.push({ offset, transform: f.phone });
-          f.tiles.forEach((t, j) => tileK[j].push({ offset, transform: t }));
-        }
-        const timeline = new VT({ subject: st });
+        const timeline = new VT({ subject: section });
         const opts: KeyframeAnimationOptions = { timeline, fill: "both", duration: "auto" };
-        anims = [bg.animate(big, opts), ph.animate(phoneK, opts)];
-        tileRefs.current.forEach((t, j) => { if (t) anims.push(t.animate(tileK[j], opts)); });
+        const offsetOf = (p: number) => clamp01((m.vh / 2 + m.H / 2 + above - p * m.vh) / length);
+        const positionOf = (offset: number) => (m.vh / 2 + m.H / 2 + above - offset * length) / m.vh;
+        // Hands an element its styles between two scroll positions, sampled in n steps and held before and after.
+        const play = (el: HTMLElement, from: number, to: number, n: number, at: (p: number) => Keyframe) => {
+          const a = offsetOf(from), b = offsetOf(to);
+          const keys: Keyframe[] = Array.from({ length: n + 1 }, (_, i) => {
+            const offset = a + ((b - a) * i) / n;
+            return { ...at(positionOf(offset)), offset };
+          });
+          return el.animate([{ ...keys[0], offset: 0 }, ...keys, { ...keys[n], offset: 1 }], opts);
+        };
+        anims = [
+          play(bg, 1, -1, 60, (p) => bigAt(p, m)),
+          play(ph, 1, -1, 60, phoneAt),
+          ...words.map((w, i) => play(w, m.words[i].from, m.words[i].to, 28, (p) => wordAt(p, m.words[i]))),
+        ];
+        tileRefs.current.forEach((t, i) => { if (t) anims.push(play(t, 1, -1, 60, (p) => tileAt(p, tiles[i].s))); });
       };
       const later = () => { if (!queued) queued = requestAnimationFrame(build); };
       // Sizes change on resize, when fonts load (headline and intro height) and when the phone's address bar
       // shows or hides; the key above skips rebuilds that change nothing.
       const ro = new ResizeObserver(later);
-      [bx, bg, bx.previousElementSibling].forEach((e) => e && ro.observe(e));
+      [section, bg, bx.previousElementSibling, ...words].forEach((e) => e && ro.observe(e));
       addEventListener("resize", later);
       return () => {
         ro.disconnect();
@@ -149,11 +196,14 @@ export function Stage({ bigWord, scale = 1, scaleMobile = scale, labels }: { big
     let ticking = false;
     const move = () => {
       ticking = false;
+      const m = measure();
       const r = st.getBoundingClientRect();
-      const f = frame(Math.max(-1, Math.min(1, (r.top + r.height / 2 - innerHeight / 2) / innerHeight)), measureLift());
-      ph.style.transform = f.phone;
-      bg.style.transform = f.big;
-      tileRefs.current.forEach((t, i) => { if (t) t.style.transform = f.tiles[i]; });
+      const raw = (r.top + r.height / 2 - m.vh / 2) / m.vh;
+      const p = Math.max(-1, Math.min(1, raw));
+      Object.assign(ph.style, phoneAt(p));
+      Object.assign(bg.style, bigAt(p, m));
+      words.forEach((w, i) => Object.assign(w.style, wordAt(raw, m.words[i])));
+      tileRefs.current.forEach((t, i) => { if (t) Object.assign(t.style, tileAt(p, tiles[i].s)); });
     };
     const onScroll = () => {
       if (!ticking) {
@@ -161,23 +211,27 @@ export function Stage({ bigWord, scale = 1, scaleMobile = scale, labels }: { big
         requestAnimationFrame(move);
       }
     };
-    // Only follow the scroll while the stage is on screen or about to be.
+    // Only follow the scroll while the section is on screen or about to be.
     const io = new IntersectionObserver(([e]) => {
       if (e.isIntersecting) {
         move();
         addEventListener("scroll", onScroll, { passive: true });
       } else removeEventListener("scroll", onScroll);
     }, { rootMargin: "50% 0px" });
-    io.observe(st);
+    io.observe(section);
     return () => {
       io.disconnect();
       removeEventListener("scroll", onScroll);
     };
-  }, []);
+  }, [bigWord]);
 
   return (
     <div className="stage-box" ref={box}>
-      <div className="big" ref={big} style={fit}>{bigWord}</div>
+      {/* Screen readers get the phrase in one piece instead of word by word. */}
+      <p className="sr-only">{bigWord}</p>
+      <div className="big" ref={big} style={fit} aria-hidden="true">
+        {bigWord.split(" ").map((w, i) => <Fragment key={i}>{i > 0 && " "}<span>{w}</span></Fragment>)}
+      </div>
       <div className="stage" ref={stage}>
         <div className="phone" ref={phone} role="img" aria-label={labels.label}>
           <div className="scr">
