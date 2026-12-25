@@ -11,6 +11,8 @@ npm run dev        # http://localhost:3000
 npm run build && npm start   # production check
 ```
 
+For another port, add it to the command: `npm run dev -- --port 3100` or `npm start -- --port 4100`.
+
 ## Run with Docker
 Needs Docker Desktop.
 
@@ -19,6 +21,8 @@ docker compose up dev          # dev server with hot reload -> http://localhost:
 docker compose up --build prod # production build           -> http://localhost:4000
 ```
 
+- To use other ports, set `DEV_PORT` and `PROD_PORT` in `.env` (copy `.env.example` if you have none), then run
+  the same command again. The server's own log still says port 3000, its port inside the container.
 - `dev` mounts your source folder, so edits show up live. After changing
   `package.json`, rebuild with `docker compose build dev`.
 - `dev` checks for file changes once a second (`WATCH_POLL_MS` in `compose.yaml`), because

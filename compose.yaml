@@ -1,12 +1,13 @@
-# Dev (hot reload):     docker compose up dev      -> http://localhost:3000
-# Production build:     docker compose up prod     -> http://localhost:4000
+# Dev (hot reload):     docker compose up dev      -> http://localhost:3000 (DEV_PORT)
+# Production build:     docker compose up prod     -> http://localhost:4000 (PROD_PORT)
+# To use other ports, set DEV_PORT and PROD_PORT in .env (copy .env.example).
 services:
   dev:
     build:
       context: .
       target: dev
     ports:
-      - "3000:3000"
+      - "${DEV_PORT:-3000}:3000"
     volumes:
       - .:/app
       # keep the container's own node_modules and build cache
